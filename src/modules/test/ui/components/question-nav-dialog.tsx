@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useTest } from "../../hooks/use-test";
+import { Question } from "../../types";
 
 interface QuestionNavDialogProps {
   open: boolean;
@@ -33,27 +34,37 @@ export const QuestionNavDialog = ({
             <div key={part.name} className="flex items-start gap-3">
               <h3 className="font-semibold">Part {part.name}</h3>
               <ul className="grid flex-1 grid-cols-[repeat(auto-fit,minmax(2rem,1fr))] gap-2">
-                {part.questions.flatMap((question, i) => {
-                  return question.questionNumbers.map((questionNumber) => {
-                    const isActive =
-                      questionNumber >= start && questionNumber <= end;
-                    return (
-                      <li key={`${question.id}-${questionNumber}`}>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className={cn("size-8", isActive && "border-primary")}
-                          onClick={() => {
-                            setGroupIdWithPartUpdate(question.groupId);
-                            onOpenChange(false);
-                          }}
-                        >
-                          {questionNumber}
-                        </Button>
-                      </li>
+                {part.questions.flatMap(
+                  (
+                    question: Question & { questionNumbers: number[] },
+                    i: number,
+                  ) => {
+                    return question.questionNumbers.map(
+                      (questionNumber: number) => {
+                        const isActive =
+                          questionNumber >= start && questionNumber <= end;
+                        return (
+                          <li key={`${question.id}-${questionNumber}`}>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className={cn(
+                                "size-8",
+                                isActive && "border-primary",
+                              )}
+                              onClick={() => {
+                                setGroupIdWithPartUpdate(question.groupId);
+                                onOpenChange(false);
+                              }}
+                            >
+                              {questionNumber}
+                            </Button>
+                          </li>
+                        );
+                      },
                     );
-                  });
-                })}
+                  },
+                )}
               </ul>
             </div>
           ))}

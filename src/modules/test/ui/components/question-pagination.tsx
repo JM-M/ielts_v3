@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { ChevronLeftIcon, ChevronRightIcon, Grid3X3Icon } from "lucide-react";
 import { useState } from "react";
 import { useTest } from "../../hooks/use-test";
+import { Question } from "../../types";
 import { QuestionNavDialog } from "./question-nav-dialog";
 
 export const QuestionPagination = () => {
@@ -35,26 +36,33 @@ export const QuestionPagination = () => {
           <div className="flex items-center gap-4">
             <h3 className="text-sm font-medium">Part {activePart?.name}</h3>
             <ul className="flex items-center gap-2">
-              {activePartQuestionNumbers?.questions.flatMap((question) => {
-                return question.questionNumbers.map((questionNumber) => {
-                  const isActive =
-                    questionNumber >= start && questionNumber <= end;
-                  return (
-                    <li key={`${question.id}-${questionNumber}`}>
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        className={cn("size-8", isActive && "border-primary")}
-                        onClick={() =>
-                          setGroupIdWithPartUpdate(question.groupId)
-                        }
-                      >
-                        {questionNumber}
-                      </Button>
-                    </li>
+              {activePartQuestionNumbers?.questions.flatMap(
+                (question: Question & { questionNumbers: number[] }) => {
+                  return question.questionNumbers.map(
+                    (questionNumber: number) => {
+                      const isActive =
+                        questionNumber >= start && questionNumber <= end;
+                      return (
+                        <li key={`${question.id}-${questionNumber}`}>
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            className={cn(
+                              "size-8",
+                              isActive && "border-primary",
+                            )}
+                            onClick={() =>
+                              setGroupIdWithPartUpdate(question.groupId)
+                            }
+                          >
+                            {questionNumber}
+                          </Button>
+                        </li>
+                      );
+                    },
                   );
-                });
-              })}
+                },
+              )}
             </ul>
           </div>
         )}

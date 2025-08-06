@@ -34,6 +34,7 @@ export const INIT_TEST: Test = {
     // Completion group moved to start
     {
       id: "1",
+      component: "listening" as const,
       type: "completion" as const,
       title: "Group 1",
       instructions: "Instructions for Group 1",
@@ -44,6 +45,7 @@ export const INIT_TEST: Test = {
     ...Array.from({ length: 6 }, (_, index) => {
       return {
         id: (index + 2).toString(), // Adjusted group IDs
+        component: "listening" as const,
         type: "yes_no" as const,
         title: `Group ${index + 2}`,
         instructions: `Instructions for Group ${index + 2}`,
