@@ -23,7 +23,10 @@ export const TestUIHeader = () => {
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <span>Part {activePart?.name}</span>
+            <span>
+              {component === "reading" ? "Passage" : "Section"}{" "}
+              {activePart?.name}
+            </span>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />

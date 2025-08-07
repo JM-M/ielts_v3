@@ -2,11 +2,19 @@
 
 import { useContext } from "react";
 import { TestContext } from "../contexts";
+import { ComponentName } from "../types";
 
 // Helper function to generate question numbers for a given range
 const generateQuestionNumbers = (start: number, end: number): number[] => {
   return Array.from({ length: end - start + 1 }, (_, i) => start + i);
 };
+
+const sectionOrder: ComponentName[] = [
+  "listening",
+  "reading",
+  "writing",
+  "speaking",
+];
 
 export const useTest = () => {
   const context = useContext(TestContext);
@@ -17,6 +25,8 @@ export const useTest = () => {
     questionGroups,
     nextQuestionGroupId,
     previousQuestionGroupId,
+    component,
+    setComponent,
   } = context;
 
   const goToNextQuestionGroup = () => {
@@ -51,11 +61,20 @@ export const useTest = () => {
     }
   };
 
+  const finishComponent = () => {
+    const nextComponent =
+      sectionOrder[sectionOrder.indexOf(component as ComponentName) + 1];
+    if (nextComponent) {
+      setComponent(nextComponent);
+    }
+  };
+
   return {
     ...context,
     goToNextQuestionGroup,
     goToPreviousQuestionGroup,
     setGroupIdWithPartUpdate,
     generateQuestionNumbers,
+    finishComponent,
   };
 };

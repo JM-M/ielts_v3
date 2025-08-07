@@ -6,6 +6,13 @@ export interface Test {
   type: ComponentName | "full_test";
   questions: Question[];
   groups: QuestionGroup[];
+  passages: Passage[];
+}
+
+export interface Passage {
+  id: string;
+  part: string;
+  content: string;
 }
 
 export interface TestComponent {
@@ -46,7 +53,9 @@ export type QuestionType =
   | "completion"
   | "flow_chart"
   | "diagram"
-  | "short_answer";
+  | "short_answer"
+  | "academic_writing_1"
+  | "academic_writing_2";
 
 export interface Question {
   id: string;

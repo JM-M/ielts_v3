@@ -26,7 +26,7 @@ const renderQuestionByType = ({
     case "completion":
       return <Completion question={question} />;
     default:
-      return <SingleMCQ />; // Default fallback
+      return <Completion question={question} />; // Default fallback
   }
 };
 
@@ -45,16 +45,18 @@ const QuestionComponent = ({
 };
 
 export const Questions = () => {
-  const { activeQuestionGroup } = useTest();
+  const { activeQuestionGroup, component } = useTest();
   const { type = "single_mcq", questions = [] } = activeQuestionGroup || {};
 
+  const isGrid = !["completion"].includes(type) && component === "listening";
   return (
     <div
       className={cn({
-        "grid gap-4 md:grid-cols-2": !["completion"].includes(type),
+        "grid gap-4 md:grid-cols-2": isGrid,
+        "flex flex-col gap-4": !isGrid,
       })}
     >
-      {questions.map((question) => (
+      {questions.map((question: Question) => (
         <QuestionComponent key={question.id} type={type} question={question} />
       ))}
     </div>

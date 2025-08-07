@@ -18,7 +18,7 @@ export const ConfirmFinishDialog = ({
   open,
   onOpenChange,
 }: ConfirmFinishDialogProps) => {
-  const { component } = useTest();
+  const { finishComponent } = useTest();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -30,8 +30,18 @@ export const ConfirmFinishDialog = ({
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline">Back to Test</Button>
-          <Button variant="default">Finish Section</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            Back to Test
+          </Button>
+          <Button
+            variant="default"
+            onClick={() => {
+              finishComponent();
+              onOpenChange(false);
+            }}
+          >
+            Finish Section
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
