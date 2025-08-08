@@ -1,4 +1,4 @@
-import { Test } from "../types";
+import { Test, createSimpleTextContent } from "../types";
 
 export const INIT_TEST: Test = {
   id: "1",
@@ -6,16 +6,77 @@ export const INIT_TEST: Test = {
   type: "full_test",
   questions: [
     // Listening questions (1-40)
-    // Completion question moved to start (1-10)
+    // Completion question moved to start (1-10) - Rich text example
     {
       id: "1",
       component: "listening" as const,
       part: "1",
       groupId: "1",
-      text: '<p>Question 1 <span data-gap="true" /></p>',
+      contentJSONstring: JSON.stringify({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                text: "The IELTS listening test is designed to assess your ability to understand ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " in various contexts. During the test, you will hear ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " different recordings, each lasting approximately ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " minutes. The recordings feature speakers with ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " accents, including British, American, Australian, and ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: ". You will be given time to read the questions before each ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " begins. The test includes various question types such as ",
+              },
+              { type: "blank" },
+              { type: "text", text: ", multiple choice, and " },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " questions. It is important to listen carefully and write your answers in ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " as you hear them. Remember that spelling and ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " are crucial for achieving a high score.",
+              },
+            ],
+          },
+        ],
+      }),
       start: 1,
       end: 10,
     },
+    // Questions 11-19: Merged part 2 and 3 - single_mcq and true_false types
     // Questions 11-15: single_mcq type
     ...Array.from({ length: 5 }, (_, index) => {
       const number = index + 11;
@@ -24,7 +85,9 @@ export const INIT_TEST: Test = {
         component: "listening" as const,
         part: "2",
         groupId: "2",
-        text: '<p>Question 1 <span data-gap="true" /></p>',
+        contentJSONstring: createSimpleTextContent(
+          `What is the main topic of the conversation?`,
+        ),
         options: [
           { id: `${number}_a`, text: "Option A", value: "a" },
           { id: `${number}_b`, text: "Option B", value: "b" },
@@ -37,28 +100,32 @@ export const INIT_TEST: Test = {
     }),
     // Questions 16-19: true_false type
     ...Array.from({ length: 4 }, (_, index) => {
-      const part = "3";
-      const groupId = "3";
+      const part = "2";
+      const groupId = "2";
       const number = index + 16;
       return {
         id: (index + 16).toString(),
         component: "listening" as const,
         part,
         groupId,
-        text: '<p>Question 1 <span data-gap="true" /></p>',
+        contentJSONstring: createSimpleTextContent(
+          `The speaker mentions that the new policy will be implemented next month.`,
+        ),
         start: number,
         end: number,
       };
     }),
-    // Questions 20-30: multiple_mcq type
-    ...Array.from({ length: 11 }, (_, index) => {
+    // Questions 20-26: multiple_mcq type - Simple text example
+    ...Array.from({ length: 7 }, (_, index) => {
       const number = index + 20;
       return {
         id: (index + 20).toString(),
         component: "listening" as const,
-        part: "4",
-        groupId: "4",
-        text: '<p>Question 1 <span data-gap="true" /></p>',
+        part: "3",
+        groupId: "3",
+        contentJSONstring: createSimpleTextContent(
+          `Which of the following are mentioned as benefits of the new system?`,
+        ),
         options: [
           { id: `${number}_a`, text: "Option A", value: "a" },
           { id: `${number}_b`, text: "Option B", value: "b" },
@@ -69,32 +136,70 @@ export const INIT_TEST: Test = {
         end: number,
       };
     }),
-    // Questions 31-40: true_false type
+    // Questions 27-30: multiple_mcq type - Simple text example
+    ...Array.from({ length: 4 }, (_, index) => {
+      const number = index + 27;
+      return {
+        id: (index + 27).toString(),
+        component: "listening" as const,
+        part: "3",
+        groupId: "3b",
+        contentJSONstring: createSimpleTextContent(
+          `Which of the following are mentioned as benefits of the new system?`,
+        ),
+        options: [
+          { id: `${number}_a`, text: "Option A", value: "a" },
+          { id: `${number}_b`, text: "Option B", value: "b" },
+          { id: `${number}_c`, text: "Option C", value: "c" },
+          { id: `${number}_d`, text: "Option D", value: "d" },
+        ],
+        start: number,
+        end: number,
+      };
+    }),
+    // Questions 31-40: yes_no type - Simple text example
     ...Array.from({ length: 10 }, (_, index) => {
-      const part = "5";
-      const groupId = "5";
+      const part = "4";
+      const groupId = "4";
       const number = index + 31;
       return {
         id: (index + 31).toString(),
         component: "listening" as const,
         part,
         groupId,
-        text: '<p>Question 1 <span data-gap="true" /></p>',
+        contentJSONstring: createSimpleTextContent(
+          `Does the speaker agree with the proposed changes?`,
+        ),
         start: number,
         end: number,
       };
     }),
     // Reading questions (same start/end as listening but different component)
-    // Reading completion question (1-10)
+    // Reading completion question (1-10) - Rich text example
     {
       id: "41",
       component: "reading" as const,
       part: "1",
       groupId: "reading_1",
-      text: '<p>Reading Question 1 <span data-gap="true" /></p>',
+      contentJSONstring: JSON.stringify({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              { type: "text", text: "The history of " },
+              { type: "blank" },
+              { type: "text", text: " dates back to ancient times when " },
+              { type: "blank" },
+              { type: "text", text: " first discovered its properties." },
+            ],
+          },
+        ],
+      }),
       start: 1,
       end: 10,
     },
+    // Questions 11-19: Merged part 2 and 3 - single_mcq and true_false types
     // Questions 11-15: single_mcq type
     ...Array.from({ length: 5 }, (_, index) => {
       const number = index + 11;
@@ -103,7 +208,9 @@ export const INIT_TEST: Test = {
         component: "reading" as const,
         part: "2",
         groupId: "reading_2",
-        text: '<p>Reading Question 1 <span data-gap="true" /></p>',
+        contentJSONstring: createSimpleTextContent(
+          `What is the main purpose of the passage?`,
+        ),
         options: [
           { id: `reading_${number}_a`, text: "Option A", value: "a" },
           { id: `reading_${number}_b`, text: "Option B", value: "b" },
@@ -116,28 +223,32 @@ export const INIT_TEST: Test = {
     }),
     // Questions 16-19: true_false type
     ...Array.from({ length: 4 }, (_, index) => {
-      const part = "3";
-      const groupId = "3";
+      const part = "2";
+      const groupId = "2";
       const number = index + 16;
       return {
         id: (index + 56).toString(),
         component: "reading" as const,
         part,
         groupId: `reading_${groupId}`,
-        text: '<p>Reading Question 1 <span data-gap="true" /></p>',
+        contentJSONstring: createSimpleTextContent(
+          `The author suggests that modern technology has improved communication.`,
+        ),
         start: number,
         end: number,
       };
     }),
-    // Questions 20-30: multiple_mcq type
-    ...Array.from({ length: 11 }, (_, index) => {
+    // Questions 20-26: multiple_mcq type - Simple text example
+    ...Array.from({ length: 7 }, (_, index) => {
       const number = index + 20;
       return {
         id: (index + 60).toString(),
         component: "reading" as const,
-        part: "4",
-        groupId: "reading_4",
-        text: '<p>Reading Question 1 <span data-gap="true" /></p>',
+        part: "3",
+        groupId: "reading_3",
+        contentJSONstring: createSimpleTextContent(
+          `Which of the following statements are supported by the text?`,
+        ),
         options: [
           { id: `reading_${number}_a`, text: "Option A", value: "a" },
           { id: `reading_${number}_b`, text: "Option B", value: "b" },
@@ -148,39 +259,66 @@ export const INIT_TEST: Test = {
         end: number,
       };
     }),
-    // Questions 31-40: true_false type
+    // Questions 27-30: multiple_mcq type - Simple text example
+    ...Array.from({ length: 4 }, (_, index) => {
+      const number = index + 27;
+      return {
+        id: (index + 67).toString(),
+        component: "reading" as const,
+        part: "3",
+        groupId: "reading_3b",
+        contentJSONstring: createSimpleTextContent(
+          `Which of the following statements are supported by the text?`,
+        ),
+        options: [
+          { id: `reading_${number}_a`, text: "Option A", value: "a" },
+          { id: `reading_${number}_b`, text: "Option B", value: "b" },
+          { id: `reading_${number}_c`, text: "Option C", value: "c" },
+          { id: `reading_${number}_d`, text: "Option D", value: "d" },
+        ],
+        start: number,
+        end: number,
+      };
+    }),
+    // Questions 31-40: yes_no type - Simple text example
     ...Array.from({ length: 10 }, (_, index) => {
-      const part = "5";
-      const groupId = "5";
+      const part = "4";
+      const groupId = "4";
       const number = index + 31;
       return {
         id: (index + 71).toString(),
         component: "reading" as const,
         part,
         groupId: `reading_${groupId}`,
-        text: '<p>Reading Question 1 <span data-gap="true" /></p>',
+        contentJSONstring: createSimpleTextContent(
+          `Does the text mention any environmental concerns?`,
+        ),
         start: number,
         end: number,
       };
     }),
     // Writing questions (only 2 questions)
-    // Academic Writing Task 1
+    // Academic Writing Task 1 - Simple text example
     {
       id: "81",
       component: "writing" as const,
       part: "1",
       groupId: "writing_1",
-      text: "<p>Academic Writing Task 1</p>",
+      contentJSONstring: createSimpleTextContent(
+        "Academic Writing Task 1: Describe the information shown in the chart below.",
+      ),
       start: 1,
       end: 1,
     },
-    // Academic Writing Task 2
+    // Academic Writing Task 2 - Simple text example
     {
       id: "82",
       component: "writing" as const,
       part: "2",
       groupId: "writing_2",
-      text: "<p>Academic Writing Task 2</p>",
+      contentJSONstring: createSimpleTextContent(
+        "Academic Writing Task 2: Discuss the advantages and disadvantages of remote work.",
+      ),
       start: 2,
       end: 2,
     },
@@ -201,7 +339,7 @@ export const INIT_TEST: Test = {
       start: 1,
       end: 10,
     },
-    // Group 2: single_mcq type (questions 11-15)
+    // Group 2: Merged single_mcq and true_false types (questions 11-19)
     {
       id: "2",
       component: "listening" as const,
@@ -213,42 +351,42 @@ export const INIT_TEST: Test = {
       },
       matchOptions: [],
       start: 11,
-      end: 15,
+      end: 19,
     },
-    // Group 3: true_false type (questions 16-19)
+    // Group 3: single_mcq type (questions 20-26) - now part 3
     {
       id: "3",
       component: "listening" as const,
-      type: "true_false" as const,
+      type: "single_mcq" as const,
       title: "Group 3",
       instruction: {
         completionType: "notes" as const,
         completionValueType: "one_word" as const,
       },
       matchOptions: [],
-      start: 16,
-      end: 19,
+      start: 20,
+      end: 26,
     },
-    // Group 4: multiple_mcq type (questions 20-30)
+    // Group 3b: multiple_mcq type (questions 27-30) - part 3 second group
     {
-      id: "4",
+      id: "3b",
       component: "listening" as const,
       type: "multiple_mcq" as const,
-      title: "Group 4",
+      title: "Group 3b",
       instruction: {
         completionType: "notes" as const,
         completionValueType: "one_word" as const,
       },
       matchOptions: [],
-      start: 20,
+      start: 27,
       end: 30,
     },
-    // Group 5: true_false type (questions 31-40)
+    // Group 4: true_false type (questions 31-40) - now part 4
     {
-      id: "5",
+      id: "4",
       component: "listening" as const,
       type: "true_false" as const,
-      title: "Group 5",
+      title: "Group 4",
       instruction: {
         completionType: "notes" as const,
         completionValueType: "one_word" as const,
@@ -259,104 +397,90 @@ export const INIT_TEST: Test = {
     },
     // Reading groups (same start/end as listening but different component)
     // Reading completion group
-    {
-      id: "reading_1",
-      component: "reading" as const,
-      type: "completion" as const,
-      title: "Reading Group 1",
-      instruction: {
-        completionType: "notes" as const,
-        completionValueType: "one_word" as const,
-      },
-      matchOptions: [],
-      start: 1,
-      end: 10,
-    },
-    // Reading Group 2: single_mcq type (questions 11-15)
-    {
-      id: "reading_2",
-      component: "reading" as const,
-      type: "single_mcq" as const,
-      title: "Reading Group 2",
-      instruction: {
-        completionType: "notes" as const,
-        completionValueType: "one_word" as const,
-      },
-      matchOptions: [],
-      start: 11,
-      end: 15,
-    },
-    // Reading Group 3: true_false type (questions 16-19)
-    {
-      id: "reading_3",
-      component: "reading" as const,
-      type: "true_false" as const,
-      title: "Reading Group 3",
-      instruction: {
-        completionType: "notes" as const,
-        completionValueType: "one_word" as const,
-      },
-      matchOptions: [],
-      start: 16,
-      end: 19,
-    },
-    // Reading Group 4: multiple_mcq type (questions 20-30)
-    {
-      id: "reading_4",
-      component: "reading" as const,
-      type: "multiple_mcq" as const,
-      title: "Reading Group 4",
-      instruction: {
-        completionType: "notes" as const,
-        completionValueType: "one_word" as const,
-      },
-      matchOptions: [],
-      start: 20,
-      end: 30,
-    },
-    // Reading Group 5: true_false type (questions 31-40)
-    {
-      id: "reading_5",
-      component: "reading" as const,
-      type: "true_false" as const,
-      title: "Reading Group 5",
-      instruction: {
-        completionType: "notes" as const,
-        completionValueType: "one_word" as const,
-      },
-      matchOptions: [],
-      start: 31,
-      end: 40,
-    },
+    // {
+    //   id: "reading_1",
+    //   component: "reading" as const,
+    //   type: "completion" as const,
+    //   title: "Reading Group 1",
+    //   instruction: {
+    //     completionType: "notes" as const,
+    //     completionValueType: "one_word" as const,
+    //   },
+    //   matchOptions: [],
+    //   start: 1,
+    //   end: 10,
+    // },
+    // Reading Group 2: Merged single_mcq and true_false types (questions 11-19)
+    // {
+    //   id: "reading_2",
+    //   component: "reading" as const,
+    //   type: "mixed" as const,
+    //   title: "Reading Group 2",
+    //   instruction: {
+    //     completionType: "notes" as const,
+    //     completionValueType: "one_word" as const,
+    //   },
+    //   matchOptions: [],
+    //   start: 11,
+    //   end: 19,
+    // },
+    // Reading Group 3: multiple_mcq type (questions 20-30) - now part 3
+    // {
+    //   id: "reading_3",
+    //   component: "reading" as const,
+    //   type: "multiple_mcq" as const,
+    //   title: "Reading Group 3",
+    //   instruction: {
+    //     completionType: "notes" as const,
+    //     completionValueType: "one_word" as const,
+    //   },
+    //   matchOptions: [],
+    //   start: 20,
+    //   end: 30,
+    // },
+    // Reading Group 4: true_false type (questions 31-40) - now part 4
+    // {
+    //   id: "reading_4",
+    //   component: "reading" as const,
+    //   type: "true_false" as const,
+    //   title: "Reading Group 4",
+    //   instruction: {
+    //     completionType: "notes" as const,
+    //     completionValueType: "one_word" as const,
+    //   },
+    //   matchOptions: [],
+    //   start: 31,
+    //   end: 40,
+    // },
     // Writing groups (only 2 groups)
     // Academic Writing Task 1 group
-    {
-      id: "writing_1",
-      component: "writing" as const,
-      type: "academic_writing_1" as const,
-      title: "Academic Writing Task 1",
-      instruction: {
-        completionType: "sentences" as const,
-        completionValueType: "one_word" as const,
-      },
-      matchOptions: [],
-      start: 1,
-      end: 1,
-    },
-    // Academic Writing Task 2 group
-    {
-      id: "writing_2",
-      component: "writing" as const,
-      type: "academic_writing_2" as const,
-      title: "Academic Writing Task 2",
-      instruction: {
-        completionType: "notes" as const,
-        completionValueType: "one_word" as const,
-      },
-      matchOptions: [],
-      start: 2,
-      end: 2,
-    },
+    // {
+    //   id: "writing_1",
+    //   component: "writing" as const,
+    //   type: "academic_writing_1" as const,
+    //   title: "Academic Writing Task 1",
+    //   instruction: {
+    //     completionType: "sentences" as const,
+    //     completionValueType: "one_word" as const,
+    //   },
+    //   matchOptions: [],
+    //   start: 1,
+    //   end: 1,
+    // },
+    // // Academic Writing Task 2 group
+    // {
+    //   id: "writing_2",
+    //   component: "writing" as const,
+    //   type: "academic_writing_2" as const,
+    //   title: "Academic Writing Task 2",
+    //   instruction: {
+    //     completionType: "notes" as const,
+    //     completionValueType: "one_word" as const,
+    //   },
+    //   matchOptions: [],
+    //   start: 2,
+    //   end: 2,
+    // },
   ],
   passages: [],
 };

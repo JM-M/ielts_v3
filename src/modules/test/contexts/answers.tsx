@@ -1,0 +1,107 @@
+import { createContext, useMemo, useState } from "react";
+import { Answer } from "../types";
+
+// Answer context interface
+interface AnswerContextType {
+  answers: Answer[];
+  setAnswer: (
+    questionId: string,
+    questionNumber: number,
+    value: string | string[],
+  ) => void;
+  getAnswer: (questionId: string, questionNumber: number) => Answer | undefined;
+  getAnswersForQuestion: (questionId: string) => Answer[];
+  clearAnswers: (questionId: string) => void;
+  clearAllAnswers: () => void;
+  hasAnswer: (questionId: string, questionNumber: number) => boolean;
+  getAnswerCount: () => number;
+}
+
+// Create the context
+export const AnswerContext = createContext<AnswerContextType | undefined>(
+  undefined,
+);
+
+// Provider component
+export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
+  const [answers, setAnswers] = useState<Answer[]>([]);
+
+  console.log("answers", answers);
+
+  const setAnswer = (
+    questionId: string,
+    questionNumber: number,
+    value: string | string[],
+  ) => {
+    setAnswers((prev) => {
+      // Remove existing answer for this question number
+      const filtered = prev.filter(
+        (answer) =>
+          !(
+            answer.questionId === questionId &&
+            answer.questionNumber === questionNumber
+          ),
+      );
+
+      // Add new answer
+      return [
+        ...filtered,
+        { questionId, questionNumber, value, type: "single_mcq" },
+      ];
+    });
+  };
+
+  const getAnswer = (questionId: string, questionNumber: number) => {
+    return answers.find(
+      (answer) =>
+        answer.questionId === questionId &&
+        answer.questionNumber === questionNumber,
+    );
+  };
+
+  const getAnswersForQuestion = (questionId: string) => {
+    return answers.filter((answer) => answer.questionId === questionId);
+  };
+
+  const clearAnswers = (questionId: string) => {
+    setAnswers((prev) =>
+      prev.filter((answer) => answer.questionId !== questionId),
+    );
+  };
+
+  const clearAllAnswers = () => {
+    setAnswers([]);
+  };
+
+  const hasAnswer = (questionId: string, questionNumber: number) => {
+    return answers.some(
+      (answer) =>
+        answer.questionId === questionId &&
+        answer.questionNumber === questionNumber,
+    );
+  };
+
+  const getAnswerCount = () => {
+    return answers.length;
+  };
+
+  const contextValue = useMemo(
+    () => ({
+      answers,
+      setAnswer,
+      getAnswer,
+      getAnswersForQuestion,
+      clearAnswers,
+      clearAllAnswers,
+      hasAnswer,
+      getAnswerCount,
+    }),
+    [answers],
+  );
+
+  return (
+    <AnswerContext.Provider value={contextValue}>
+      {children}
+    </AnswerContext.Provider>
+  );
+};

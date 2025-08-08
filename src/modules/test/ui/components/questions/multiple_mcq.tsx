@@ -3,8 +3,9 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useAnswerHelpers } from "../../../hooks/use-answers";
 import { Question } from "../../../types";
+import { ContentRenderer } from "./content-renderer";
 import { Numbering } from "./numbering";
 
 interface MultipleMCQProps {
@@ -12,22 +13,27 @@ interface MultipleMCQProps {
 }
 
 export const MultipleMCQQuestion = ({ question }: MultipleMCQProps) => {
-  const { id, text, options = [], start, end } = question;
-  const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
+  const { id, contentJSONstring, options = [], start, end } = question;
+  const { setMultipleMCQAnswer, getMultipleMCQAnswer } = useAnswerHelpers();
+
+  // Get the current answer for this question
+  const currentAnswer = getMultipleMCQAnswer(id, start);
+  const selectedOptions = currentAnswer || [];
 
   const handleOptionToggle = (value: string) => {
-    setSelectedOptions((prev) =>
-      prev.includes(value)
-        ? prev.filter((option) => option !== value)
-        : [...prev, value],
-    );
+    const newSelectedOptions = selectedOptions.includes(value)
+      ? selectedOptions.filter((option) => option !== value)
+      : [...selectedOptions, value];
+
+    setMultipleMCQAnswer(id, start, newSelectedOptions);
   };
 
   return (
     <div>
-      <p>
-        <Numbering start={start} end={end} /> {text}
-      </p>
+      <div>
+        <Numbering start={start} end={end} />
+        <ContentRenderer contentJSONstring={contentJSONstring} />
+      </div>
       <ul className="mt-3 space-y-3">
         {options.map((option) => {
           const isSelected = selectedOptions.includes(option.value);
@@ -41,7 +47,10 @@ export const MultipleMCQQuestion = ({ question }: MultipleMCQProps) => {
               )}
               onClick={() => handleOptionToggle(option.value)}
             >
-              <Label htmlFor={uniqueId} className="block w-full font-normal">
+              <Label
+                htmlFor={uniqueId}
+                className="pointer-events-none block w-full font-normal"
+              >
                 {option.text}
               </Label>
               <Checkbox

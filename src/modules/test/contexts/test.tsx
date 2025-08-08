@@ -174,40 +174,24 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     return createTestComponents(test);
   }, [test]);
 
-  const contextValue = useMemo(
-    () => ({
-      test,
-      setTest,
-      component,
-      setComponent,
-      part,
-      setPart,
-      groupId,
-      setGroupId,
-      componentParts,
-      activePart,
-      questionGroups,
-      activeQuestionGroup,
-      nextQuestionGroupId,
-      previousQuestionGroupId,
-      questionNumbers,
-      testComponents,
-    }),
-    [
-      test,
-      component,
-      part,
-      groupId,
-      componentParts,
-      activePart,
-      questionGroups,
-      activeQuestionGroup,
-      nextQuestionGroupId,
-      previousQuestionGroupId,
-      questionNumbers,
-      testComponents,
-    ],
-  );
+  const contextValue = {
+    test,
+    setTest,
+    component,
+    setComponent,
+    part,
+    setPart,
+    groupId,
+    setGroupId,
+    componentParts,
+    activePart,
+    questionGroups,
+    activeQuestionGroup,
+    nextQuestionGroupId,
+    previousQuestionGroupId,
+    questionNumbers,
+    testComponents,
+  };
 
   return (
     <TestContext.Provider value={contextValue}>{children}</TestContext.Provider>

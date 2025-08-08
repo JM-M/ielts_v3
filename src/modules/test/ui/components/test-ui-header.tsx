@@ -24,8 +24,7 @@ export const TestUIHeader = () => {
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
             <span>
-              {component === "reading" ? "Passage" : "Section"}{" "}
-              {activePart?.name}
+              {component === "reading" ? "Passage" : "Part"} {activePart?.name}
             </span>
           </BreadcrumbLink>
         </BreadcrumbItem>

@@ -29,11 +29,11 @@ export const QuestionNavDialog = ({
         <DialogDescription>
           Navigate to a specific question in the test.
         </DialogDescription>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           {questionNumbers.map((part) => (
             <div key={part.name} className="flex items-start gap-3">
               <h3 className="font-semibold">Part {part.name}</h3>
-              <ul className="grid flex-1 grid-cols-[repeat(auto-fit,minmax(2rem,1fr))] gap-2">
+              <ul className="flex flex-1 flex-wrap gap-2">
                 {part.questions.flatMap(
                   (
                     question: Question & { questionNumbers: number[] },

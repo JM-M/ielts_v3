@@ -74,7 +74,7 @@ export interface Question {
   component: ComponentName;
   part: string;
   groupId: string;
-  text: string;
+  contentJSONstring: string;
   options?: Option[];
   start: number;
   end: number;
@@ -101,3 +101,59 @@ export type CompletionValueType =
   | "one_word_and_or_number"
   | "no_more_than_two_words"
   | "no_more_than_two_words_and_or_number";
+
+export interface Answer {
+  questionId: string;
+  questionNumber: number; // The specific question number (1-10 for a range)
+  value: string | string[]; // Single value or array for multiple_mcq
+  type: QuestionType;
+}
+
+// Helper types for content handling
+export type ContentType = "rich_text" | "simple_text";
+
+export interface QuestionContent {
+  type: ContentType;
+  content: string; // JSON string for rich text, plain text for simple text
+}
+
+// Utility function to create simple text content
+export const createSimpleTextContent = (text: string): string => {
+  return JSON.stringify({
+    type: "doc",
+    content: [
+      {
+        type: "paragraph",
+        content: [{ type: "text", text }],
+      },
+    ],
+  });
+};
+
+// Utility function to parse content safely
+export const parseQuestionContent = (
+  contentJSONstring: string,
+): { text: string; isRichText: boolean } => {
+  try {
+    const parsed = JSON.parse(contentJSONstring);
+    // Check if it's a TipTap document structure
+    if (parsed.type === "doc" && Array.isArray(parsed.content)) {
+      // Extract plain text from TipTap JSON
+      const extractText = (node: any): string => {
+        if (node.type === "text") return node.text || "";
+        if (node.content && Array.isArray(node.content)) {
+          return node.content.map(extractText).join("");
+        }
+        return "";
+      };
+
+      const text = extractText(parsed);
+      return { text, isRichText: true };
+    }
+    // Fallback for plain text
+    return { text: contentJSONstring, isRichText: false };
+  } catch {
+    // If JSON parsing fails, treat as plain text
+    return { text: contentJSONstring, isRichText: false };
+  }
+};

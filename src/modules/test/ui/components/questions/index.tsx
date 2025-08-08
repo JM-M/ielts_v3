@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useTest } from "@/modules/test/hooks/use-test";
 import { Question, QuestionType } from "@/modules/test/types";
+import { QuestionProvider } from "../../../contexts/question-context";
 import { Completion } from "./completion";
 import { MultipleMCQQuestion } from "./multiple_mcq";
 import { SingleMCQQuestion } from "./single_mcq";
@@ -37,7 +38,11 @@ const QuestionComponent = ({
   question: Question;
   type: QuestionType;
 }) => {
-  return <div>{renderQuestionByType({ type, question })}</div>;
+  return (
+    <QuestionProvider question={question}>
+      <div>{renderQuestionByType({ type, question })}</div>
+    </QuestionProvider>
+  );
 };
 
 export const Questions = () => {
