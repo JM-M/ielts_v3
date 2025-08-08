@@ -4,27 +4,15 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { Question } from "../../../types";
 import { Numbering } from "./numbering";
 
-interface MCQOption {
-  value: string;
-  label: string;
-}
-
 interface MultipleMCQProps {
-  question?: string;
-  options?: MCQOption[];
+  question: Question;
 }
 
-export const MultipleMCQ = ({
-  question = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quos.",
-  options = [
-    { value: "a", label: "Option A" },
-    { value: "b", label: "Option B" },
-    { value: "c", label: "Option C" },
-    { value: "d", label: "Option D" },
-  ],
-}: MultipleMCQProps) => {
+export const MultipleMCQQuestion = ({ question }: MultipleMCQProps) => {
+  const { id, text, options = [], start, end } = question;
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
 
   const handleOptionToggle = (value: string) => {
@@ -38,11 +26,12 @@ export const MultipleMCQ = ({
   return (
     <div>
       <p>
-        <Numbering /> {question}
+        <Numbering start={start} end={end} /> {text}
       </p>
       <ul className="mt-3 space-y-3">
         {options.map((option) => {
           const isSelected = selectedOptions.includes(option.value);
+          const uniqueId = `${id}_${option.value}`;
           return (
             <li
               key={option.value}
@@ -52,14 +41,11 @@ export const MultipleMCQ = ({
               )}
               onClick={() => handleOptionToggle(option.value)}
             >
-              <Label
-                htmlFor={option.value}
-                className="block w-full cursor-pointer font-normal"
-              >
-                {option.label}
+              <Label htmlFor={uniqueId} className="block w-full font-normal">
+                {option.text}
               </Label>
               <Checkbox
-                id={option.value}
+                id={uniqueId}
                 checked={isSelected}
                 onCheckedChange={() => handleOptionToggle(option.value)}
               />

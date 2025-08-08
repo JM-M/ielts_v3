@@ -13,7 +13,7 @@ export const TestUIHeader = () => {
   const { start, end } = activeQuestionGroup || {};
 
   return (
-    <Breadcrumb>
+    <Breadcrumb className="mb-3 border-b pb-3">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>

@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 import { useTest } from "@/modules/test/hooks/use-test";
 import { Question, QuestionType } from "@/modules/test/types";
 import { Completion } from "./completion";
-import { MultipleMCQ } from "./multiple_mcq";
-import { SingleMCQ } from "./single_mcq";
+import { MultipleMCQQuestion } from "./multiple_mcq";
+import { SingleMCQQuestion } from "./single_mcq";
 import { TrueFalseQuestion } from "./true_false";
 import { YesNoQuestion } from "./yes_no";
 
@@ -18,11 +18,11 @@ const renderQuestionByType = ({
     case "yes_no":
       return <YesNoQuestion question={question} />;
     case "true_false":
-      return <TrueFalseQuestion />;
+      return <TrueFalseQuestion question={question} />;
     case "single_mcq":
-      return <SingleMCQ />;
+      return <SingleMCQQuestion question={question} />;
     case "multiple_mcq":
-      return <MultipleMCQ />;
+      return <MultipleMCQQuestion question={question} />;
     case "completion":
       return <Completion question={question} />;
     default:
@@ -37,11 +37,7 @@ const QuestionComponent = ({
   question: Question;
   type: QuestionType;
 }) => {
-  return (
-    <div className="rounded-lg border p-3">
-      {renderQuestionByType({ type, question })}
-    </div>
-  );
+  return <div>{renderQuestionByType({ type, question })}</div>;
 };
 
 export const Questions = () => {
@@ -52,8 +48,8 @@ export const Questions = () => {
   return (
     <div
       className={cn({
-        "grid gap-4 md:grid-cols-2": isGrid,
-        "flex flex-col gap-4": !isGrid,
+        "grid gap-6 md:grid-cols-2": isGrid,
+        "flex flex-col gap-6": !isGrid,
       })}
     >
       {questions.map((question: Question) => (

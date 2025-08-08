@@ -12,6 +12,7 @@ export interface Test {
 export interface Passage {
   id: string;
   part: string;
+  title?: string;
   content: string;
 }
 
@@ -30,17 +31,28 @@ export interface TestPart {
   end: number;
 }
 
+export interface Instruction {
+  text?: string;
+  completionType: CompletionType;
+  completionValueType: CompletionValueType;
+}
+
 export interface QuestionGroup {
   id: string;
   component: ComponentName;
   type: QuestionType;
   title?: string;
   image?: string;
-  instructions: string;
+  instruction?: Instruction;
   matchOptions: Option[];
   start: number;
   end: number;
+  questions?: Question[];
 }
+
+export type QuestionGroupWithQuestions = QuestionGroup & {
+  questions: Question[];
+};
 
 // Question
 export type QuestionType =
@@ -81,3 +93,11 @@ export interface TestNavigation {
   currentPart: number;
   currentGroupId: string;
 }
+
+export type CompletionType = "notes" | "table" | "summary" | "sentences";
+
+export type CompletionValueType =
+  | "one_word"
+  | "one_word_and_or_number"
+  | "no_more_than_two_words"
+  | "no_more_than_two_words_and_or_number";

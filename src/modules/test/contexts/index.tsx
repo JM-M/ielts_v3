@@ -1,7 +1,13 @@
 import { flatMap, groupBy } from "lodash-es";
 import { createContext, useMemo, useState } from "react";
 import { INIT_TEST } from "../constants";
-import { ComponentName, Test, TestComponent, TestPart } from "../types";
+import {
+  ComponentName,
+  QuestionGroupWithQuestions,
+  Test,
+  TestComponent,
+  TestPart,
+} from "../types";
 
 // Helper function to generate question numbers for a given range
 const generateQuestionNumbers = (start: number, end: number): number[] => {
@@ -78,10 +84,10 @@ export const TestContext = createContext({
   setPart: (part: string) => {},
   groupId: "1",
   setGroupId: (groupId: string) => {},
-  componentParts: [] as any[],
-  activePart: null as any,
-  questionGroups: [] as any[],
-  activeQuestionGroup: null as any,
+  componentParts: [] as TestPart[],
+  activePart: null as TestPart | null,
+  questionGroups: [] as QuestionGroupWithQuestions[],
+  activeQuestionGroup: null as QuestionGroupWithQuestions | null,
   nextQuestionGroupId: null as string | null,
   previousQuestionGroupId: null as string | null,
   questionNumbers: [] as any[],
@@ -111,7 +117,7 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
 
   // Find active part
   const activePart = useMemo(() => {
-    return componentParts.find((p) => p.name === part.toString());
+    return componentParts.find((p) => p.name === part.toString()) || null;
   }, [componentParts, part]);
 
   // Calculate question groups
@@ -123,7 +129,7 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
           return {
             ...group,
             questions,
-          };
+          } as QuestionGroupWithQuestions;
         },
       ),
     );
@@ -131,7 +137,7 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
 
   // Find active question group
   const activeQuestionGroup = useMemo(() => {
-    return questionGroups.find((group) => group.id === groupId);
+    return questionGroups.find((group) => group.id === groupId) || null;
   }, [questionGroups, groupId]);
 
   // Calculate next question group ID

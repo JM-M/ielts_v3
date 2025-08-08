@@ -6,9 +6,9 @@ export const SpeakingExaminer = () => {
       <Image
         src="/images/ielts-examiner.png"
         alt="Speaking Examiner"
-        height={200}
-        width={200}
-        className="rounded-lg md:w-full md:max-w-sm"
+        height={300}
+        width={300}
+        className="aspect-square max-h-[200px] rounded-lg object-cover md:max-h-[unset]"
       />
     </div>
   );

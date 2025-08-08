@@ -4,38 +4,27 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { Question } from "../../../types";
 import { Numbering } from "./numbering";
 
-interface MCQOption {
-  value: string;
-  label: string;
-}
-
 interface SingleMCQProps {
-  question?: string;
-  options?: MCQOption[];
+  question: Question;
 }
 
-export const SingleMCQ = ({
-  question = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quos.",
-  options = [
-    { value: "a", label: "Option A" },
-    { value: "b", label: "Option B" },
-    { value: "c", label: "Option C" },
-    { value: "d", label: "Option D" },
-  ],
-}: SingleMCQProps) => {
+export const SingleMCQQuestion = ({ question }: SingleMCQProps) => {
+  const { id, text, options = [], start, end } = question;
   const [selectedOption, setSelectedOption] = useState<string>("");
 
   return (
     <div>
       <p>
-        <Numbering /> {question}
+        <Numbering start={start} end={end} /> {text}
       </p>
       <RadioGroup value={selectedOption} onValueChange={setSelectedOption}>
         <ul className="mt-3 space-y-3">
           {options.map((option) => {
             const isSelected = selectedOption === option.value;
+            const uniqueId = `${id}_${option.value}`;
             return (
               <li
                 key={option.value}
@@ -45,13 +34,10 @@ export const SingleMCQ = ({
                 )}
                 onClick={() => setSelectedOption(option.value)}
               >
-                <Label
-                  htmlFor={option.value}
-                  className="block w-full font-normal"
-                >
-                  {option.label}
+                <Label htmlFor={uniqueId} className="block w-full font-normal">
+                  {option.text}
                 </Label>
-                <RadioGroupItem value={option.value} id={option.value} />
+                <RadioGroupItem value={option.value} id={uniqueId} />
               </li>
             );
           })}
