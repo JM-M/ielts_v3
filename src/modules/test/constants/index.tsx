@@ -1,4 +1,5 @@
-import { Test, createSimpleTextContent } from "../types";
+import { Test } from "../types";
+import { createSimpleTextContent } from "../utils";
 
 export const INIT_TEST: Test = {
   id: "1",
@@ -322,6 +323,52 @@ export const INIT_TEST: Test = {
       start: 2,
       end: 2,
     },
+    // Speaking questions (1-14)
+    // Part 1: 10 questions (1-10)
+    ...Array.from({ length: 10 }, (_, index) => {
+      const number = index + 1;
+      return {
+        id: (index + 83).toString(),
+        component: "speaking" as const,
+        part: "1",
+        groupId: "speaking_1",
+        contentJSONstring: createSimpleTextContent(
+          `Tell me about your hometown.`,
+        ),
+        start: number,
+        end: number,
+      };
+    }),
+    // Part 2: 1 question (11)
+    {
+      id: "93",
+      component: "speaking" as const,
+      part: "2",
+      groupId: "speaking_2",
+      contentJSONstring: createSimpleTextContent(
+        "Describe a place you would like to visit. You should say: where it is, when you would like to go there, what you would do there, and explain why you would like to visit this place.",
+      ),
+      start: 11,
+      end: 11,
+    },
+    // Part 3: 3 questions (12-14)
+    ...Array.from({ length: 3 }, (_, index) => {
+      const number = index + 12;
+      const questions = [
+        "What are the benefits of traveling to different countries?",
+        "How has tourism changed in recent years?",
+        "Do you think people should travel more or less?",
+      ];
+      return {
+        id: (index + 94).toString(),
+        component: "speaking" as const,
+        part: "3",
+        groupId: "speaking_3",
+        contentJSONstring: createSimpleTextContent(questions[index]),
+        start: number,
+        end: number,
+      };
+    }),
   ],
   groups: [
     // Listening groups
@@ -397,90 +444,147 @@ export const INIT_TEST: Test = {
     },
     // Reading groups (same start/end as listening but different component)
     // Reading completion group
-    // {
-    //   id: "reading_1",
-    //   component: "reading" as const,
-    //   type: "completion" as const,
-    //   title: "Reading Group 1",
-    //   instruction: {
-    //     completionType: "notes" as const,
-    //     completionValueType: "one_word" as const,
-    //   },
-    //   matchOptions: [],
-    //   start: 1,
-    //   end: 10,
-    // },
+    {
+      id: "reading_1",
+      component: "reading" as const,
+      type: "completion" as const,
+      title: "Reading Group 1",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 1,
+      end: 10,
+    },
     // Reading Group 2: Merged single_mcq and true_false types (questions 11-19)
-    // {
-    //   id: "reading_2",
-    //   component: "reading" as const,
-    //   type: "mixed" as const,
-    //   title: "Reading Group 2",
-    //   instruction: {
-    //     completionType: "notes" as const,
-    //     completionValueType: "one_word" as const,
-    //   },
-    //   matchOptions: [],
-    //   start: 11,
-    //   end: 19,
-    // },
-    // Reading Group 3: multiple_mcq type (questions 20-30) - now part 3
-    // {
-    //   id: "reading_3",
-    //   component: "reading" as const,
-    //   type: "multiple_mcq" as const,
-    //   title: "Reading Group 3",
-    //   instruction: {
-    //     completionType: "notes" as const,
-    //     completionValueType: "one_word" as const,
-    //   },
-    //   matchOptions: [],
-    //   start: 20,
-    //   end: 30,
-    // },
+    {
+      id: "reading_2",
+      component: "reading" as const,
+      type: "single_mcq" as const,
+      title: "Reading Group 2",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 11,
+      end: 19,
+    },
+    // Reading Group 3: single_mcq type (questions 20-26) - now part 3
+    {
+      id: "reading_3",
+      component: "reading" as const,
+      type: "single_mcq" as const,
+      title: "Reading Group 3",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 20,
+      end: 26,
+    },
+    // Reading Group 3b: multiple_mcq type (questions 27-30) - part 3 second group
+    {
+      id: "reading_3b",
+      component: "reading" as const,
+      type: "multiple_mcq" as const,
+      title: "Reading Group 3b",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 27,
+      end: 30,
+    },
     // Reading Group 4: true_false type (questions 31-40) - now part 4
-    // {
-    //   id: "reading_4",
-    //   component: "reading" as const,
-    //   type: "true_false" as const,
-    //   title: "Reading Group 4",
-    //   instruction: {
-    //     completionType: "notes" as const,
-    //     completionValueType: "one_word" as const,
-    //   },
-    //   matchOptions: [],
-    //   start: 31,
-    //   end: 40,
-    // },
+    {
+      id: "reading_4",
+      component: "reading" as const,
+      type: "true_false" as const,
+      title: "Reading Group 4",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 31,
+      end: 40,
+    },
     // Writing groups (only 2 groups)
     // Academic Writing Task 1 group
-    // {
-    //   id: "writing_1",
-    //   component: "writing" as const,
-    //   type: "academic_writing_1" as const,
-    //   title: "Academic Writing Task 1",
-    //   instruction: {
-    //     completionType: "sentences" as const,
-    //     completionValueType: "one_word" as const,
-    //   },
-    //   matchOptions: [],
-    //   start: 1,
-    //   end: 1,
-    // },
-    // // Academic Writing Task 2 group
-    // {
-    //   id: "writing_2",
-    //   component: "writing" as const,
-    //   type: "academic_writing_2" as const,
-    //   title: "Academic Writing Task 2",
-    //   instruction: {
-    //     completionType: "notes" as const,
-    //     completionValueType: "one_word" as const,
-    //   },
-    //   matchOptions: [],
-    //   start: 2,
-    //   end: 2,
-    // },
+    {
+      id: "writing_1",
+      component: "writing" as const,
+      type: "academic_writing_1" as const,
+      title: "Academic Writing Task 1",
+      instruction: {
+        completionType: "sentences" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 1,
+      end: 1,
+    },
+    // Academic Writing Task 2 group
+    {
+      id: "writing_2",
+      component: "writing" as const,
+      type: "academic_writing_2" as const,
+      title: "Academic Writing Task 2",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 2,
+      end: 2,
+    },
+    // Speaking groups (only 3 groups)
+    // Speaking Group 1: Part 1 (1-10)
+    {
+      id: "speaking_1",
+      component: "speaking" as const,
+      type: "speaking_part_1" as const,
+      title: "Speaking Group 1",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 1,
+      end: 10,
+    },
+    // Speaking Group 2: Part 2 (11)
+    {
+      id: "speaking_2",
+      component: "speaking" as const,
+      type: "speaking_part_2" as const,
+      title: "Speaking Group 2",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 11,
+      end: 11,
+    },
+    // Speaking Group 3: Part 3 (12-14)
+    {
+      id: "speaking_3",
+      component: "speaking" as const,
+      type: "speaking_part_3" as const,
+      title: "Speaking Group 3",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 12,
+      end: 14,
+    },
   ],
   passages: [],
 };

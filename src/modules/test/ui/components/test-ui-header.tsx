@@ -12,6 +12,13 @@ export const TestUIHeader = () => {
   const { activePart, component, activeQuestionGroup } = useTest();
   const { start, end } = activeQuestionGroup || {};
 
+  let questionRange = "";
+  if (start !== end) {
+    questionRange = `${start} - ${end}`;
+  } else {
+    questionRange = `${start}`;
+  }
+
   return (
     <Breadcrumb className="mb-3 border-b pb-3">
       <BreadcrumbList>
@@ -30,9 +37,7 @@ export const TestUIHeader = () => {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>
-            Questions {start} - {end}
-          </BreadcrumbPage>
+          <BreadcrumbPage>Questions {questionRange}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

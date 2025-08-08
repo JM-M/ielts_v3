@@ -26,8 +26,6 @@ export const AnswerContext = createContext<AnswerContextType | undefined>(
 export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
   const [answers, setAnswers] = useState<Answer[]>([]);
 
-  console.log("answers", answers);
-
   const setAnswer = (
     questionId: string,
     questionNumber: number,

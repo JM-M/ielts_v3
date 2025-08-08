@@ -63,10 +63,28 @@ export const useTest = () => {
   };
 
   const finishComponent = () => {
-    const nextComponent =
-      sectionOrder[sectionOrder.indexOf(component as ComponentName) + 1];
+    const currentIndex = sectionOrder.indexOf(component as ComponentName);
+    const nextComponent = sectionOrder[currentIndex + 1];
+
     if (nextComponent) {
+      // Set the next component
       setComponent(nextComponent);
+
+      // Find the next component's structure
+      const nextTestComponent = context.testComponents.find(
+        (tc) => tc.name === nextComponent,
+      );
+
+      if (nextTestComponent && nextTestComponent.parts.length > 0) {
+        // Get the first part
+        const firstPart = nextTestComponent.parts[0];
+        setPart(firstPart.name);
+
+        // Get the first group ID from the first part
+        if (firstPart.groups.length > 0) {
+          setGroupId(firstPart.groups[0].id);
+        }
+      }
     }
   };
 

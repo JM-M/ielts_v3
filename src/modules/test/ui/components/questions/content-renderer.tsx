@@ -1,6 +1,6 @@
 "use client";
 
-import { parseQuestionContent } from "../../../types";
+import { parseQuestionContent } from "../../../utils";
 import { RichText } from "../rich-text";
 
 interface ContentRendererProps {
