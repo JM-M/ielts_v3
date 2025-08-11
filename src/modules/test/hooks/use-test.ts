@@ -1,7 +1,8 @@
 // TODO: Seperate helper functions from the main hook
 // IDEA: Store all of the calculated values in the context
 
-import { useContext } from "react";
+import { useRouter } from "next/navigation";
+import { useContext, useMemo } from "react";
 import { TestContext } from "../contexts/test";
 import { ComponentName } from "../types";
 
@@ -10,7 +11,7 @@ const generateQuestionNumbers = (start: number, end: number): number[] => {
   return Array.from({ length: end - start + 1 }, (_, i) => start + i);
 };
 
-const sectionOrder: ComponentName[] = [
+const componentOrder: ComponentName[] = [
   "listening",
   "reading",
   "writing",
@@ -18,6 +19,8 @@ const sectionOrder: ComponentName[] = [
 ];
 
 export const useTest = () => {
+  const router = useRouter();
+
   const context = useContext(TestContext);
   const {
     part,
@@ -28,6 +31,7 @@ export const useTest = () => {
     previousQuestionGroupId,
     component,
     setComponent,
+    testComponents,
   } = context;
 
   const goToNextQuestionGroup = () => {
@@ -63,8 +67,8 @@ export const useTest = () => {
   };
 
   const finishComponent = () => {
-    const currentIndex = sectionOrder.indexOf(component as ComponentName);
-    const nextComponent = sectionOrder[currentIndex + 1];
+    const currentIndex = componentOrder.indexOf(component as ComponentName);
+    const nextComponent = componentOrder[currentIndex + 1];
 
     if (nextComponent) {
       // Set the next component
@@ -85,8 +89,41 @@ export const useTest = () => {
           setGroupId(firstPart.groups[0].id);
         }
       }
+
+      return true; // Component was finished successfully
+    }
+
+    return false; // No more components to go to
+  };
+
+  const finishTest = () => {
+    router.push(`/tests/1/review`);
+  };
+
+  const switchToComponent = (newComponent: ComponentName) => {
+    setComponent(newComponent);
+
+    // Find the first part and groupId for the new component
+    const targetComponent = testComponents.find(
+      (tc) => tc.name === newComponent,
+    );
+    if (targetComponent && targetComponent.parts.length > 0) {
+      const firstPart = targetComponent.parts[0];
+      setPart(firstPart.name);
+
+      if (firstPart.groups.length > 0) {
+        setGroupId(firstPart.groups[0].id);
+      }
     }
   };
+
+  const isLastComponent = useMemo(() => {
+    if (testComponents.length === 0) return true;
+
+    // Check if current component is the last one (testComponents already filtered to only include components with questions)
+    const lastComponent = testComponents[testComponents.length - 1];
+    return lastComponent.name === component;
+  }, [component, testComponents]);
 
   return {
     ...context,
@@ -95,5 +132,8 @@ export const useTest = () => {
     setGroupIdWithPartUpdate,
     generateQuestionNumbers,
     finishComponent,
+    isLastComponent,
+    finishTest,
+    switchToComponent,
   };
 };

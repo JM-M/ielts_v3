@@ -3,40 +3,17 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { ReadingPassage } from "@/modules/reading/ui/components/reading-passage";
-import { useTest } from "../../hooks/use-test";
-import { Instruction } from "./instruction";
-import { QuestionGroup } from "./question-group";
-import { SpeakingExaminer } from "./speaking-examiner";
-import { SpeakingRecorder } from "./speaking-recorder";
-import { WritingTextarea } from "./writing-textarea";
+import { ReactNode } from "react";
 
-export const SplitTestUI = () => {
+interface SplitTestUIProps {
+  leftPanel: ReactNode;
+  rightPanel: ReactNode;
+}
+
+export const SplitTestUI = ({ leftPanel, rightPanel }: SplitTestUIProps) => {
   const isMobile = useIsMobile();
-  const { component, activeQuestionGroup } = useTest();
-
-  let leftPanel, rightPanel;
-
-  if (component === "reading") {
-    leftPanel = <ReadingPassage />;
-    rightPanel = (
-      <>
-        <Instruction />
-        <QuestionGroup />
-      </>
-    );
-  }
-
-  if (component === "writing") {
-    leftPanel = <QuestionGroup />;
-    rightPanel = <WritingTextarea />;
-  }
-
-  if (component === "speaking") {
-    leftPanel = <SpeakingExaminer />;
-    rightPanel = <SpeakingRecorder />;
-  }
 
   return (
     <div className="flex w-full flex-1 flex-col md:max-h-screen">
@@ -45,13 +22,15 @@ export const SplitTestUI = () => {
         className="w-full flex-1 p-0 md:max-h-[calc(100vh-140px)]"
       >
         <ResizablePanel defaultSize={50} minSize={20}>
-          <div className="h-full overflow-y-auto py-3">{leftPanel}</div>
+          <ScrollArea className="h-full py-3 md:pr-3">{leftPanel}</ScrollArea>
         </ResizablePanel>
 
-        <ResizableHandle className="md:mx-3" withHandle />
+        <ResizableHandle className="md:ml-0.5" withHandle />
 
         <ResizablePanel defaultSize={50} minSize={20}>
-          <div className="h-full overflow-y-auto py-3">{rightPanel}</div>
+          <ScrollArea className="h-full py-3 pr-3 md:pl-3">
+            {rightPanel}
+          </ScrollArea>
         </ResizablePanel>
       </ResizablePanelGroup>
     </div>

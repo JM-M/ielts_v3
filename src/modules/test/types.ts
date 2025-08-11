@@ -7,6 +7,11 @@ export interface Test {
   questions: Question[];
   groups: QuestionGroup[];
   passages: Passage[];
+  allotedTimeSeconds: {
+    listening: number;
+    reading: number;
+    writing: number;
+  };
 }
 
 export interface Passage {

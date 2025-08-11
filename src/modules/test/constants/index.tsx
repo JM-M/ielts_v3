@@ -5,6 +5,11 @@ export const INIT_TEST: Test = {
   id: "1",
   name: "Test 1",
   type: "full_test",
+  allotedTimeSeconds: {
+    listening: 30 * 60,
+    reading: 60 * 60,
+    writing: 60 * 60,
+  },
   questions: [
     // Listening questions (1-40)
     // Completion question moved to start (1-10) - Rich text example

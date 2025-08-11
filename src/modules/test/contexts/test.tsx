@@ -57,28 +57,30 @@ const createTestComponents = (test: Test): TestComponent[] => {
     "speaking",
   ];
 
-  return components.map((componentName) => {
-    const componentQuestions = test.questions.filter(
-      (q) => q.component === componentName,
-    );
-    const componentGroups = test.groups.filter(
-      (g) => g.component === componentName,
-    );
-    const parts = createComponentParts(componentQuestions, componentGroups);
+  return components
+    .map((componentName) => {
+      const componentQuestions = test.questions.filter(
+        (q) => q.component === componentName,
+      );
+      const componentGroups = test.groups.filter(
+        (g) => g.component === componentName,
+      );
+      const parts = createComponentParts(componentQuestions, componentGroups);
 
-    return {
-      name: componentName,
-      parts,
-      start: parts.length > 0 ? parts[0].start : 0,
-      end: parts.length > 0 ? parts[parts.length - 1].end : 0,
-    };
-  });
+      return {
+        name: componentName,
+        parts,
+        start: parts.length > 0 ? parts[0].start : 0,
+        end: parts.length > 0 ? parts[parts.length - 1].end : 0,
+      };
+    })
+    .filter((component) => component.parts.length > 0); // Only include components with parts that have questions
 };
 
 export const TestContext = createContext({
   test: INIT_TEST,
   setTest: (test: Test) => {},
-  component: "listening",
+  component: "listening" as ComponentName,
   setComponent: (component: ComponentName) => {},
   part: "1",
   setPart: (part: string) => {},

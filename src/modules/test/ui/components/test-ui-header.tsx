@@ -20,7 +20,7 @@ export const TestUIHeader = () => {
   }
 
   return (
-    <Breadcrumb className="mb-3 border-b pb-3">
+    <Breadcrumb className="border-b p-4">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>

@@ -5,10 +5,10 @@ import { useTest } from "../../hooks/use-test";
 import { ConfirmFinishDialog } from "./confirm-finish-dialog";
 import { Countdown } from "./countdown";
 
-export const TopBar = () => {
+export const TestTopBar = () => {
   const [confirmFinishDialogOpen, setConfirmFinishDialogOpen] = useState(false);
 
-  const { component } = useTest();
+  const { component, isLastComponent } = useTest();
 
   return (
     <>
@@ -20,13 +20,13 @@ export const TopBar = () => {
         <Button variant="ghost" size="icon">
           <ArrowLeftIcon className="h-4 w-4" />
         </Button>
-        <Countdown seconds={60 * 5 + 10} />
+        <Countdown />
         <Button
           variant="outline"
           className="bg-primary capitalize"
           onClick={() => setConfirmFinishDialogOpen(true)}
         >
-          Finish {component}
+          {isLastComponent ? "Finish Test" : `Finish ${component}`}
         </Button>
       </nav>
     </>

@@ -1,15 +1,27 @@
 import { cn } from "@/lib/utils";
 import { ClockIcon } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTest } from "../../hooks/use-test";
 
 interface CountdownProps {
-  seconds: number;
   onComplete?: () => void;
 }
 
-export const Countdown = ({ seconds = 60, onComplete }: CountdownProps) => {
-  const [timeLeft, setTimeLeft] = useState(seconds); // Convert minutes to seconds
+export const Countdown = ({ onComplete }: CountdownProps) => {
+  const { component, test } = useTest();
+
+  const [timeLeft, setTimeLeft] = useState(0); // Convert minutes to seconds
   const [isRunning, setIsRunning] = useState(true);
+
+  useEffect(() => {
+    const allotedTime =
+      test.allotedTimeSeconds[
+        component as keyof typeof test.allotedTimeSeconds
+      ];
+    if (allotedTime) {
+      setTimeLeft(allotedTime);
+    }
+  }, [component, test.allotedTimeSeconds]);
 
   useEffect(() => {
     if (!isRunning || timeLeft <= 0) return;
@@ -34,6 +46,10 @@ export const Countdown = ({ seconds = 60, onComplete }: CountdownProps) => {
     const secs = seconds % 60;
     return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
+
+  if (timeLeft === 0) {
+    return null;
+  }
 
   return (
     <span

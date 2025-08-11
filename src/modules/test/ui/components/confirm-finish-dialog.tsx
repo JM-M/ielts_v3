@@ -18,7 +18,7 @@ export const ConfirmFinishDialog = ({
   open,
   onOpenChange,
 }: ConfirmFinishDialogProps) => {
-  const { finishComponent } = useTest();
+  const { finishComponent, isLastComponent, component, finishTest } = useTest();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -36,11 +36,16 @@ export const ConfirmFinishDialog = ({
           <Button
             variant="default"
             onClick={() => {
-              finishComponent();
+              if (isLastComponent) {
+                finishTest();
+              } else {
+                finishComponent();
+              }
               onOpenChange(false);
             }}
+            className="capitalize"
           >
-            Finish Section
+            {isLastComponent ? "Finish Test" : `Finish ${component}`}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -51,15 +51,21 @@ export const Questions = () => {
 
   const isGrid = !["completion"].includes(type) && component === "listening";
   return (
-    <div
-      className={cn({
-        "grid gap-6 md:grid-cols-2": isGrid,
-        "flex flex-col gap-6": !isGrid,
-      })}
-    >
-      {questions.map((question: Question) => (
-        <QuestionComponent key={question.id} type={type} question={question} />
-      ))}
+    <div className="@container">
+      <div
+        className={cn({
+          "grid gap-6 @md:grid-cols-1 @lg:grid-cols-2": isGrid,
+          "flex flex-col gap-6": !isGrid,
+        })}
+      >
+        {questions.map((question: Question) => (
+          <QuestionComponent
+            key={question.id}
+            type={type}
+            question={question}
+          />
+        ))}
+      </div>
     </div>
   );
 };
