@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 
 export const AudioTranscript = () => {
+  // TODO: handle messages from the user. They should be aligned to the right.
   const transcript = [
     {
       speaker: "Interviewer",

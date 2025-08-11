@@ -1,7 +1,7 @@
-import { ReadingPassage } from "@/modules/reading/ui/components/reading-passage";
 import { useTest } from "../../hooks/use-test";
 import { Instruction } from "./instruction";
 import { QuestionGroup } from "./question-group";
+import { ReadingPassage } from "./reading-passage";
 import { SpeakingExaminer } from "./speaking-examiner";
 import { SpeakingRecorder } from "./speaking-recorder";
 import { SplitTestUI } from "./split-test-ui";

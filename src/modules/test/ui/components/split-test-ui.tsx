@@ -28,7 +28,7 @@ export const SplitTestUI = ({ leftPanel, rightPanel }: SplitTestUIProps) => {
         <ResizableHandle className="md:ml-0.5" withHandle />
 
         <ResizablePanel defaultSize={50} minSize={20}>
-          <ScrollArea className="h-full py-3 pr-3 md:pl-3">
+          <ScrollArea className="h-full w-full py-3 pr-3 md:pl-3">
             {rightPanel}
           </ScrollArea>
         </ResizablePanel>

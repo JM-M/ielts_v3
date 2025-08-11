@@ -1,7 +1,7 @@
 import { AudioControls } from "./audio-controls";
 import { AudioTranscript } from "./audio-transcript";
 
-export const ListeningReview = () => {
+export const ListeningPlayback = () => {
   return (
     <div className="relative flex-1">
       <div className="pb-8">
