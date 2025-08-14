@@ -8,6 +8,7 @@ import {
   PenToolIcon,
 } from "lucide-react";
 import { useTest } from "../../hooks/use-test";
+import { ComponentName } from "../../types";
 
 const componentConfig = {
   listening: {
@@ -43,19 +44,19 @@ export const ReviewTopBar = () => {
   return (
     <div className="border-b px-4 py-2">
       <Tabs
-        value={component}
+        value={component as ComponentName}
         onValueChange={handleTabChange}
         className="scrollbar-hide overflow-x-auto"
       >
         <div className="flex items-center gap-2">
           {/* TODO: Make this button a dialog trigger. The dialog should show how to the overall score is calculated. */}
-          <Button className="bg-foreground/80 px-2">
+          <Button className="bg-foreground/80 px-1.5">
             Overall{" "}
             <Badge variant="secondary" className="rounded-sm">
               7.5
             </Badge>
           </Button>
-          <TabsList className="w-fit">
+          <TabsList className="h-10 w-fit">
             {testComponents.map((testComponent) => {
               const config =
                 componentConfig[
@@ -68,7 +69,7 @@ export const ReviewTopBar = () => {
                 <TabsTrigger
                   key={testComponent.name}
                   value={testComponent.name}
-                  className="px-2"
+                  className="px-1.5"
                 >
                   <IconComponent className="size-4" />
                   <span className="hidden min-[500px]:inline">

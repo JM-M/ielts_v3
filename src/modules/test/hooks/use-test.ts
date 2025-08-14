@@ -1,7 +1,6 @@
 // TODO: Seperate helper functions from the main hook
 // IDEA: Store all of the calculated values in the context
 
-import { useRouter } from "next/navigation";
 import { useContext, useMemo } from "react";
 import { TestContext } from "../contexts/test";
 import { ComponentName } from "../types";
@@ -12,8 +11,6 @@ const generateQuestionNumbers = (start: number, end: number): number[] => {
 };
 
 export const useTest = () => {
-  const router = useRouter();
-
   const context = useContext(TestContext);
   const {
     part,

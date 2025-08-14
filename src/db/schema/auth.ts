@@ -1,11 +1,4 @@
-import {
-  boolean,
-  integer,
-  jsonb,
-  pgTable,
-  text,
-  timestamp,
-} from "drizzle-orm/pg-core";
+import { boolean, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 // Auth
 export const user = pgTable("user", {
@@ -66,57 +59,4 @@ export const verification = pgTable("verification", {
   updatedAt: timestamp("updated_at").$defaultFn(
     () => /* @__PURE__ */ new Date(),
   ),
-});
-
-// Test content tables
-export const test = pgTable("test", {
-  id: text("id").primaryKey(),
-  name: text("name").notNull(),
-  type: text("type").notNull(), // "listening" | "reading" | "writing" | "speaking" | "full_test"
-  createdAt: timestamp("created_at")
-    .$defaultFn(() => /* @__PURE__ */ new Date())
-    .notNull(),
-  updatedAt: timestamp("updated_at")
-    .$defaultFn(() => /* @__PURE__ */ new Date())
-    .notNull(),
-});
-
-export const question = pgTable("question", {
-  id: text("id").primaryKey(),
-  testId: text("test_id")
-    .notNull()
-    .references(() => test.id, { onDelete: "cascade" }),
-  component: text("component").notNull(), // "listening" | "reading" | "writing" | "speaking"
-  part: text("part").notNull(),
-  groupId: text("group_id").notNull(),
-  content: jsonb("content").notNull(), // TipTap JSONContent
-  options: jsonb("options"), // Array of Option objects
-  start: integer("start").notNull(),
-  end: integer("end").notNull(),
-  createdAt: timestamp("created_at")
-    .$defaultFn(() => /* @__PURE__ */ new Date())
-    .notNull(),
-  updatedAt: timestamp("updated_at")
-    .$defaultFn(() => /* @__PURE__ */ new Date())
-    .notNull(),
-});
-
-export const questionGroup = pgTable("question_group", {
-  id: text("id").primaryKey(),
-  testId: text("test_id")
-    .notNull()
-    .references(() => test.id, { onDelete: "cascade" }),
-  type: text("type").notNull(), // QuestionType
-  title: text("title"),
-  image: text("image"),
-  instructions: text("instructions").notNull(),
-  matchOptions: jsonb("match_options"), // Array of Option objects
-  start: integer("start").notNull(),
-  end: integer("end").notNull(),
-  createdAt: timestamp("created_at")
-    .$defaultFn(() => /* @__PURE__ */ new Date())
-    .notNull(),
-  updatedAt: timestamp("updated_at")
-    .$defaultFn(() => /* @__PURE__ */ new Date())
-    .notNull(),
 });

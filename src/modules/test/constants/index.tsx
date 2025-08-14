@@ -1,6 +1,24 @@
 import { Test } from "../types";
 import { createSimpleTextContent } from "../utils";
 
+export const QUESTION_TYPES = [
+  "yes_no",
+  "true_false",
+  "single_mcq",
+  "multiple_mcq",
+  "completion",
+  "matching",
+  "completion",
+  "flow_chart",
+  "diagram",
+  "short_answer",
+  "academic_writing_1",
+  "academic_writing_2",
+  "speaking_part_1",
+  "speaking_part_2",
+  "speaking_part_3",
+] as const;
+
 export const INIT_TEST: Test = {
   id: "1",
   name: "Test 1",

@@ -1,17 +1,24 @@
+import { QUESTION_TYPES } from "./constants";
+
 export type ComponentName = "listening" | "reading" | "writing" | "speaking";
+
+export type TestType = ComponentName | "full_test";
 
 export interface Test {
   id: string;
   name: string;
-  type: ComponentName | "full_test";
+  type: TestType;
   questions: Question[];
   groups: QuestionGroup[];
   passages: Passage[];
-  allotedTimeSeconds: {
-    listening: number;
-    reading: number;
-    writing: number;
-  };
+  allotedTimeSeconds: AllotedTimeSeconds;
+}
+
+// Database schema types
+export interface AllotedTimeSeconds {
+  listening: number;
+  reading: number;
+  writing: number;
 }
 
 export type TestStatus = "not_started" | "in_progress" | "finished";
@@ -62,22 +69,7 @@ export type QuestionGroupWithQuestions = QuestionGroup & {
 };
 
 // Question
-export type QuestionType =
-  | "yes_no"
-  | "true_false"
-  | "single_mcq"
-  | "multiple_mcq"
-  | "completion"
-  | "matching"
-  | "completion"
-  | "flow_chart"
-  | "diagram"
-  | "short_answer"
-  | "academic_writing_1"
-  | "academic_writing_2"
-  | "speaking_part_1"
-  | "speaking_part_2"
-  | "speaking_part_3";
+export type QuestionType = (typeof QUESTION_TYPES)[number];
 
 export interface Question {
   id: string;

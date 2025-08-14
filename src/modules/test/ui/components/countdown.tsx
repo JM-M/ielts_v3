@@ -14,6 +14,8 @@ export const Countdown = ({ onComplete }: CountdownProps) => {
   const [isRunning, setIsRunning] = useState(true);
 
   useEffect(() => {
+    if (!test) return;
+
     const allotedTime =
       test.allotedTimeSeconds[
         component as keyof typeof test.allotedTimeSeconds
@@ -21,7 +23,7 @@ export const Countdown = ({ onComplete }: CountdownProps) => {
     if (allotedTime) {
       setTimeLeft(allotedTime);
     }
-  }, [component, test.allotedTimeSeconds]);
+  }, [component, test?.allotedTimeSeconds]);
 
   useEffect(() => {
     if (!isRunning || timeLeft <= 0) return;
