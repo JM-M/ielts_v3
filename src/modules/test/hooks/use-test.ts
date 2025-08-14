@@ -11,13 +11,6 @@ const generateQuestionNumbers = (start: number, end: number): number[] => {
   return Array.from({ length: end - start + 1 }, (_, i) => start + i);
 };
 
-const componentOrder: ComponentName[] = [
-  "listening",
-  "reading",
-  "writing",
-  "speaking",
-];
-
 export const useTest = () => {
   const router = useRouter();
 
@@ -32,43 +25,70 @@ export const useTest = () => {
     component,
     setComponent,
     testComponents,
+    setQuestionId,
+    activeQuestion,
+    activeQuestionGroup,
+    setTestStatus,
   } = context;
+
+  const goToNextQuestion = () => {
+    const { questions = [] } = activeQuestionGroup || {};
+    const currentQuestionIndex = questions.findIndex(
+      (q) => q.id === activeQuestion?.id,
+    );
+
+    const isLastGroupQuestion = currentQuestionIndex === questions.length - 1;
+    console.log("isLastGroupQuestion", isLastGroupQuestion);
+    if (isLastGroupQuestion) {
+      goToNextQuestionGroup();
+    } else {
+      const nextQuestionIndex = currentQuestionIndex + 1;
+      const nextQuestion = questions[nextQuestionIndex];
+      if (nextQuestion) {
+        setQuestionId(nextQuestion.id);
+      }
+    }
+  };
 
   const goToNextQuestionGroup = () => {
     if (nextQuestionGroupId) {
-      setGroupIdWithPartUpdate(nextQuestionGroupId);
+      setGroupIdAndSyncContext(nextQuestionGroupId);
     }
   };
 
   const goToPreviousQuestionGroup = () => {
     if (previousQuestionGroupId) {
-      setGroupIdWithPartUpdate(previousQuestionGroupId);
+      setGroupIdAndSyncContext(previousQuestionGroupId);
     }
   };
 
-  // Enhanced setGroupId that also updates the part if needed
-  const setGroupIdWithPartUpdate = (newGroupId: string) => {
+  // Enhanced setGroupId that also updates the component, part, and questionId
+  const setGroupIdAndSyncContext = (newGroupId: string) => {
+    setGroupId(newGroupId);
+
     // Find the group to get its questions
     const targetGroup = questionGroups.find((group) => group.id === newGroupId);
 
-    if (targetGroup && targetGroup.questions.length > 0) {
-      // Get the part from the first question in the group
-      const newPart = targetGroup.questions[0].part;
+    const newComponent = targetGroup?.component;
+    if (newComponent && newComponent !== component) {
+      setComponent(newComponent);
+    }
 
-      // Update both groupId and part if they're different
-      setGroupId(newGroupId);
-      if (newPart !== part) {
-        setPart(newPart);
-      }
-    } else {
-      // Fallback: just update groupId
-      setGroupId(newGroupId);
+    const newPart = targetGroup?.questions[0].part;
+    if (newPart && newPart !== part) {
+      setPart(newPart);
+    }
+
+    const firstQuestion = targetGroup?.questions[0];
+    if (firstQuestion?.id) {
+      setQuestionId(firstQuestion.id);
     }
   };
 
   const finishComponent = () => {
-    const currentIndex = componentOrder.indexOf(component as ComponentName);
-    const nextComponent = componentOrder[currentIndex + 1];
+    const componentNames: ComponentName[] = testComponents.map((tc) => tc.name);
+    const currentIndex = componentNames.indexOf(component as ComponentName);
+    const nextComponent = componentNames[currentIndex + 1];
 
     if (nextComponent) {
       // Set the next component
@@ -86,18 +106,22 @@ export const useTest = () => {
 
         // Get the first group ID from the first part
         if (firstPart.groups.length > 0) {
-          setGroupId(firstPart.groups[0].id);
+          setGroupIdAndSyncContext(firstPart.groups[0].id);
         }
       }
 
       return true; // Component was finished successfully
+    } else {
+      // If this is the last component, finish the test.
+      // There's nothing else to do once you have finished the last component.
+      finishTest();
     }
 
     return false; // No more components to go to
   };
 
   const finishTest = () => {
-    router.push(`/tests/1/review`);
+    setTestStatus("finished");
   };
 
   const switchToComponent = (newComponent: ComponentName) => {
@@ -112,7 +136,7 @@ export const useTest = () => {
       setPart(firstPart.name);
 
       if (firstPart.groups.length > 0) {
-        setGroupId(firstPart.groups[0].id);
+        setGroupIdAndSyncContext(firstPart.groups[0].id);
       }
     }
   };
@@ -127,13 +151,14 @@ export const useTest = () => {
 
   return {
     ...context,
+    goToNextQuestion,
     goToNextQuestionGroup,
     goToPreviousQuestionGroup,
-    setGroupIdWithPartUpdate,
+    setGroupIdAndSyncContext,
     generateQuestionNumbers,
     finishComponent,
-    isLastComponent,
     finishTest,
     switchToComponent,
+    isLastComponent,
   };
 };

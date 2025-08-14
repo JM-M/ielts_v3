@@ -15,9 +15,10 @@ export const QuestionPagination = () => {
     previousQuestionGroupId,
     goToNextQuestionGroup,
     goToPreviousQuestionGroup,
-    setGroupIdWithPartUpdate,
+    setGroupIdAndSyncContext,
     activePart,
     questionNumbers,
+    questionId,
   } = useTest();
   const { start = 1, end = 1 } = activeQuestionGroup || {};
 
@@ -40,19 +41,23 @@ export const QuestionPagination = () => {
                 (question: Question & { questionNumbers: number[] }) => {
                   return question.questionNumbers.map(
                     (questionNumber: number) => {
-                      const isActive =
+                      const isGroupActive =
                         questionNumber >= start && questionNumber <= end;
+                      let isQuestionActive = question.id === questionId;
+                      if (question.end > question.start) {
+                        // Handle case where the question spans multiple 'subquestions'
+                      }
                       return (
                         <li key={`${question.id}-${questionNumber}`}>
                           <Button
-                            variant="outline"
+                            variant={isQuestionActive ? "default" : "outline"}
                             size="icon"
                             className={cn(
                               "size-8",
-                              isActive && "border-primary",
+                              isGroupActive && "border-primary/50",
                             )}
                             onClick={() =>
-                              setGroupIdWithPartUpdate(question.groupId)
+                              setGroupIdAndSyncContext(question.groupId)
                             }
                           >
                             {questionNumber}

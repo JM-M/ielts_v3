@@ -14,6 +14,8 @@ export interface Test {
   };
 }
 
+export type TestStatus = "not_started" | "in_progress" | "finished";
+
 export interface Passage {
   id: string;
   part: string;
@@ -22,7 +24,7 @@ export interface Passage {
 }
 
 export interface TestComponent {
-  name: string;
+  name: ComponentName;
   parts: TestPart[];
   start: number;
   end: number;
@@ -86,6 +88,8 @@ export interface Question {
   options?: Option[];
   start: number;
   end: number;
+  // Add audio support for speaking questions
+  audioUrl?: string;
 }
 
 export interface Option {
@@ -124,3 +128,5 @@ export interface QuestionContent {
   type: ContentType;
   content: string; // JSON string for rich text, plain text for simple text
 }
+
+export type SpeakingPhase = "examiner" | "user";

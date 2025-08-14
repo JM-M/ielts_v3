@@ -18,7 +18,7 @@ export const QuestionNavDialog = ({
   open,
   onOpenChange,
 }: QuestionNavDialogProps) => {
-  const { activeQuestionGroup, questionNumbers, setGroupIdWithPartUpdate } =
+  const { activeQuestionGroup, questionNumbers, setGroupIdAndSyncContext } =
     useTest();
   const { start = 1, end = 1 } = activeQuestionGroup || {};
 
@@ -53,7 +53,7 @@ export const QuestionNavDialog = ({
                                 isActive && "border-primary",
                               )}
                               onClick={() => {
-                                setGroupIdWithPartUpdate(question.groupId);
+                                setGroupIdAndSyncContext(question.groupId);
                                 onOpenChange(false);
                               }}
                             >

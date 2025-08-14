@@ -330,7 +330,7 @@ export const INIT_TEST: Test = {
     },
     // Speaking questions (1-14)
     // Part 1: 10 questions (1-10)
-    ...Array.from({ length: 10 }, (_, index) => {
+    ...Array.from({ length: 3 }, (_, index) => {
       const number = index + 1;
       return {
         id: (index + 83).toString(),
@@ -342,6 +342,7 @@ export const INIT_TEST: Test = {
         ),
         start: number,
         end: number,
+        audioUrl: `https://milvus-1.s3.us-east-1.amazonaws.com/speaking-${number}.mp3`,
       };
     }),
     // Part 2: 1 question (11)
@@ -355,6 +356,7 @@ export const INIT_TEST: Test = {
       ),
       start: 11,
       end: 11,
+      audioUrl: "https://milvus-1.s3.us-east-1.amazonaws.com/speaking-4.mp3",
     },
     // Part 3: 3 questions (12-14)
     ...Array.from({ length: 3 }, (_, index) => {
@@ -372,9 +374,10 @@ export const INIT_TEST: Test = {
         contentJSONstring: createSimpleTextContent(questions[index]),
         start: number,
         end: number,
+        audioUrl: "https://milvus-1.s3.us-east-1.amazonaws.com/speaking-4.mp3",
       };
     }),
-  ],
+  ].filter((question) => ["reading", "speaking"].includes(question.component)),
   groups: [
     // Listening groups
     // Completion group moved to start
@@ -590,6 +593,6 @@ export const INIT_TEST: Test = {
       start: 12,
       end: 14,
     },
-  ],
+  ].filter((group) => ["reading", "speaking"].includes(group.component)),
   passages: [],
 };

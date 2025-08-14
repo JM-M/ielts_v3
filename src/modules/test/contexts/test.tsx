@@ -1,12 +1,15 @@
 import { flatMap, groupBy } from "lodash-es";
-import { createContext, useMemo, useState } from "react";
+import { createContext, useEffect, useMemo, useState } from "react";
 import { INIT_TEST } from "../constants";
 import {
   ComponentName,
+  Question,
   QuestionGroupWithQuestions,
+  SpeakingPhase,
   Test,
   TestComponent,
   TestPart,
+  TestStatus,
 } from "../types";
 
 // Helper function to generate question numbers for a given range
@@ -80,27 +83,55 @@ const createTestComponents = (test: Test): TestComponent[] => {
 export const TestContext = createContext({
   test: INIT_TEST,
   setTest: (test: Test) => {},
-  component: "listening" as ComponentName,
+  component: null as ComponentName | null,
   setComponent: (component: ComponentName) => {},
-  part: "1",
+  part: null as string | null,
   setPart: (part: string) => {},
-  groupId: "1",
+  groupId: null as string | null,
   setGroupId: (groupId: string) => {},
+  questionId: null as string | null,
+  setQuestionId: (questionId: string) => {},
   componentParts: [] as TestPart[],
   activePart: null as TestPart | null,
   questionGroups: [] as QuestionGroupWithQuestions[],
   activeQuestionGroup: null as QuestionGroupWithQuestions | null,
+  activeQuestion: null as Question | null,
   nextQuestionGroupId: null as string | null,
   previousQuestionGroupId: null as string | null,
   questionNumbers: [] as any[],
   testComponents: [] as TestComponent[],
+  speakingPhase: "examiner" as SpeakingPhase,
+  setSpeakingPhase: (phase: SpeakingPhase) => {},
+  testStatus: "not_started" as TestStatus,
+  setTestStatus: (status: TestStatus) => {},
 });
 
 export const TestProvider = ({ children }: { children: React.ReactNode }) => {
   const [test, setTest] = useState<Test>(INIT_TEST);
-  const [component, setComponent] = useState<ComponentName>("listening");
-  const [part, setPart] = useState<string>("1");
-  const [groupId, setGroupId] = useState<string>("1");
+  const [component, setComponent] = useState<ComponentName | null>(null);
+  const [part, setPart] = useState<string | null>(null);
+  const [groupId, setGroupId] = useState<string | null>(null);
+  const [questionId, setQuestionId] = useState<string | null>(null);
+  const [speakingPhase, setSpeakingPhase] = useState<SpeakingPhase>("examiner");
+  const [testStatus, setTestStatus] = useState<TestStatus>("not_started");
+
+  // Get the represented by questions in this test
+  const testComponents = useMemo(() => {
+    return createTestComponents(test);
+  }, [test]);
+
+  // Initialize
+  useEffect(() => {
+    if (testComponents.length > 0) {
+      setComponent(testComponents[0].name as ComponentName);
+      setPart(testComponents[0].parts[0].name);
+      setGroupId(testComponents[0].parts[0].groups[0].id);
+      setQuestionId(testComponents[0].parts[0].questions[0].id);
+      // TODO: Consider only doing this after the first question
+      // is answered or when the first question group is presented.
+      setTestStatus("in_progress");
+    }
+  }, [testComponents, setComponent, setPart, setGroupId, setTestStatus]);
 
   const componentQuestions = useMemo(() => {
     return test.questions.filter(
@@ -119,7 +150,7 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
 
   // Find active part
   const activePart = useMemo(() => {
-    return componentParts.find((p) => p.name === part.toString()) || null;
+    return componentParts.find((p) => part && p.name === part) || null;
   }, [componentParts, part]);
 
   // Calculate question groups
@@ -141,6 +172,47 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
   const activeQuestionGroup = useMemo(() => {
     return questionGroups.find((group) => group.id === groupId) || null;
   }, [questionGroups, groupId]);
+
+  // Sync the active question, part and component with the questionGroups
+  useEffect(() => {
+    const { questions = [] } = activeQuestionGroup || {};
+    const groupFirstQuestion = questions[0] as Question | undefined;
+
+    const shouldUpdateComponent =
+      activeQuestionGroup?.component &&
+      component !== activeQuestionGroup?.component;
+    if (shouldUpdateComponent) {
+      setComponent(activeQuestionGroup.component);
+    }
+
+    const shouldUpdatePart =
+      groupFirstQuestion?.part && part !== groupFirstQuestion.part;
+    if (shouldUpdatePart) {
+      setPart(groupFirstQuestion.part);
+    }
+
+    const questionIds = questions?.map((q) => q.id);
+    const shouldUpdateQuestionId =
+      groupFirstQuestion?.id &&
+      (!questionId ||
+        (questionIds?.length && !questionIds.includes(questionId)));
+    if (shouldUpdateQuestionId) {
+      setQuestionId(groupFirstQuestion.id);
+    }
+  }, [
+    activeQuestionGroup,
+    component,
+    part,
+    questionId,
+    setComponent,
+    setPart,
+    setQuestionId,
+  ]);
+
+  // Find active question
+  const activeQuestion = useMemo(() => {
+    return test.questions.find((q) => q.id === questionId) || null;
+  }, [test.questions, questionId]);
 
   // Calculate next question group ID
   const nextQuestionGroupId = useMemo(() => {
@@ -171,12 +243,8 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     }));
   }, [componentParts]);
 
-  // Calculate test components structure
-  const testComponents = useMemo(() => {
-    return createTestComponents(test);
-  }, [test]);
-
   const contextValue = {
+    // State
     test,
     setTest,
     component,
@@ -185,10 +253,18 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     setPart,
     groupId,
     setGroupId,
+    questionId,
+    setQuestionId,
+    speakingPhase,
+    setSpeakingPhase,
+    testStatus,
+    setTestStatus,
+    // Other stuff
     componentParts,
     activePart,
     questionGroups,
     activeQuestionGroup,
+    activeQuestion,
     nextQuestionGroupId,
     previousQuestionGroupId,
     questionNumbers,

@@ -37,8 +37,16 @@ export const TestUI = () => {
     }
 
     if (component === "speaking") {
-      leftPanel = <SpeakingExaminer />;
-      rightPanel = <SpeakingRecorder />;
+      leftPanel = (
+        <div className="md:flex md:min-h-[calc(100vh-178px)] md:flex-col md:justify-center">
+          <SpeakingExaminer />
+        </div>
+      );
+      rightPanel = (
+        <div className="md:flex md:min-h-[calc(100vh-178px)] md:flex-col md:justify-center">
+          <SpeakingRecorder />
+        </div>
+      );
     }
 
     content = <SplitTestUI leftPanel={leftPanel} rightPanel={rightPanel} />;
