@@ -113,6 +113,15 @@ export interface Answer {
   type: QuestionType;
 }
 
+export interface AnswerKey {
+  id: string;
+  testId: string;
+  questionId: string;
+  questionNumber: number;
+  correctAnswers: string[]; // Always an array for consistency
+  type: QuestionType;
+}
+
 // Helper types for content handling
 export type ContentType = "rich_text" | "simple_text";
 
@@ -122,3 +131,10 @@ export interface QuestionContent {
 }
 
 export type SpeakingPhase = "examiner" | "user";
+
+export interface ComponentQuestionNumber {
+  number: number;
+  questionId: string;
+  groupId: string;
+  part: string;
+}

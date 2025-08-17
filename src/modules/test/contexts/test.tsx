@@ -3,6 +3,7 @@ import { createContext, useEffect, useMemo, useState } from "react";
 import { useTestApi } from "../hooks/use-test-api";
 import {
   ComponentName,
+  ComponentQuestionNumber,
   Question,
   QuestionGroupWithQuestions,
   SpeakingPhase,
@@ -33,12 +34,7 @@ export const TestContext = createContext({
   activeQuestion: null as Question | null,
   nextQuestionGroupId: null as string | null,
   previousQuestionGroupId: null as string | null,
-  componentQuestionNumbers: [] as Array<{
-    number: number;
-    questionId: string;
-    groupId: string;
-    part: string;
-  }>,
+  componentQuestionNumbers: [] as ComponentQuestionNumber[],
   testComponents: [] as TestComponent[],
   speakingPhase: "examiner" as SpeakingPhase,
   setSpeakingPhase: (phase: SpeakingPhase) => {},
@@ -73,17 +69,25 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
   // Initialize
   useEffect(() => {
     if (testComponents.length > 0) {
-      if (testComponents[0]?.name) {
-        setComponent(testComponents[0].name as ComponentName);
+      const firstComponent = testComponents[0];
+      const firstPart = firstComponent?.parts[0];
+      const firstGroup = firstPart?.groups[0];
+      const firstQuestion = firstPart?.questions[0];
+
+      if (firstComponent?.name) {
+        setComponent(firstComponent.name as ComponentName);
       }
-      if (testComponents[0]?.parts[0]?.name) {
-        setPart(testComponents[0].parts[0].name);
+      if (firstPart?.name) {
+        setPart(firstPart.name);
       }
-      if (testComponents[0]?.parts[0]?.groups[0]?.id) {
-        setGroupId(testComponents[0].parts[0].groups[0].id);
+      if (firstGroup?.id) {
+        setGroupId(firstGroup.id);
       }
-      if (testComponents[0]?.parts[0]?.questions[0]?.id) {
-        setQuestionId(testComponents[0].parts[0].questions[0].id);
+      if (firstQuestion?.id) {
+        setQuestionId(firstQuestion.id);
+      }
+      if (firstQuestion?.start) {
+        setQuestionNumber(firstQuestion.start);
       }
       // TODO: Consider only doing this after the first question
       // is answered or when the first question group is presented.
@@ -200,12 +204,7 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     )
       return [];
 
-    const componentQuestionNumbers: Array<{
-      number: number;
-      questionId: string;
-      groupId: string;
-      part: string;
-    }> = [];
+    const componentQuestionNumbers: ComponentQuestionNumber[] = [];
 
     const componentQuestions = test.questions.filter(
       (question) => question.component === component,

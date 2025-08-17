@@ -1,7 +1,13 @@
 "use server";
 
 import { db } from "@/db";
-import { passage, question, questionGroup, test } from "@/db/schema/test";
+import {
+  answer,
+  passage,
+  question,
+  questionGroup,
+  test,
+} from "@/db/schema/test";
 import { eq } from "drizzle-orm";
 import { Test } from "../types";
 
@@ -68,6 +74,13 @@ export const constructTest = async (testId: string): Promise<Test | null> => {
       end: q.end,
       audioUrl: q.audioUrl || undefined,
     })),
+  };
+
+  const scoreTest = async (testId: string) => {
+    const answers = await db
+      .select()
+      .from(answer)
+      .where(eq(answer.testId, testId));
   };
 
   return constructedTest;

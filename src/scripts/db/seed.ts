@@ -1,7 +1,13 @@
 import { config } from "dotenv";
 import { v4 as uuidv4 } from "uuid";
 import { db } from "../../db";
-import { passage, question, questionGroup, test } from "../../db/schema/test";
+import {
+  answerKey,
+  passage,
+  question,
+  questionGroup,
+  test,
+} from "../../db/schema/test";
 
 // Load environment variables
 config({ path: ".env.local" });
@@ -162,8 +168,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 1,
-        end: 1,
+        start: 41, // Changed from 1 to 41
+        end: 41, // Changed from 1 to 41
       },
       // Writing Group 2: Academic Writing Task 2
       {
@@ -178,8 +184,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 2,
-        end: 2,
+        start: 42, // Changed from 2 to 42
+        end: 42, // Changed from 2 to 42
       },
       // Speaking Group 1: Speaking Part 1
       {
@@ -194,8 +200,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 1,
-        end: 5,
+        start: 43, // Changed from 1 to 43
+        end: 47, // Changed from 5 to 47
       },
       // Speaking Group 2: Speaking Part 2
       {
@@ -210,8 +216,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 6,
-        end: 6,
+        start: 48, // Changed from 6 to 48
+        end: 48, // Changed from 6 to 48
       },
       // Speaking Group 3: Speaking Part 3
       {
@@ -226,8 +232,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 7,
-        end: 9,
+        start: 49, // Changed from 7 to 49
+        end: 51, // Changed from 9 to 51
       },
     ];
 
@@ -477,35 +483,35 @@ async function seedDatabase() {
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get("writing_1")!,
+        groupId: groupMap.get("writing_41")!, // Changed from writing_1 to writing_41
         component: "writing" as const,
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
             "Academic Writing Task 1: Describe the information shown in the chart below. You should write at least 150 words.",
         }),
-        start: 1,
-        end: 1,
+        start: 41,
+        end: 41,
       },
 
       // Writing Question 2
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get("writing_2")!,
+        groupId: groupMap.get("writing_42")!, // Changed from writing_2 to writing_42
         component: "writing" as const,
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
             "Academic Writing Task 2: Discuss the advantages and disadvantages of remote work. You should write at least 250 words.",
         }),
-        start: 2,
-        end: 2,
+        start: 42,
+        end: 42,
       },
 
-      // Speaking Questions Part 1 (1-5)
+      // Speaking Questions Part 1 (43-47)
       ...Array.from({ length: 5 }, (_, index) => {
-        const questionNumber = index + 1;
+        const questionNumber = index + 43;
         const questions = [
           "Tell me about your hometown.",
           "What do you do for work?",
@@ -516,7 +522,7 @@ async function seedDatabase() {
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get("speaking_1")!,
+          groupId: groupMap.get("speaking_43")!, // Changed from speaking_1 to speaking_43
           component: "speaking" as const,
           contentJSONstring: JSON.stringify({
             type: "simple_text",
@@ -528,25 +534,25 @@ async function seedDatabase() {
         };
       }),
 
-      // Speaking Question Part 2 (6)
+      // Speaking Question Part 2 (48)
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get("speaking_6")!,
+        groupId: groupMap.get("speaking_48")!, // Changed from speaking_6 to speaking_48
         component: "speaking" as const,
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
             "Describe a place you would like to visit. You should say: where it is, when you would like to go there, what you would do there, and explain why you would like to visit this place.",
         }),
-        start: 6,
-        end: 6,
-        audioUrl: "https://example.com/speaking-6.mp3",
+        start: 48,
+        end: 48,
+        audioUrl: "https://example.com/speaking-48.mp3",
       },
 
-      // Speaking Questions Part 3 (7-9)
+      // Speaking Questions Part 3 (49-51)
       ...Array.from({ length: 3 }, (_, index) => {
-        const questionNumber = index + 7;
+        const questionNumber = index + 49;
         const questions = [
           "What are the benefits of traveling to different countries?",
           "How has tourism changed in recent years?",
@@ -555,7 +561,7 @@ async function seedDatabase() {
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get("speaking_7")!,
+          groupId: groupMap.get("speaking_49")!, // Changed from speaking_7 to speaking_49
           component: "speaking" as const,
           contentJSONstring: JSON.stringify({
             type: "simple_text",
@@ -563,7 +569,7 @@ async function seedDatabase() {
           }),
           start: questionNumber,
           end: questionNumber,
-          audioUrl: "https://example.com/speaking-7.mp3",
+          audioUrl: `https://example.com/speaking-${questionNumber}.mp3`,
         };
       }),
     ];
@@ -576,16 +582,136 @@ async function seedDatabase() {
 
     console.log(`✅ Created ${insertedQuestions.length} questions`);
 
+    // Create answer keys
+    console.log("🔑 Creating answer keys...");
+
+    const answerKeys: any[] = [];
+
+    // Create a map of group IDs to question types for easy reference
+    const groupTypeMap = new Map(
+      insertedGroups.map((group) => [group.id, group.type]),
+    );
+
+    // Iterate through each question and create answer keys based on their start/end ranges
+    for (const question of insertedQuestions) {
+      const questionCount = question.end - question.start + 1;
+      const questionType = groupTypeMap.get(question.groupId);
+
+      if (!questionType) {
+        console.warn(
+          `⚠️ No question type found for question ${question.id} with group ${question.groupId}`,
+        );
+        continue; // Skip this question if no type is found
+      }
+
+      if (questionCount === 1) {
+        // Single question - create one answer key
+        const answerKey = createAnswerKeyForQuestion(
+          question,
+          question.start,
+          questionType,
+        );
+        answerKeys.push(answerKey);
+      } else {
+        // Multiple questions - create answer keys for each question number in the range
+        for (let i = 0; i < questionCount; i++) {
+          const questionNumber = question.start + i;
+          const answerKey = createAnswerKeyForQuestion(
+            question,
+            questionNumber,
+            questionType,
+          );
+          answerKeys.push(answerKey);
+        }
+      }
+    }
+
+    const insertedAnswerKeys = await db
+      .insert(answerKey)
+      .values(answerKeys)
+      .returning();
+
+    console.log(`✅ Created ${insertedAnswerKeys.length} answer keys`);
+
     console.log("🎉 Database seeding completed successfully!");
     console.log(`📊 Summary:`);
     console.log(`   - Test: ${insertedTest.name}`);
     console.log(`   - Passages: ${insertedPassages.length}`);
     console.log(`   - Question Groups: ${insertedGroups.length}`);
     console.log(`   - Questions: ${insertedQuestions.length}`);
+    console.log(`   - Answer Keys: ${insertedAnswerKeys.length}`);
   } catch (error) {
     console.error("❌ Error during database seeding:", error);
     throw error;
   }
+}
+
+// Helper function to create answer key for a specific question
+function createAnswerKeyForQuestion(
+  question: any,
+  questionNumber: number,
+  questionType: string,
+) {
+  const { id: questionId, testId } = question;
+
+  // Determine correct answers based on question type
+  let correctAnswers: string[] = [];
+
+  switch (questionType) {
+    case "completion":
+      // For completion questions, provide sample answers
+      const sampleAnswers = [
+        "spoken",
+        "four",
+        "thirty",
+        "various",
+        "Canadian",
+        "recording",
+        "completion",
+        "neatly",
+        "grammar",
+        "sample",
+      ];
+      const answerIndex = (questionNumber - 1) % sampleAnswers.length;
+      correctAnswers = [sampleAnswers[answerIndex]];
+      break;
+
+    case "single_mcq":
+      // For single MCQ, default to option "a"
+      correctAnswers = ["a"];
+      break;
+
+    case "multiple_mcq":
+      // For multiple MCQ, all options are correct
+      correctAnswers = ["a", "b", "c", "d"];
+      break;
+
+    case "true_false":
+      // For true/false, alternate between true and false
+      correctAnswers = [questionNumber % 2 === 0 ? "true" : "false"];
+      break;
+
+    case "academic_writing_1":
+    case "academic_writing_2":
+    case "speaking_part_1":
+    case "speaking_part_2":
+    case "speaking_part_3":
+      // For writing and speaking tasks, use placeholder
+      correctAnswers = ["assessment_required"];
+      break;
+
+    default:
+      correctAnswers = ["sample_answer"];
+  }
+
+  return {
+    id: uuidv4(),
+    testId,
+    questionId,
+    questionNumber,
+    correctAnswers,
+    type: questionType,
+  };
 }
 
 // Run the script

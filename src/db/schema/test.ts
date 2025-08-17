@@ -1,3 +1,4 @@
+import { QUESTION_TYPES } from "@/modules/test/constants";
 import {
   integer,
   jsonb,
@@ -71,22 +72,7 @@ export const questionGroup = pgTable("question_group", {
     .notNull()
     .$type<ComponentName>(),
   type: text("type", {
-    enum: [
-      "yes_no",
-      "true_false",
-      "single_mcq",
-      "multiple_mcq",
-      "completion",
-      "matching",
-      "flow_chart",
-      "diagram",
-      "short_answer",
-      "academic_writing_1",
-      "academic_writing_2",
-      "speaking_part_1",
-      "speaking_part_2",
-      "speaking_part_3",
-    ],
+    enum: QUESTION_TYPES,
   })
     .notNull()
     .$type<QuestionType>(),
@@ -126,6 +112,58 @@ export const question = pgTable("question", {
   start: integer("start").notNull(),
   end: integer("end").notNull(),
   audioUrl: text("audio_url"),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+});
+
+// Answer table
+export const answer = pgTable("answer", {
+  id: uuid("id")
+    .primaryKey()
+    .$defaultFn(() => uuidv4()),
+  testId: uuid("test_id")
+    .notNull()
+    .references(() => test.id, { onDelete: "cascade" }),
+  questionId: uuid("question_id")
+    .notNull()
+    .references(() => question.id, { onDelete: "cascade" }),
+  questionNumber: integer("question_number").notNull(),
+  value: jsonb("value").notNull().$type<string | string[]>(),
+  type: text("type", {
+    enum: QUESTION_TYPES,
+  })
+    .notNull()
+    .$type<QuestionType>(),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+});
+
+// Answer Key table
+export const answerKey = pgTable("answer_key", {
+  id: uuid("id")
+    .primaryKey()
+    .$defaultFn(() => uuidv4()),
+  testId: uuid("test_id")
+    .notNull()
+    .references(() => test.id, { onDelete: "cascade" }),
+  questionId: uuid("question_id")
+    .notNull()
+    .references(() => question.id, { onDelete: "cascade" }),
+  questionNumber: integer("question_number").notNull(),
+  correctAnswers: jsonb("correct_answers").notNull().$type<string[]>(),
+  type: text("type", {
+    enum: QUESTION_TYPES,
+  })
+    .notNull()
+    .$type<QuestionType>(),
   createdAt: timestamp("created_at")
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),
