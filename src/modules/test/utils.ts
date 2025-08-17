@@ -1,5 +1,12 @@
 import { groupBy } from "lodash-es";
-import { ComponentName, Test, TestComponent, TestPart } from "./types";
+import {
+  ComponentName,
+  Question,
+  QuestionGroup,
+  Test,
+  TestComponent,
+  TestPart,
+} from "./types";
 
 // Utility function to create simple text content
 export const createSimpleTextContent = (text: string): string => {
@@ -52,36 +59,28 @@ export const generateQuestionNumbers = (
 
 // Helper function to create component parts structure
 export const createComponentParts = (
-  componentQuestions: any[],
-  componentGroups: any[],
+  componentQuestions: Question[],
+  componentGroups: QuestionGroup[],
 ): TestPart[] => {
-  // Group questions by part
-  const questionsByPart = groupBy(componentQuestions, "part");
+  const questionGroupByPart = groupBy(componentGroups, "part");
 
-  return Object.entries(questionsByPart)
-    .map(([partName, questions]) => {
-      // Sort questions by start position
-      const sortedQuestions = questions.sort(
-        (a: any, b: any) => a.start - b.start,
-      );
+  const questionGroupIds = componentQuestions.map(
+    (question) => question.groupId,
+  );
 
-      // Find groups that belong to this part
-      const partGroups = componentGroups.filter((group: any) => {
-        // Check if any question in this part belongs to this group
-        return sortedQuestions.some(
-          (question: any) => question.groupId === group.id,
-        );
-      });
+  return Object.entries(questionGroupByPart).map(([partName, groups]) => {
+    const partQuestions = componentQuestions
+      .filter((question) => questionGroupIds.includes(question.groupId))
+      .sort((a: any, b: any) => a.start - b.start);
 
-      return {
-        name: partName,
-        groups: partGroups,
-        questions: sortedQuestions,
-        start: sortedQuestions[0]?.start || 0,
-        end: sortedQuestions[sortedQuestions.length - 1]?.end || 0,
-      };
-    })
-    .sort((a, b) => a.start - b.start);
+    return {
+      name: partName,
+      groups,
+      questions: partQuestions,
+      start: groups[0]?.start || 0,
+      end: groups[groups.length - 1]?.end || 0,
+    };
+  });
 };
 
 // Helper function to create full test component structure

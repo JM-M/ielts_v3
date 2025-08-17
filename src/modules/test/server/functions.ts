@@ -49,6 +49,7 @@ export const constructTest = async (testId: string): Promise<Test | null> => {
     groups: groups.map((g) => ({
       id: g.id,
       component: g.component,
+      part: g.part,
       type: g.type,
       title: g.title || undefined,
       image: g.image || undefined,
@@ -60,7 +61,6 @@ export const constructTest = async (testId: string): Promise<Test | null> => {
     questions: questions.map((q) => ({
       id: q.id,
       component: q.component,
-      part: q.part,
       groupId: q.groupId,
       contentJSONstring: q.contentJSONstring,
       options: q.options || undefined,

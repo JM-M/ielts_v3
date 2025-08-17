@@ -11,7 +11,8 @@ async function seedDatabase() {
 
   try {
     // Create a single test
-    const testId = uuidv4();
+    // const testId = uuidv4();
+    const testId = "2a7ac609-3959-4f4f-b46c-0e876a4e5d8e";
     console.log(`📝 Creating test with ID: ${testId}`);
 
     const [insertedTest] = await db
@@ -74,6 +75,7 @@ async function seedDatabase() {
         testId,
         component: "reading" as const,
         type: "completion" as const,
+        part: "1",
         title: "Reading Completion Task 1",
         instruction: {
           completionType: "notes" as const,
@@ -83,12 +85,13 @@ async function seedDatabase() {
         start: 1,
         end: 10,
       },
-      // Reading Group 2: Single MCQ type (questions 11-15)
+      // Reading Group 2: Single MCQ type (questions 11-19)
       {
         id: uuidv4(),
         testId,
         component: "reading" as const,
         type: "single_mcq" as const,
+        part: "2",
         title: "Reading Multiple Choice Task 1",
         instruction: {
           completionType: "notes" as const,
@@ -96,37 +99,55 @@ async function seedDatabase() {
         },
         matchOptions: [],
         start: 11,
-        end: 15,
+        end: 19,
       },
-      // Reading Group 3: True/False type (questions 16-20)
+      // Reading Group 3: Single MCQ type (questions 20-26)
       {
         id: uuidv4(),
         testId,
         component: "reading" as const,
-        type: "true_false" as const,
-        title: "Reading True/False Task 1",
-        instruction: {
-          completionType: "notes" as const,
-          completionValueType: "one_word" as const,
-        },
-        matchOptions: [],
-        start: 16,
-        end: 20,
-      },
-      // Reading Group 4: Multiple MCQ type (questions 21-25)
-      {
-        id: uuidv4(),
-        testId,
-        component: "reading" as const,
-        type: "multiple_mcq" as const,
+        type: "single_mcq" as const,
+        part: "3",
         title: "Reading Multiple Choice Task 2",
         instruction: {
           completionType: "notes" as const,
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 21,
-        end: 25,
+        start: 20,
+        end: 26,
+      },
+      // Reading Group 3b: Multiple MCQ type (questions 27-30)
+      {
+        id: uuidv4(),
+        testId,
+        component: "reading" as const,
+        type: "multiple_mcq" as const,
+        part: "3",
+        title: "Reading Multiple Choice Task 3",
+        instruction: {
+          completionType: "notes" as const,
+          completionValueType: "one_word" as const,
+        },
+        matchOptions: [],
+        start: 27,
+        end: 30,
+      },
+      // Reading Group 4: True/False type (questions 31-40)
+      {
+        id: uuidv4(),
+        testId,
+        component: "reading" as const,
+        type: "true_false" as const,
+        part: "4",
+        title: "Reading True/False Task 1",
+        instruction: {
+          completionType: "notes" as const,
+          completionValueType: "one_word" as const,
+        },
+        matchOptions: [],
+        start: 31,
+        end: 40,
       },
       // Writing Group 1: Academic Writing Task 1
       {
@@ -134,6 +155,7 @@ async function seedDatabase() {
         testId,
         component: "writing" as const,
         type: "academic_writing_1" as const,
+        part: "1",
         title: "Academic Writing Task 1",
         instruction: {
           completionType: "sentences" as const,
@@ -149,6 +171,7 @@ async function seedDatabase() {
         testId,
         component: "writing" as const,
         type: "academic_writing_2" as const,
+        part: "2",
         title: "Academic Writing Task 2",
         instruction: {
           completionType: "notes" as const,
@@ -164,6 +187,7 @@ async function seedDatabase() {
         testId,
         component: "speaking" as const,
         type: "speaking_part_1" as const,
+        part: "1",
         title: "Speaking Part 1",
         instruction: {
           completionType: "notes" as const,
@@ -179,6 +203,7 @@ async function seedDatabase() {
         testId,
         component: "speaking" as const,
         type: "speaking_part_2" as const,
+        part: "2",
         title: "Speaking Part 2",
         instruction: {
           completionType: "notes" as const,
@@ -194,6 +219,7 @@ async function seedDatabase() {
         testId,
         component: "speaking" as const,
         type: "speaking_part_3" as const,
+        part: "3",
         title: "Speaking Part 3",
         instruction: {
           completionType: "notes" as const,
@@ -214,50 +240,101 @@ async function seedDatabase() {
     console.log(`✅ Created ${insertedGroups.length} question groups`);
 
     // Create a map of group IDs for easy reference
+    // Use component + start as key to avoid conflicts between different test components
     const groupMap = new Map(
-      insertedGroups.map((group) => [group.start, group.id]),
+      insertedGroups.map((group) => [
+        `${group.component}_${group.start}`,
+        group.id,
+      ]),
     );
+
+    // Log the group map for debugging
+    console.log("🗺️ Group Map created:");
+    for (const [key, id] of groupMap.entries()) {
+      console.log(`  ${key} -> ${id}`);
+    }
 
     // Create questions
     const questions = [
       // Reading Completion Questions (1-10)
-      ...Array.from({ length: 10 }, (_, index) => {
-        const questionNumber = index + 1;
-        return {
-          id: uuidv4(),
-          testId,
-          groupId: groupMap.get(1)!,
-          component: "reading" as const,
-          part: "1",
-          contentJSONstring: JSON.stringify({
-            type: "doc",
-            content: [
-              {
-                type: "paragraph",
-                content: [
-                  { type: "text", text: "The history of " },
-                  { type: "blank" },
-                  { type: "text", text: " dates back to ancient times when " },
-                  { type: "blank" },
-                  { type: "text", text: " first discovered its properties." },
-                ],
-              },
-            ],
-          }),
-          start: questionNumber,
-          end: questionNumber,
-        };
-      }),
+      {
+        id: uuidv4(),
+        testId,
+        groupId: groupMap.get("reading_1")!,
+        component: "reading" as const,
+        contentJSONstring: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: "The IELTS listening test is designed to assess your ability to understand ",
+                },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: " in various contexts. During the test, you will hear ",
+                },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: " different recordings, each lasting approximately ",
+                },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: " minutes. The recordings feature speakers with ",
+                },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: " accents, including British, American, Australian, and ",
+                },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: ". You will be given time to read the questions before each ",
+                },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: " begins. The test includes various question types such as ",
+                },
+                { type: "blank" },
+                { type: "text", text: ", multiple choice, and " },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: " questions. It is important to listen carefully and write your answers in ",
+                },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: " as you hear them. Remember that spelling and ",
+                },
+                { type: "blank" },
+                {
+                  type: "text",
+                  text: " are crucial for achieving a high score.",
+                },
+              ],
+            },
+          ],
+        }),
+        start: 1,
+        end: 10,
+      },
 
-      // Reading Single MCQ Questions (11-15)
-      ...Array.from({ length: 5 }, (_, index) => {
+      // Reading Single MCQ Questions (11-19)
+      ...Array.from({ length: 9 }, (_, index) => {
         const questionNumber = index + 11;
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get(11)!,
+          groupId: groupMap.get("reading_11")!,
           component: "reading" as const,
-          part: "2",
           contentJSONstring: JSON.stringify({
             type: "simple_text",
             content: `What is the main purpose of the passage?`,
@@ -289,40 +366,53 @@ async function seedDatabase() {
         };
       }),
 
-      // Reading True/False Questions (16-20)
-      ...Array.from({ length: 5 }, (_, index) => {
-        const questionNumber = index + 16;
-        const questions = [
-          "The modern era of AI began in the 1950s.",
-          "Early AI systems were based on symbolic logic.",
-          "Computer programs can fully simulate human intelligence.",
-          "Rule-based reasoning was a key concept in early AI.",
-          "AI development has remained unchanged since the 1950s.",
-        ];
+      // Reading Single MCQ Questions (20-26)
+      ...Array.from({ length: 7 }, (_, index) => {
+        const questionNumber = index + 20;
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get(16)!,
+          groupId: groupMap.get("reading_20")!,
           component: "reading" as const,
-          part: "2",
           contentJSONstring: JSON.stringify({
             type: "simple_text",
-            content: questions[index],
+            content: `Which of the following best describes the author's view on climate change?`,
           }),
+          options: [
+            {
+              id: `${questionNumber}_a`,
+              text: "It is a minor concern",
+              value: "a",
+            },
+            {
+              id: `${questionNumber}_b`,
+              text: "It requires immediate action",
+              value: "b",
+            },
+            {
+              id: `${questionNumber}_c`,
+              text: "It is exaggerated by scientists",
+              value: "c",
+            },
+            {
+              id: `${questionNumber}_d`,
+              text: "It will resolve itself naturally",
+              value: "d",
+            },
+          ],
           start: questionNumber,
           end: questionNumber,
         };
       }),
 
-      // Reading Multiple MCQ Questions (21-25)
-      ...Array.from({ length: 5 }, (_, index) => {
-        const questionNumber = index + 21;
+      // Reading Multiple MCQ Questions (27-30)
+      ...Array.from({ length: 4 }, (_, index) => {
+        const questionNumber = index + 27;
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get(21)!,
+          groupId: groupMap.get("reading_27")!,
           component: "reading" as const,
-          part: "3",
           contentJSONstring: JSON.stringify({
             type: "simple_text",
             content: `Which of the following statements are supported by the text?`,
@@ -354,13 +444,41 @@ async function seedDatabase() {
         };
       }),
 
+      // Reading True/False Questions (31-40)
+      ...Array.from({ length: 10 }, (_, index) => {
+        const questionNumber = index + 31;
+        const questions = [
+          "The modern era of AI began in the 1950s.",
+          "Early AI systems were based on symbolic logic.",
+          "Computer programs can fully simulate human intelligence.",
+          "Rule-based reasoning was a key concept in early AI.",
+          "AI development has remained unchanged since the 1950s.",
+          "Climate change is primarily caused by natural factors.",
+          "Renewable energy technologies are becoming more affordable.",
+          "Solar power is the only viable renewable energy source.",
+          "Wind energy has no environmental impact.",
+          "Fossil fuels will remain the primary energy source indefinitely.",
+        ];
+        return {
+          id: uuidv4(),
+          testId,
+          groupId: groupMap.get("reading_31")!,
+          component: "reading" as const,
+          contentJSONstring: JSON.stringify({
+            type: "simple_text",
+            content: questions[index],
+          }),
+          start: questionNumber,
+          end: questionNumber,
+        };
+      }),
+
       // Writing Question 1
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get(1)!,
+        groupId: groupMap.get("writing_1")!,
         component: "writing" as const,
-        part: "1",
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
@@ -374,9 +492,8 @@ async function seedDatabase() {
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get(2)!,
+        groupId: groupMap.get("writing_2")!,
         component: "writing" as const,
-        part: "2",
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
@@ -399,9 +516,8 @@ async function seedDatabase() {
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get(1)!,
+          groupId: groupMap.get("speaking_1")!,
           component: "speaking" as const,
-          part: "1",
           contentJSONstring: JSON.stringify({
             type: "simple_text",
             content: questions[index],
@@ -416,9 +532,8 @@ async function seedDatabase() {
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get(6)!,
+        groupId: groupMap.get("speaking_6")!,
         component: "speaking" as const,
-        part: "2",
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
@@ -440,9 +555,8 @@ async function seedDatabase() {
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get(7)!,
+          groupId: groupMap.get("speaking_7")!,
           component: "speaking" as const,
-          part: "3",
           contentJSONstring: JSON.stringify({
             type: "simple_text",
             content: questions[index],

@@ -6,8 +6,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { groupBy } from "lodash-es";
 import { useTest } from "../../hooks/use-test";
-import { Question } from "../../types";
 
 interface QuestionNavDialogProps {
   open: boolean;
@@ -18,9 +18,11 @@ export const QuestionNavDialog = ({
   open,
   onOpenChange,
 }: QuestionNavDialogProps) => {
-  const { activeQuestionGroup, questionNumbers, setGroupIdAndSyncContext } =
-    useTest();
-  const { start = 1, end = 1 } = activeQuestionGroup || {};
+  const {
+    questionId,
+    componentQuestionNumbers,
+    setQuestionNumberAndSyncContext,
+  } = useTest();
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -30,44 +32,43 @@ export const QuestionNavDialog = ({
           Navigate to a specific question in the test.
         </DialogDescription>
         <div className="flex flex-col gap-5">
-          {questionNumbers.map((part) => (
-            <div key={part.name} className="flex items-start gap-3">
-              <h3 className="font-semibold">Part {part.name}</h3>
-              <ul className="flex flex-1 flex-wrap gap-2">
-                {part.questions.flatMap(
-                  (
-                    question: Question & { questionNumbers: number[] },
-                    i: number,
-                  ) => {
-                    return question.questionNumbers.map(
-                      (questionNumber: number) => {
-                        const isActive =
-                          questionNumber >= start && questionNumber <= end;
-                        return (
-                          <li key={`${question.id}-${questionNumber}`}>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className={cn(
-                                "size-8",
-                                isActive && "border-primary",
-                              )}
-                              onClick={() => {
-                                setGroupIdAndSyncContext(question.groupId);
-                                onOpenChange(false);
-                              }}
-                            >
-                              {questionNumber}
-                            </Button>
-                          </li>
-                        );
-                      },
-                    );
-                  },
-                )}
-              </ul>
-            </div>
-          ))}
+          {Object.entries(groupBy(componentQuestionNumbers, "part")).map(
+            ([part, componentQuestionNumbers]) => {
+              return (
+                <div key={part} className="flex items-start gap-3">
+                  <h3 className="font-semibold">Part {part}</h3>
+                  <ul className="flex flex-1 flex-wrap gap-2">
+                    {componentQuestionNumbers.map((componentQuestionNumber) => {
+                      const isActive =
+                        componentQuestionNumber.questionId === questionId;
+                      return (
+                        <li
+                          key={`${componentQuestionNumber.questionId}-${componentQuestionNumber.number}`}
+                        >
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className={cn(
+                              "size-8",
+                              isActive && "border-primary",
+                            )}
+                            onClick={() => {
+                              setQuestionNumberAndSyncContext(
+                                componentQuestionNumber.number,
+                              );
+                              onOpenChange(false);
+                            }}
+                          >
+                            {componentQuestionNumber.number}
+                          </Button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            },
+          )}
         </div>
       </DialogContent>
     </Dialog>

@@ -13,9 +13,11 @@ const generateQuestionNumbers = (start: number, end: number): number[] => {
 export const useTest = () => {
   const context = useContext(TestContext);
   const {
+    test,
     part,
     setPart,
     setGroupId,
+    questionId,
     questionGroups,
     nextQuestionGroupId,
     previousQuestionGroupId,
@@ -23,9 +25,11 @@ export const useTest = () => {
     setComponent,
     testComponents,
     setQuestionId,
+    setQuestionNumber,
     activeQuestion,
     activeQuestionGroup,
     setTestStatus,
+    componentQuestionNumbers,
   } = context;
 
   const goToNextQuestion = () => {
@@ -35,7 +39,6 @@ export const useTest = () => {
     );
 
     const isLastGroupQuestion = currentQuestionIndex === questions.length - 1;
-    console.log("isLastGroupQuestion", isLastGroupQuestion);
     if (isLastGroupQuestion) {
       goToNextQuestionGroup();
     } else {
@@ -71,14 +74,40 @@ export const useTest = () => {
       setComponent(newComponent);
     }
 
-    const newPart = targetGroup?.questions[0].part;
+    const newPart = targetGroup?.part;
     if (newPart && newPart !== part) {
       setPart(newPart);
     }
 
-    const firstQuestion = targetGroup?.questions[0];
-    if (firstQuestion?.id) {
-      setQuestionId(firstQuestion.id);
+    // const firstQuestion = targetGroup?.questions[0];
+    // const shouldUpdateQuestionId =
+    //   firstQuestion?.id &&
+    //   targetGroup?.questions.length &&
+    //   !targetGroup?.questions.map((q) => q.id).includes(questionId as string);
+
+    // if (shouldUpdateQuestionId) {
+    //   setQuestionId(firstQuestion.id);
+    // }
+  };
+
+  const setQuestionIdAndSyncContext = (newQuestionId: string) => {
+    setQuestionId(newQuestionId);
+
+    // Find the group to get its questions
+    const question = test?.questions.find((q) => q.id === newQuestionId);
+    const groupId = question?.groupId;
+    if (groupId) {
+      setGroupIdAndSyncContext(groupId);
+    }
+  };
+
+  const setQuestionNumberAndSyncContext = (newQuestionNumber: number) => {
+    const questionId = componentQuestionNumbers.find(
+      (q) => q.number === newQuestionNumber,
+    )?.questionId;
+    if (questionId) {
+      setQuestionNumber(newQuestionNumber);
+      setQuestionIdAndSyncContext(questionId);
     }
   };
 
@@ -151,7 +180,9 @@ export const useTest = () => {
     goToNextQuestion,
     goToNextQuestionGroup,
     goToPreviousQuestionGroup,
+    setQuestionIdAndSyncContext,
     setGroupIdAndSyncContext,
+    setQuestionNumberAndSyncContext,
     generateQuestionNumbers,
     finishComponent,
     finishTest,

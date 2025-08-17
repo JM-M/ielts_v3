@@ -55,6 +55,7 @@ export interface QuestionGroup {
   id: string;
   component: ComponentName;
   type: QuestionType;
+  part: string;
   title?: string;
   image?: string;
   instruction?: Instruction;
@@ -74,7 +75,6 @@ export type QuestionType = (typeof QUESTION_TYPES)[number];
 export interface Question {
   id: string;
   component: ComponentName;
-  part: string;
   groupId: string;
   contentJSONstring: string;
   options?: Option[];

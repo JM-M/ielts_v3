@@ -90,6 +90,7 @@ export const questionGroup = pgTable("question_group", {
   })
     .notNull()
     .$type<QuestionType>(),
+  part: text("part").notNull(),
   title: text("title"),
   image: text("image"),
   instruction: jsonb("instruction").$type<Instruction>(),
@@ -120,7 +121,6 @@ export const question = pgTable("question", {
   })
     .notNull()
     .$type<ComponentName>(),
-  part: text("part").notNull(),
   contentJSONstring: text("content_json_string").notNull(),
   options: jsonb("options").$type<Option[]>(),
   start: integer("start").notNull(),

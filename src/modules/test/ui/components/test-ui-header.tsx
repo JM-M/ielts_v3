@@ -9,7 +9,7 @@ import {
 import { useTest } from "../../hooks/use-test";
 
 export const TestUIHeader = () => {
-  const { activePart, component, activeQuestionGroup } = useTest();
+  const { activePart, component, activeQuestionGroup, groupId } = useTest();
   const { start, end } = activeQuestionGroup || {};
 
   let questionRange = "";

@@ -34,7 +34,6 @@ export const INIT_TEST: Test = {
     {
       id: "1",
       component: "listening" as const,
-      part: "1",
       groupId: "1",
       contentJSONstring: JSON.stringify({
         type: "doc",
@@ -107,7 +106,6 @@ export const INIT_TEST: Test = {
       return {
         id: (index + 11).toString(),
         component: "listening" as const,
-        part: "2",
         groupId: "2",
         contentJSONstring: createSimpleTextContent(
           `What is the main topic of the conversation?`,
@@ -124,13 +122,11 @@ export const INIT_TEST: Test = {
     }),
     // Questions 16-19: true_false type
     ...Array.from({ length: 4 }, (_, index) => {
-      const part = "2";
       const groupId = "2";
       const number = index + 16;
       return {
         id: (index + 16).toString(),
         component: "listening" as const,
-        part,
         groupId,
         contentJSONstring: createSimpleTextContent(
           `The speaker mentions that the new policy will be implemented next month.`,
@@ -145,7 +141,6 @@ export const INIT_TEST: Test = {
       return {
         id: (index + 20).toString(),
         component: "listening" as const,
-        part: "3",
         groupId: "3",
         contentJSONstring: createSimpleTextContent(
           `Which of the following are mentioned as benefits of the new system?`,
@@ -166,7 +161,6 @@ export const INIT_TEST: Test = {
       return {
         id: (index + 27).toString(),
         component: "listening" as const,
-        part: "3",
         groupId: "3b",
         contentJSONstring: createSimpleTextContent(
           `Which of the following are mentioned as benefits of the new system?`,
@@ -183,13 +177,11 @@ export const INIT_TEST: Test = {
     }),
     // Questions 31-40: yes_no type - Simple text example
     ...Array.from({ length: 10 }, (_, index) => {
-      const part = "4";
       const groupId = "4";
       const number = index + 31;
       return {
         id: (index + 31).toString(),
         component: "listening" as const,
-        part,
         groupId,
         contentJSONstring: createSimpleTextContent(
           `Does the speaker agree with the proposed changes?`,
@@ -203,7 +195,6 @@ export const INIT_TEST: Test = {
     {
       id: "41",
       component: "reading" as const,
-      part: "1",
       groupId: "reading_1",
       contentJSONstring: JSON.stringify({
         type: "doc",
@@ -230,7 +221,6 @@ export const INIT_TEST: Test = {
       return {
         id: (index + 51).toString(),
         component: "reading" as const,
-        part: "2",
         groupId: "reading_2",
         contentJSONstring: createSimpleTextContent(
           `What is the main purpose of the passage?`,
@@ -247,13 +237,11 @@ export const INIT_TEST: Test = {
     }),
     // Questions 16-19: true_false type
     ...Array.from({ length: 4 }, (_, index) => {
-      const part = "2";
       const groupId = "2";
       const number = index + 16;
       return {
         id: (index + 56).toString(),
         component: "reading" as const,
-        part,
         groupId: `reading_${groupId}`,
         contentJSONstring: createSimpleTextContent(
           `The author suggests that modern technology has improved communication.`,
@@ -268,7 +256,6 @@ export const INIT_TEST: Test = {
       return {
         id: (index + 60).toString(),
         component: "reading" as const,
-        part: "3",
         groupId: "reading_3",
         contentJSONstring: createSimpleTextContent(
           `Which of the following statements are supported by the text?`,
@@ -289,7 +276,6 @@ export const INIT_TEST: Test = {
       return {
         id: (index + 67).toString(),
         component: "reading" as const,
-        part: "3",
         groupId: "reading_3b",
         contentJSONstring: createSimpleTextContent(
           `Which of the following statements are supported by the text?`,
@@ -306,13 +292,11 @@ export const INIT_TEST: Test = {
     }),
     // Questions 31-40: yes_no type - Simple text example
     ...Array.from({ length: 10 }, (_, index) => {
-      const part = "4";
       const groupId = "4";
       const number = index + 31;
       return {
         id: (index + 71).toString(),
         component: "reading" as const,
-        part,
         groupId: `reading_${groupId}`,
         contentJSONstring: createSimpleTextContent(
           `Does the text mention any environmental concerns?`,
@@ -326,7 +310,6 @@ export const INIT_TEST: Test = {
     {
       id: "81",
       component: "writing" as const,
-      part: "1",
       groupId: "writing_1",
       contentJSONstring: createSimpleTextContent(
         "Academic Writing Task 1: Describe the information shown in the chart below.",
@@ -338,7 +321,6 @@ export const INIT_TEST: Test = {
     {
       id: "82",
       component: "writing" as const,
-      part: "2",
       groupId: "writing_2",
       contentJSONstring: createSimpleTextContent(
         "Academic Writing Task 2: Discuss the advantages and disadvantages of remote work.",
@@ -353,7 +335,6 @@ export const INIT_TEST: Test = {
       return {
         id: (index + 83).toString(),
         component: "speaking" as const,
-        part: "1",
         groupId: "speaking_1",
         contentJSONstring: createSimpleTextContent(
           `Tell me about your hometown.`,
@@ -367,7 +348,6 @@ export const INIT_TEST: Test = {
     {
       id: "93",
       component: "speaking" as const,
-      part: "2",
       groupId: "speaking_2",
       contentJSONstring: createSimpleTextContent(
         "Describe a place you would like to visit. You should say: where it is, when you would like to go there, what you would do there, and explain why you would like to visit this place.",
@@ -387,7 +367,6 @@ export const INIT_TEST: Test = {
       return {
         id: (index + 94).toString(),
         component: "speaking" as const,
-        part: "3",
         groupId: "speaking_3",
         contentJSONstring: createSimpleTextContent(questions[index]),
         start: number,
@@ -403,6 +382,7 @@ export const INIT_TEST: Test = {
       id: "1",
       component: "listening" as const,
       type: "completion" as const,
+      part: "1",
       title: "Group 1",
       instruction: {
         completionType: "notes" as const,
@@ -417,6 +397,7 @@ export const INIT_TEST: Test = {
       id: "2",
       component: "listening" as const,
       type: "single_mcq" as const,
+      part: "2",
       title: "Group 2",
       instruction: {
         completionType: "notes" as const,
@@ -431,6 +412,7 @@ export const INIT_TEST: Test = {
       id: "3",
       component: "listening" as const,
       type: "single_mcq" as const,
+      part: "3",
       title: "Group 3",
       instruction: {
         completionType: "notes" as const,
@@ -445,6 +427,7 @@ export const INIT_TEST: Test = {
       id: "3b",
       component: "listening" as const,
       type: "multiple_mcq" as const,
+      part: "3",
       title: "Group 3b",
       instruction: {
         completionType: "notes" as const,
@@ -459,6 +442,7 @@ export const INIT_TEST: Test = {
       id: "4",
       component: "listening" as const,
       type: "true_false" as const,
+      part: "4",
       title: "Group 4",
       instruction: {
         completionType: "notes" as const,
@@ -474,6 +458,7 @@ export const INIT_TEST: Test = {
       id: "reading_1",
       component: "reading" as const,
       type: "completion" as const,
+      part: "1",
       title: "Reading Group 1",
       instruction: {
         completionType: "notes" as const,
@@ -488,6 +473,7 @@ export const INIT_TEST: Test = {
       id: "reading_2",
       component: "reading" as const,
       type: "single_mcq" as const,
+      part: "2",
       title: "Reading Group 2",
       instruction: {
         completionType: "notes" as const,
@@ -502,6 +488,7 @@ export const INIT_TEST: Test = {
       id: "reading_3",
       component: "reading" as const,
       type: "single_mcq" as const,
+      part: "3",
       title: "Reading Group 3",
       instruction: {
         completionType: "notes" as const,
@@ -516,6 +503,7 @@ export const INIT_TEST: Test = {
       id: "reading_3b",
       component: "reading" as const,
       type: "multiple_mcq" as const,
+      part: "3",
       title: "Reading Group 3b",
       instruction: {
         completionType: "notes" as const,
@@ -530,6 +518,7 @@ export const INIT_TEST: Test = {
       id: "reading_4",
       component: "reading" as const,
       type: "true_false" as const,
+      part: "4",
       title: "Reading Group 4",
       instruction: {
         completionType: "notes" as const,
@@ -545,6 +534,7 @@ export const INIT_TEST: Test = {
       id: "writing_1",
       component: "writing" as const,
       type: "academic_writing_1" as const,
+      part: "1",
       title: "Academic Writing Task 1",
       instruction: {
         completionType: "sentences" as const,
@@ -559,6 +549,7 @@ export const INIT_TEST: Test = {
       id: "writing_2",
       component: "writing" as const,
       type: "academic_writing_2" as const,
+      part: "2",
       title: "Academic Writing Task 2",
       instruction: {
         completionType: "notes" as const,
@@ -574,6 +565,7 @@ export const INIT_TEST: Test = {
       id: "speaking_1",
       component: "speaking" as const,
       type: "speaking_part_1" as const,
+      part: "1",
       title: "Speaking Group 1",
       instruction: {
         completionType: "notes" as const,
@@ -588,6 +580,7 @@ export const INIT_TEST: Test = {
       id: "speaking_2",
       component: "speaking" as const,
       type: "speaking_part_2" as const,
+      part: "2",
       title: "Speaking Group 2",
       instruction: {
         completionType: "notes" as const,
@@ -602,6 +595,7 @@ export const INIT_TEST: Test = {
       id: "speaking_3",
       component: "speaking" as const,
       type: "speaking_part_3" as const,
+      part: "3",
       title: "Speaking Group 3",
       instruction: {
         completionType: "notes" as const,

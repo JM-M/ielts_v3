@@ -11,11 +11,7 @@ import {
   TestPart,
   TestStatus,
 } from "../types";
-import {
-  createComponentParts,
-  createTestComponents,
-  generateQuestionNumbers,
-} from "../utils";
+import { createComponentParts, createTestComponents } from "../utils";
 
 export const TestContext = createContext({
   test: null as Test | null,
@@ -28,6 +24,8 @@ export const TestContext = createContext({
   setGroupId: (groupId: string) => {},
   questionId: null as string | null,
   setQuestionId: (questionId: string) => {},
+  questionNumber: null as number | null,
+  setQuestionNumber: (questionNumber: number) => {},
   componentParts: [] as TestPart[],
   activePart: null as TestPart | null,
   questionGroups: [] as QuestionGroupWithQuestions[],
@@ -35,7 +33,12 @@ export const TestContext = createContext({
   activeQuestion: null as Question | null,
   nextQuestionGroupId: null as string | null,
   previousQuestionGroupId: null as string | null,
-  questionNumbers: [] as any[],
+  componentQuestionNumbers: [] as Array<{
+    number: number;
+    questionId: string;
+    groupId: string;
+    part: string;
+  }>,
   testComponents: [] as TestComponent[],
   speakingPhase: "examiner" as SpeakingPhase,
   setSpeakingPhase: (phase: SpeakingPhase) => {},
@@ -49,13 +52,11 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
   const [part, setPart] = useState<string | null>(null);
   const [groupId, setGroupId] = useState<string | null>(null);
   const [questionId, setQuestionId] = useState<string | null>(null);
+  const [questionNumber, setQuestionNumber] = useState<number | null>(null);
   const [speakingPhase, setSpeakingPhase] = useState<SpeakingPhase>("examiner");
   const [testStatus, setTestStatus] = useState<TestStatus>("not_started");
 
   const { constructTestQuery } = useTestApi();
-
-  console.log("isLoading: ", constructTestQuery.isLoading);
-  console.log("data: ", constructTestQuery.data);
 
   useEffect(() => {
     if (constructTestQuery.data) {
@@ -144,18 +145,16 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     }
 
     const shouldUpdatePart =
-      groupFirstQuestion?.part && part !== groupFirstQuestion.part;
+      activeQuestionGroup?.part && part !== activeQuestionGroup.part;
     if (shouldUpdatePart) {
-      setPart(groupFirstQuestion.part);
+      setPart(activeQuestionGroup.part);
     }
 
     const questionIds = questions?.map((q) => q.id);
     const shouldUpdateQuestionId =
-      groupFirstQuestion?.id &&
-      (!questionId ||
-        (questionIds?.length && !questionIds.includes(questionId)));
+      groupFirstQuestion?.id && !questionIds.includes(questionId as string);
     if (shouldUpdateQuestionId) {
-      setQuestionId(groupFirstQuestion.id);
+      // setQuestionId(groupFirstQuestion.id);
     }
   }, [
     activeQuestionGroup,
@@ -190,16 +189,57 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     return questionGroups[currentQuestionIndex - 1]?.id || null;
   }, [questionGroups, groupId]);
 
-  // Generate question numbers for all questions in all componentParts
-  const questionNumbers = useMemo(() => {
-    return componentParts.map((part) => ({
-      name: part.name,
-      questions: part.questions.map((question) => ({
-        ...question,
-        questionNumbers: generateQuestionNumbers(question.start, question.end),
-      })),
-    }));
-  }, [componentParts]);
+  // Component question numbers - flattened array of all question numbers in the component
+
+  const componentQuestionNumbers = useMemo(() => {
+    if (
+      !component ||
+      !componentParts.length ||
+      !test?.questions.length ||
+      !test?.groups.length
+    )
+      return [];
+
+    const componentQuestionNumbers: Array<{
+      number: number;
+      questionId: string;
+      groupId: string;
+      part: string;
+    }> = [];
+
+    const componentQuestions = test.questions.filter(
+      (question) => question.component === component,
+    );
+
+    componentQuestions.forEach((question) => {
+      const group = test.groups.find((group) => group.id === question.groupId);
+
+      if (!group) return;
+
+      if (question.start !== question.end) {
+        // Create objects for each number in the range
+        for (let i = question.start; i <= question.end; i++) {
+          const number = i;
+          componentQuestionNumbers.push({
+            number,
+            questionId: question.id,
+            groupId: question.groupId,
+            part: group.part,
+          });
+        }
+      } else {
+        // Single question - create one object
+        componentQuestionNumbers.push({
+          number: question.start,
+          questionId: question.id,
+          groupId: question.groupId,
+          part: group.part,
+        });
+      }
+    });
+
+    return componentQuestionNumbers;
+  }, [test?.questions, test?.groups, component]);
 
   const contextValue = {
     // State
@@ -213,6 +253,8 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     setGroupId,
     questionId,
     setQuestionId,
+    questionNumber,
+    setQuestionNumber,
     speakingPhase,
     setSpeakingPhase,
     testStatus,
@@ -225,7 +267,7 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     activeQuestion,
     nextQuestionGroupId,
     previousQuestionGroupId,
-    questionNumbers,
+    componentQuestionNumbers,
     testComponents,
   };
 
