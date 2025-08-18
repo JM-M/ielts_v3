@@ -8,6 +8,7 @@ import {
   questionGroup,
   test,
 } from "../../db/schema/test";
+import { user } from "../../db/schema/auth";
 
 // Load environment variables
 config({ path: ".env.local" });
@@ -16,6 +17,63 @@ async function seedDatabase() {
   console.log("🌱 Starting database seed operation...");
 
   try {
+    // Create users
+    console.log("👥 Creating users...");
+    const users = [
+      {
+        id: uuidv4(),
+        name: "John Doe",
+        email: "john.doe@example.com",
+        emailVerified: true,
+        image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        name: "Jane Smith",
+        email: "jane.smith@example.com",
+        emailVerified: true,
+        image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        name: "Mike Johnson",
+        email: "mike.johnson@example.com",
+        emailVerified: false,
+        image: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        name: "Sarah Wilson",
+        email: "sarah.wilson@example.com",
+        emailVerified: true,
+        image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: uuidv4(),
+        name: "Alex Chen",
+        email: "alex.chen@example.com",
+        emailVerified: false,
+        image: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    ];
+
+    const insertedUsers = await db
+      .insert(user)
+      .values(users)
+      .returning();
+
+    console.log(`✅ Created ${insertedUsers.length} users`);
+
     // Create a single test
     // const testId = uuidv4();
     const testId = "2a7ac609-3959-4f4f-b46c-0e876a4e5d8e";
