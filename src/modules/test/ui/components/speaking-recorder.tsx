@@ -1,6 +1,9 @@
 import { Button } from "@/components/ui/button";
+import { uploadFilesToBucket } from "@/lib/storage";
+import { isNil } from "lodash-es";
 import { MicIcon, SquareIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useAnswers } from "../../hooks/use-answers";
 import { useTest } from "../../hooks/use-test";
 
 export const SpeakingRecorder = () => {
@@ -9,10 +12,13 @@ export const SpeakingRecorder = () => {
     setSpeakingPhase,
     activeQuestionGroup,
     questionId,
+    questionNumber,
     goToNextQuestion,
     finishComponent,
     test,
   } = useTest();
+
+  const { setAnswer } = useAnswers();
 
   const [isRecording, setIsRecording] = useState(false);
   const [hasRecording, setHasRecording] = useState(false);
@@ -66,14 +72,54 @@ export const SpeakingRecorder = () => {
     }
   };
 
-  const finishRecording = () => {
+  const finishRecording = async () => {
     stopRecording();
+
+    // Upload the recorded audio to Supabase storage
+    if (audioBlobRef.current) {
+      try {
+        // Convert Blob to File object for upload
+        const audioFile = new File(
+          [audioBlobRef.current],
+          "speaking-response.wav",
+          {
+            type: "audio/wav",
+          },
+        );
+
+        const uploadResults = await uploadFilesToBucket({
+          files: [audioFile],
+          bucket: "files",
+        });
+
+        // Get the uploaded file URL and console.log it
+        const uploadedFile = uploadResults[0];
+        if (uploadedFile && "publicUrl" in uploadedFile) {
+          console.log("Audio uploaded successfully:", uploadedFile.publicUrl);
+
+          // Save the audio URL to the answers context
+          if (questionId && !isNil(questionNumber)) {
+            setAnswer(
+              questionId,
+              questionNumber,
+              "audio_response",
+              uploadedFile.publicUrl,
+            );
+          }
+        } else {
+          console.log("Audio upload failed or returned null");
+        }
+      } catch (error) {
+        console.error("Error uploading audio:", error);
+      }
+    }
+
     setSpeakingPhase("examiner");
 
-    const speakingQuestion = test.questions.filter(
+    const speakingQuestion = test?.questions.filter(
       (q) => q.component === "speaking",
     );
-    const isLastSpeakingQuestion = speakingQuestion.at(-1)?.id === questionId;
+    const isLastSpeakingQuestion = speakingQuestion?.at(-1)?.id === questionId;
     if (isLastSpeakingQuestion) {
       finishComponent();
     } else {

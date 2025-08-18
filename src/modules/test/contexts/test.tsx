@@ -136,39 +136,25 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     return questionGroups.find((group) => group.id === groupId) || null;
   }, [questionGroups, groupId]);
 
-  // Sync the active question, part and component with the questionGroups
+  // Sync the active part and component with the questionGroups
   useEffect(() => {
-    const { questions = [] } = activeQuestionGroup || {};
-    const groupFirstQuestion = questions[0] as Question | undefined;
+    // Update component if needed - check inside the setter function
+    setComponent((currentComponent) => {
+      const shouldUpdateComponent =
+        activeQuestionGroup?.component &&
+        currentComponent !== activeQuestionGroup.component;
+      return shouldUpdateComponent
+        ? activeQuestionGroup.component
+        : currentComponent;
+    });
 
-    const shouldUpdateComponent =
-      activeQuestionGroup?.component &&
-      component !== activeQuestionGroup?.component;
-    if (shouldUpdateComponent) {
-      setComponent(activeQuestionGroup.component);
-    }
-
-    const shouldUpdatePart =
-      activeQuestionGroup?.part && part !== activeQuestionGroup.part;
-    if (shouldUpdatePart) {
-      setPart(activeQuestionGroup.part);
-    }
-
-    const questionIds = questions?.map((q) => q.id);
-    const shouldUpdateQuestionId =
-      groupFirstQuestion?.id && !questionIds.includes(questionId as string);
-    if (shouldUpdateQuestionId) {
-      // setQuestionId(groupFirstQuestion.id);
-    }
-  }, [
-    activeQuestionGroup,
-    component,
-    part,
-    questionId,
-    setComponent,
-    setPart,
-    setQuestionId,
-  ]);
+    // Update part if needed - check inside the setter function
+    setPart((currentPart) => {
+      const shouldUpdatePart =
+        activeQuestionGroup?.part && currentPart !== activeQuestionGroup.part;
+      return shouldUpdatePart ? activeQuestionGroup.part : currentPart;
+    });
+  }, [activeQuestionGroup, setComponent, setPart]);
 
   // Find active question
   const activeQuestion = useMemo(() => {

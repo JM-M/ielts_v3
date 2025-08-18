@@ -10,6 +10,7 @@ interface AnswerContextType {
     questionId: string,
     questionNumber: number,
     value: string | string[],
+    audioUrl?: string,
   ) => void;
   getAnswer: (questionId: string, questionNumber: number) => Answer | undefined;
   getAnswersForQuestion: (questionId: string) => Answer[];
@@ -43,6 +44,7 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
     questionId: string,
     questionNumber: number,
     value: string | string[],
+    audioUrl?: string,
   ) => {
     setAnswers((prev) => {
       // Remove existing answer for this question number
@@ -57,7 +59,7 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
       // Add new answer
       return [
         ...filtered,
-        { questionId, questionNumber, value, type: "single_mcq" },
+        { questionId, questionNumber, value, type: "single_mcq", audioUrl },
       ];
     });
   };

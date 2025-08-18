@@ -3,7 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { useTest } from "../../hooks/use-test";
 
 export const SpeakingExaminer = () => {
-  const { speakingPhase, setSpeakingPhase, activeQuestion } = useTest();
+  const {
+    speakingPhase,
+    setSpeakingPhase,
+    activeQuestion,
+    questionId,
+    questionNumber,
+  } = useTest();
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -11,16 +17,21 @@ export const SpeakingExaminer = () => {
 
   const audioUrl = activeQuestion?.audioUrl;
 
+  console.log("activeQuestion id:", activeQuestion?.id);
+  console.log({ questionId, questionNumber });
+
   useEffect(() => {
-    console.log("speakingPhase", speakingPhase);
-    console.log("audioUrl", audioUrl);
-    console.log("isPlaying", isPlaying);
+    // console.log("speakingPhase", speakingPhase);
+    // console.log("audioUrl", audioUrl);
+    // console.log("isPlaying", isPlaying);
     if (speakingPhase === "examiner" && audioUrl && !isPlaying) {
       playAudio();
     }
   }, [speakingPhase, audioUrl]);
 
   const playAudio = async () => {
+    console.log("playing audio");
+    console.log("audioUrl", audioUrl);
     if (!audioUrl) return;
 
     setIsLoading(true);

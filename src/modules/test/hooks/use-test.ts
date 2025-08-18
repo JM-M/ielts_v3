@@ -53,15 +53,32 @@ export const useTest = () => {
     }
   };
 
+  // Sync the question ID and number with the group ID
+  const syncQuestionWithGroup = (groupId: string) => {
+    const targetGroup = questionGroups.find((group) => group.id === groupId);
+    if (targetGroup) {
+      const groupFirstQuestion = targetGroup.questions[0];
+      if (
+        questionId &&
+        !targetGroup.questions.map((q) => q.id).includes(questionId)
+      ) {
+        setQuestionId(groupFirstQuestion.id);
+        setQuestionNumber(groupFirstQuestion.start);
+      }
+    }
+  };
+
   const goToNextQuestionGroup = () => {
     if (nextQuestionGroupId) {
       setGroupIdAndSyncContext(nextQuestionGroupId);
+      syncQuestionWithGroup(nextQuestionGroupId);
     }
   };
 
   const goToPreviousQuestionGroup = () => {
     if (previousQuestionGroupId) {
       setGroupIdAndSyncContext(previousQuestionGroupId);
+      syncQuestionWithGroup(previousQuestionGroupId);
     }
   };
 
@@ -136,6 +153,16 @@ export const useTest = () => {
         // Get the first group ID from the first part
         if (firstPart.groups.length > 0) {
           setGroupIdAndSyncContext(firstPart.groups[0].id);
+        }
+
+        // Get the first question ID from the first part
+        if (firstPart.questions.length > 0) {
+          setQuestionId(firstPart.questions[0].id);
+        }
+
+        // Get the first question number from the first part
+        if (firstPart.questions.length > 0) {
+          setQuestionNumber(firstPart.questions[0].start);
         }
       }
 

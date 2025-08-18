@@ -142,6 +142,7 @@ export const answer = pgTable("answer", {
   })
     .notNull()
     .$type<QuestionType>(),
+  audioUrl: text("audio_url"), // Add audio URL field for speaking responses
   createdAt: timestamp("created_at")
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),

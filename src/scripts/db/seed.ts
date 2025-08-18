@@ -296,8 +296,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 41, // Changed from 1 to 41
-        end: 41, // Changed from 1 to 41
+        start: 1,
+        end: 1,
       },
       // Writing Group 2: Academic Writing Task 2
       {
@@ -312,8 +312,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 42, // Changed from 2 to 42
-        end: 42, // Changed from 2 to 42
+        start: 2,
+        end: 2,
       },
       // Speaking Group 1: Speaking Part 1
       {
@@ -328,8 +328,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 43, // Changed from 1 to 43
-        end: 47, // Changed from 5 to 47
+        start: 1,
+        end: 1,
       },
       // Speaking Group 2: Speaking Part 2
       {
@@ -344,8 +344,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 48, // Changed from 6 to 48
-        end: 48, // Changed from 6 to 48
+        start: 2,
+        end: 2,
       },
       // Speaking Group 3: Speaking Part 3
       {
@@ -360,8 +360,8 @@ async function seedDatabase() {
           completionValueType: "one_word" as const,
         },
         matchOptions: [],
-        start: 49, // Changed from 7 to 49
-        end: 51, // Changed from 9 to 51
+        start: 3,
+        end: 4,
       },
     ];
 
@@ -611,46 +611,40 @@ async function seedDatabase() {
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get("writing_41")!, // Changed from writing_1 to writing_41
+        groupId: groupMap.get("writing_1")!,
         component: "writing" as const,
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
             "Academic Writing Task 1: Describe the information shown in the chart below. You should write at least 150 words.",
         }),
-        start: 41,
-        end: 41,
+        start: 1,
+        end: 1,
       },
 
       // Writing Question 2
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get("writing_42")!, // Changed from writing_2 to writing_42
+        groupId: groupMap.get("writing_2")!,
         component: "writing" as const,
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
             "Academic Writing Task 2: Discuss the advantages and disadvantages of remote work. You should write at least 250 words.",
         }),
-        start: 42,
-        end: 42,
+        start: 2,
+        end: 2,
       },
 
-      // Speaking Questions Part 1 (43-47)
-      ...Array.from({ length: 5 }, (_, index) => {
-        const questionNumber = index + 43;
-        const questions = [
-          "Tell me about your hometown.",
-          "What do you do for work?",
-          "Do you enjoy reading?",
-          "What's your favorite type of music?",
-          "How do you spend your weekends?",
-        ];
+      // Speaking Questions Part 1 (1)
+      ...Array.from({ length: 1 }, (_, index) => {
+        const questionNumber = index + 1;
+        const questions = ["Tell me about your hometown."];
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get("speaking_43")!, // Changed from speaking_1 to speaking_43
+          groupId: groupMap.get("speaking_1")!,
           component: "speaking" as const,
           contentJSONstring: JSON.stringify({
             type: "simple_text",
@@ -658,38 +652,37 @@ async function seedDatabase() {
           }),
           start: questionNumber,
           end: questionNumber,
-          audioUrl: `https://example.com/speaking-${questionNumber}.mp3`,
+          audioUrl: `https://milvus-1.s3.us-east-1.amazonaws.com/speaking-1.mp3`,
         };
       }),
 
-      // Speaking Question Part 2 (48)
+      // Speaking Question Part 2 (2)
       {
         id: uuidv4(),
         testId,
-        groupId: groupMap.get("speaking_48")!, // Changed from speaking_6 to speaking_48
+        groupId: groupMap.get("speaking_2")!,
         component: "speaking" as const,
         contentJSONstring: JSON.stringify({
           type: "simple_text",
           content:
             "Describe a place you would like to visit. You should say: where it is, when you would like to go there, what you would do there, and explain why you would like to visit this place.",
         }),
-        start: 48,
-        end: 48,
-        audioUrl: "https://example.com/speaking-48.mp3",
+        start: 2,
+        end: 2,
+        audioUrl: "https://milvus-1.s3.us-east-1.amazonaws.com/speaking-2.mp3",
       },
 
-      // Speaking Questions Part 3 (49-51)
-      ...Array.from({ length: 3 }, (_, index) => {
-        const questionNumber = index + 49;
+      // Speaking Questions Part 3 (3-4)
+      ...Array.from({ length: 2 }, (_, index) => {
+        const questionNumber = index + 3;
         const questions = [
           "What are the benefits of traveling to different countries?",
           "How has tourism changed in recent years?",
-          "Do you think people should travel more or less?",
         ];
         return {
           id: uuidv4(),
           testId,
-          groupId: groupMap.get("speaking_49")!, // Changed from speaking_7 to speaking_49
+          groupId: groupMap.get("speaking_3")!,
           component: "speaking" as const,
           contentJSONstring: JSON.stringify({
             type: "simple_text",
@@ -697,7 +690,7 @@ async function seedDatabase() {
           }),
           start: questionNumber,
           end: questionNumber,
-          audioUrl: `https://example.com/speaking-${questionNumber}.mp3`,
+          audioUrl: `https://milvus-1.s3.us-east-1.amazonaws.com/speaking-${index + 3}.mp3`,
         };
       }),
     ];
