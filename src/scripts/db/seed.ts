@@ -9,6 +9,7 @@ import {
   question,
   questionGroup,
   test,
+  testSession,
 } from "../../db/schema/test";
 import { authClient } from "../../lib/auth-client";
 
@@ -38,25 +39,25 @@ async function seedDatabase() {
         image:
           "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
       },
-      {
-        name: "Mike Johnson",
-        email: "mike.johnson@example.com",
-        emailVerified: false,
-        image: null,
-      },
-      {
-        name: "Sarah Wilson",
-        email: "sarah.wilson@example.com",
-        emailVerified: true,
-        image:
-          "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-      },
-      {
-        name: "Alex Chen",
-        email: "alex.chen@example.com",
-        emailVerified: false,
-        image: null,
-      },
+      // {
+      //   name: "Mike Johnson",
+      //   email: "mike.johnson@example.com",
+      //   emailVerified: false,
+      //   image: null,
+      // },
+      // {
+      //   name: "Sarah Wilson",
+      //   email: "sarah.wilson@example.com",
+      //   emailVerified: true,
+      //   image:
+      //     "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+      // },
+      // {
+      //   name: "Alex Chen",
+      //   email: "alex.chen@example.com",
+      //   emailVerified: false,
+      //   image: null,
+      // },
     ];
 
     // Create users one by one using better-auth signup
@@ -145,6 +146,24 @@ async function seedDatabase() {
       .returning();
 
     console.log("✅ Test created successfully:", insertedTest.name);
+
+    // Create a test session for the first user
+    const testSessionId = "3b8ac609-3959-4f4f-b46c-0e876a4e5d8e";
+    console.log(`🎯 Creating test session with ID: ${testSessionId}`);
+
+    const [insertedTestSession] = await db
+      .insert(testSession)
+      .values({
+        id: testSessionId,
+        userId: createdUsers[0].id, // Use the first created user
+        testId: testId,
+      })
+      .returning();
+
+    console.log(
+      "✅ Test session created successfully for user:",
+      createdUsers[0].email,
+    );
 
     // Create passages
     const passages = [
@@ -745,6 +764,9 @@ async function seedDatabase() {
     console.log("🎉 Database seeding completed successfully!");
     console.log(`📊 Summary:`);
     console.log(`   - Test: ${insertedTest.name}`);
+    console.log(
+      `   - Test Session: ${insertedTestSession.id} for user ${createdUsers[0].email}`,
+    );
     console.log(`   - Passages: ${insertedPassages.length}`);
     console.log(`   - Question Groups: ${insertedGroups.length}`);
     console.log(`   - Questions: ${insertedQuestions.length}`);

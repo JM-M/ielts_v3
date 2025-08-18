@@ -1,23 +1,18 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { constructTest, getTest, scoreTest } from "../server/functions";
+import { constructTest, scoreTest } from "../server/functions";
 
 export const useTestApi = () => {
-  const { testId } = useParams();
-
-  const getTestQuery = useQuery({
-    queryKey: ["get-test", { testId }],
-    queryFn: async () => await getTest(testId as string),
-  });
+  const { testSessionId } = useParams();
 
   const constructTestQuery = useQuery({
-    queryKey: ["construct-test", { testId }],
-    queryFn: async () => await constructTest(testId as string),
+    queryKey: ["construct-test", { testSessionId }],
+    queryFn: async () => await constructTest(testSessionId as string),
   });
 
   const scoreTestMutation = useMutation({
     mutationFn: async () => {
-      const result = await scoreTest(testId as string);
+      const result = await scoreTest(testSessionId as string);
       console.log(
         "🔍 Scoring result:",
         result.reading.scoredAnswers.map(
@@ -29,7 +24,6 @@ export const useTestApi = () => {
   });
 
   return {
-    getTestQuery,
     constructTestQuery,
     scoreTestMutation,
   };

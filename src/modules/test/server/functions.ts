@@ -8,31 +8,29 @@ import {
   question,
   questionGroup,
   test,
+  testSession,
 } from "@/db/schema/test";
-import { eq } from "drizzle-orm";
-import { Answer, Test, TestScoreResult } from "../types";
+import { eq, InferInsertModel } from "drizzle-orm";
+import { Test, TestScoreResult } from "../types";
 import { calculateComponentScore } from "../utils/scoring";
 
-export const getTest = async (testId: string) => {
-  return (await db.select().from(test).where(eq(test.id, testId)))[0];
+export const saveAnswers = async (
+  answers: InferInsertModel<typeof answer>[],
+) => {
+  await db.insert(answer).values(answers);
 };
 
-export const saveAnswers = async ({
-  answers,
-  testId,
-}: {
-  answers: Answer[];
-  testId: string;
-}) => {
-  await db.insert(answer).values(
-    answers.map((answer) => ({
-      ...answer,
-      testId,
-    })),
-  );
-};
+export const constructTest = async (
+  testSessionId: string,
+): Promise<Test | null> => {
+  const testSessionRecord = await db
+    .select()
+    .from(testSession)
+    .where(eq(testSession.id, testSessionId));
+  if (!testSessionRecord.length) return null;
 
-export const constructTest = async (testId: string): Promise<Test | null> => {
+  const { testId } = testSessionRecord[0];
+
   // Fetch the test record
   const testRecord = await db.select().from(test).where(eq(test.id, testId));
   if (!testRecord.length) return null;
@@ -96,7 +94,19 @@ export const constructTest = async (testId: string): Promise<Test | null> => {
   return constructedTest;
 };
 
-export const scoreTest = async (testId: string): Promise<TestScoreResult> => {
+export const scoreTest = async (
+  testSessionId: string,
+): Promise<TestScoreResult> => {
+  const testSessionRecord = await db
+    .select()
+    .from(testSession)
+    .where(eq(testSession.id, testSessionId));
+  if (!testSessionRecord.length) {
+    throw new Error("Test session not found");
+  }
+
+  const { testId } = testSessionRecord[0];
+
   // Get answers with question component information
   const answersWithComponent = await db
     .select({
@@ -107,6 +117,7 @@ export const scoreTest = async (testId: string): Promise<TestScoreResult> => {
       value: answer.value,
       type: answer.type,
       component: question.component,
+      testSessionId: answer.testSessionId,
       createdAt: answer.createdAt,
       updatedAt: answer.updatedAt,
     })

@@ -16,6 +16,7 @@ import {
   QuestionType,
   TestType,
 } from "../../modules/test/types";
+import { user } from "./auth";
 
 // Test table
 export const test = pgTable("test", {
@@ -128,6 +129,9 @@ export const answer = pgTable("answer", {
   testId: uuid("test_id")
     .notNull()
     .references(() => test.id, { onDelete: "cascade" }),
+  testSessionId: uuid("test_session_id")
+    .notNull()
+    .references(() => testSession.id, { onDelete: "cascade" }),
   questionId: uuid("question_id")
     .notNull()
     .references(() => question.id, { onDelete: "cascade" }),
@@ -171,3 +175,38 @@ export const answerKey = pgTable("answer_key", {
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),
 });
+
+// Test Session table - tracks which test a user is currently taking
+export const testSession = pgTable(
+  "test_session",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv4()),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    testId: uuid("test_id")
+      .notNull()
+      .references(() => test.id, { onDelete: "cascade" }),
+    // status: text("status", {
+    //   enum: ["in_progress", "completed", "paused", "abandoned"],
+    // })
+    //   .notNull()
+    //   .$defaultFn(() => "in_progress"),
+    // completedAt: timestamp("completed_at"),
+    createdAt: timestamp("created_at")
+      .$defaultFn(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    updatedAt: timestamp("updated_at")
+      .$defaultFn(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  // (table) => [
+  //   // Ensure one active session per user per test
+  //   unique().on(table.userId, table.testId, table.status),
+  //   // Indexes for common queries
+  //   index("user_status_idx").on(table.userId, table.status),
+  //   index("test_status_idx").on(table.testId, table.status),
+  // ],
+);
