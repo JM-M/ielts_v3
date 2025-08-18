@@ -1,4 +1,6 @@
-import { createContext, useMemo, useState } from "react";
+import { createContext, useEffect, useMemo, useState } from "react";
+import { useDebouncedCallback } from "use-debounce";
+import { useAnswersApi } from "../hooks/use-answers-api";
 import { Answer } from "../types";
 
 // Answer context interface
@@ -25,6 +27,17 @@ export const AnswerContext = createContext<AnswerContextType | undefined>(
 // Provider component
 export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
   const [answers, setAnswers] = useState<Answer[]>([]);
+
+  const { saveAnswersMutation } = useAnswersApi();
+
+  const debouncedSaveAnswers = useDebouncedCallback(
+    saveAnswersMutation.mutate,
+    2000,
+  );
+
+  useEffect(() => {
+    debouncedSaveAnswers(answers);
+  }, [answers]);
 
   const setAnswer = (
     questionId: string,

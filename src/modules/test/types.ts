@@ -138,3 +138,30 @@ export interface ComponentQuestionNumber {
   groupId: string;
   part: string;
 }
+
+// Scoring result types
+export interface ScoredAnswer {
+  id: string;
+  testId: string;
+  questionId: string;
+  questionNumber: number;
+  value: string | string[];
+  type: QuestionType;
+  component?: string;
+  correct: boolean;
+  score: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface ComponentScore {
+  totalScore: number;
+  totalQuestions: number;
+  scoredAnswers: ScoredAnswer[];
+}
+
+export interface TestScoreResult {
+  reading: ComponentScore;
+  listening: ComponentScore;
+  overall: ComponentScore;
+}

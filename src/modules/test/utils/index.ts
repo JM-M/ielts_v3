@@ -6,7 +6,7 @@ import {
   Test,
   TestComponent,
   TestPart,
-} from "./types";
+} from "../types";
 
 // Utility function to create simple text content
 export const createSimpleTextContent = (text: string): string => {

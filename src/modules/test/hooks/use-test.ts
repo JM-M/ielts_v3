@@ -4,6 +4,7 @@
 import { useContext, useMemo } from "react";
 import { TestContext } from "../contexts/test";
 import { ComponentName } from "../types";
+import { useTestApi } from "./use-test-api";
 
 // Helper function to generate question numbers for a given range
 const generateQuestionNumbers = (start: number, end: number): number[] => {
@@ -31,6 +32,8 @@ export const useTest = () => {
     setTestStatus,
     componentQuestionNumbers,
   } = context;
+
+  const { scoreTestMutation } = useTestApi();
 
   const goToNextQuestion = () => {
     const { questions = [] } = activeQuestionGroup || {};
@@ -148,6 +151,7 @@ export const useTest = () => {
 
   const finishTest = () => {
     setTestStatus("finished");
+    scoreTestMutation.mutate();
   };
 
   const switchToComponent = (newComponent: ComponentName) => {
