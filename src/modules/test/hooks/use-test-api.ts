@@ -13,15 +13,12 @@ export const useTestApi = () => {
   const scoreTestMutation = useMutation({
     mutationFn: async () => {
       const result = await scoreTest(testSessionId as string);
-      console.log(
-        "🔍 Scoring result:",
-        result.reading.scoredAnswers.map(
-          (r) => `${r.questionNumber}-${r.correct}`,
-        ),
-      );
+      console.log("🔍 Scoring result:", result);
       return result;
     },
   });
+
+  // console.log("Score:", scoreTestMutation.data);
 
   return {
     constructTestQuery,

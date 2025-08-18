@@ -211,3 +211,41 @@ export const testSession = pgTable(
   //   index("test_status_idx").on(table.testId, table.status),
   // ],
 );
+
+// Test Result table - stores final scores and band scores
+export const testResult = pgTable("test_result", {
+  id: uuid("id")
+    .primaryKey()
+    .$defaultFn(() => uuidv4()),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  testId: uuid("test_id")
+    .notNull()
+    .references(() => test.id, { onDelete: "cascade" }),
+  testSessionId: uuid("test_session_id")
+    .notNull()
+    .references(() => testSession.id, { onDelete: "cascade" }),
+
+  // Component scores (raw scores)
+  listeningScore: integer("listening_score"),
+  readingScore: integer("reading_score"),
+  writingScore: integer("writing_score"),
+  speakingScore: integer("speaking_score"),
+
+  // Band scores (IELTS band scores 0-9)
+  listeningBand: integer("listening_band"),
+  readingBand: integer("reading_band"),
+  writingBand: integer("writing_band"),
+  speakingBand: integer("speaking_band"),
+
+  // Overall band score
+  overallBand: integer("overall_band").notNull(),
+
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+});

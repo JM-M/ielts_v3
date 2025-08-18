@@ -129,6 +129,7 @@ export function scoreSingleAnswer(
 
   return {
     ...answer,
+    audioUrl: answer.audioUrl || undefined,
     correct,
     score: correct ? 1 : 0,
   };
@@ -241,13 +242,96 @@ export function calculateComponentScore(
   );
   const totalQuestions = scoredAnswers.length;
 
+  // Determine component type to calculate appropriate band score
+  const component = scoredAnswers[0]?.component || "reading";
+  let bandScore: number;
+
+  if (component === "listening") {
+    bandScore = convertListeningScoreToBand(totalScore);
+  } else if (component === "reading") {
+    bandScore = convertReadingScoreToBand(totalScore);
+  } else {
+    // For other components (writing, speaking), we'll need different logic
+    // For now, default to 0 or implement specific scoring later
+    bandScore = 0;
+  }
+
   console.log(
-    `🎯 Final Score: ${totalScore}/${totalQuestions} (${Math.round((totalScore / totalQuestions) * 100)}%)`,
+    `🎯 Final Score: ${totalScore}/${totalQuestions} (${Math.round((totalScore / totalQuestions) * 100)}%) - Band: ${bandScore}`,
   );
 
   return {
     totalScore,
     totalQuestions,
     scoredAnswers,
+    bandScore,
   };
+}
+
+/**
+ * Convert raw score (out of 40) to IELTS band score for Listening component
+ * Based on IELTS scoring tables from https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail
+ * @param rawScore - Raw score out of 40
+ * @returns IELTS band score (0-9)
+ */
+export function convertListeningScoreToBand(rawScore: number): number {
+  if (rawScore < 0 || rawScore > 40) {
+    throw new Error("Raw score must be between 0 and 40");
+  }
+
+  // Based on IELTS Listening scoring table
+  if (rawScore >= 35) return 8;
+  if (rawScore >= 30) return 7;
+  if (rawScore >= 23) return 6;
+  if (rawScore >= 16) return 5;
+  if (rawScore >= 10) return 4;
+  if (rawScore >= 5) return 3;
+  if (rawScore >= 2) return 2;
+  if (rawScore >= 1) return 1;
+  return 0; // No correct answers
+}
+
+/**
+ * Convert raw score (out of 40) to IELTS band score for Reading component (Academic)
+ * Based on IELTS scoring tables from https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail
+ * @param rawScore - Raw score out of 40
+ * @returns IELTS band score (0-9)
+ */
+export function convertReadingScoreToBand(rawScore: number): number {
+  if (rawScore < 0 || rawScore > 40) {
+    throw new Error("Raw score must be between 0 and 40");
+  }
+
+  // Based on IELTS Academic Reading scoring table
+  if (rawScore >= 35) return 8;
+  if (rawScore >= 30) return 7;
+  if (rawScore >= 23) return 6;
+  if (rawScore >= 15) return 5;
+  if (rawScore >= 10) return 4;
+  if (rawScore >= 5) return 3;
+  if (rawScore >= 2) return 2;
+  if (rawScore >= 1) return 1;
+  return 0; // No correct answers
+}
+
+/**
+ * Get detailed band score description for any IELTS band
+ * @param bandScore - IELTS band score (0-9)
+ * @returns Description of the band score level
+ */
+export function getBandScoreDescription(bandScore: number): string {
+  const descriptions: Record<number, string> = {
+    9: "Expert - Fully operational command of the language",
+    8: "Very good - Fully operational command with occasional unsystematic inaccuracies",
+    7: "Good - Operational command with occasional inaccuracies and misunderstandings",
+    6: "Competent - Effective command despite some inaccuracies and misunderstandings",
+    5: "Modest - Partial command, copes with overall meaning in most situations",
+    4: "Limited - Basic competence limited to familiar situations",
+    3: "Extremely limited - Conveys and understands only general meaning in very familiar situations",
+    2: "Intermittent - Great difficulty understanding spoken and written English",
+    1: "Non-user - No ability to use the language except a few isolated words",
+    0: "Did not attempt the test",
+  };
+
+  return descriptions[bandScore] || "Invalid band score";
 }

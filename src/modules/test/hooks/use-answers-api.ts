@@ -19,12 +19,6 @@ export const useAnswersApi = () => {
         })),
       );
     },
-    onSuccess: () => {
-      console.log("Answers saved successfully");
-    },
-    onError: (error) => {
-      console.error("Error saving answers:", error);
-    },
   });
 
   return {

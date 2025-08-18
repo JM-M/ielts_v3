@@ -17,9 +17,6 @@ export const SpeakingExaminer = () => {
 
   const audioUrl = activeQuestion?.audioUrl;
 
-  console.log("activeQuestion id:", activeQuestion?.id);
-  console.log({ questionId, questionNumber });
-
   useEffect(() => {
     // console.log("speakingPhase", speakingPhase);
     // console.log("audioUrl", audioUrl);
@@ -30,8 +27,6 @@ export const SpeakingExaminer = () => {
   }, [speakingPhase, audioUrl]);
 
   const playAudio = async () => {
-    console.log("playing audio");
-    console.log("audioUrl", audioUrl);
     if (!audioUrl) return;
 
     setIsLoading(true);

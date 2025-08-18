@@ -8,6 +8,7 @@ import {
   question,
   questionGroup,
   test,
+  testResult,
   testSession,
 } from "@/db/schema/test";
 import { eq, InferInsertModel } from "drizzle-orm";
@@ -105,7 +106,7 @@ export const scoreTest = async (
     throw new Error("Test session not found");
   }
 
-  const { testId } = testSessionRecord[0];
+  const { testId, userId } = testSessionRecord[0];
 
   // Get answers with question component information
   const answersWithComponent = await db
@@ -116,6 +117,7 @@ export const scoreTest = async (
       questionNumber: answer.questionNumber,
       value: answer.value,
       type: answer.type,
+      audioUrl: answer.audioUrl,
       component: question.component,
       testSessionId: answer.testSessionId,
       createdAt: answer.createdAt,
@@ -167,13 +169,22 @@ export const scoreTest = async (
     listeningAnswerKeys,
   );
 
-  console.log("🔍 Reading answers:", readingAnswers.length);
-  console.log("🔍 Reading answer keys:", readingAnswerKeys.length);
-  console.log("🔍 Reading score:", readingScore.scoredAnswers.length);
+  // Calculate average and round to nearest 0.5
+  const rawAverageBandScore =
+    (readingScore.bandScore + listeningScore.bandScore) / 2;
+  const overallBandScore = Math.round(rawAverageBandScore * 2) / 2;
 
-  console.log("🔍 Listening answers:", listeningAnswers.length);
-  console.log("🔍 Listening answer keys:", listeningAnswerKeys.length);
-  console.log("🔍 Listening score:", listeningScore.scoredAnswers.length);
+  // Save results to testResult table
+  await db.insert(testResult).values({
+    userId,
+    testId,
+    testSessionId,
+    readingScore: readingScore.totalScore,
+    listeningScore: listeningScore.totalScore,
+    readingBand: readingScore.bandScore,
+    listeningBand: listeningScore.bandScore,
+    overallBand: overallBandScore,
+  });
 
   return {
     reading: readingScore,
@@ -186,6 +197,7 @@ export const scoreTest = async (
         ...readingScore.scoredAnswers,
         ...listeningScore.scoredAnswers,
       ],
+      bandScore: overallBandScore,
     },
   };
 };

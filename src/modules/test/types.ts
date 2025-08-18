@@ -160,6 +160,7 @@ export interface ComponentScore {
   totalScore: number;
   totalQuestions: number;
   scoredAnswers: ScoredAnswer[];
+  bandScore: number;
 }
 
 export interface TestScoreResult {
