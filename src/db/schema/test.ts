@@ -1,5 +1,6 @@
 import { QUESTION_TYPES } from "@/modules/test/constants";
 import {
+  decimal,
   integer,
   jsonb,
   pgTable,
@@ -233,14 +234,14 @@ export const testResult = pgTable("test_result", {
   writingScore: integer("writing_score"),
   speakingScore: integer("speaking_score"),
 
-  // Band scores (IELTS band scores 0-9)
-  listeningBand: integer("listening_band"),
-  readingBand: integer("reading_band"),
-  writingBand: integer("writing_band"),
-  speakingBand: integer("speaking_band"),
+  // Band scores (IELTS band scores 0-9, can include decimals like 7.5)
+  listeningBand: decimal("listening_band", { precision: 3, scale: 1 }),
+  readingBand: decimal("reading_band", { precision: 3, scale: 1 }),
+  writingBand: decimal("writing_band", { precision: 3, scale: 1 }),
+  speakingBand: decimal("speaking_band", { precision: 3, scale: 1 }),
 
-  // Overall band score
-  overallBand: integer("overall_band").notNull(),
+  // Overall band score (can include decimals like 7.5)
+  overallBand: decimal("overall_band", { precision: 3, scale: 1 }).notNull(),
 
   createdAt: timestamp("created_at")
     .$defaultFn(() => /* @__PURE__ */ new Date())

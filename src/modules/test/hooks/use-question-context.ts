@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { QuestionContext } from "../contexts/question-context";
+import { QuestionContext } from "../contexts/question";
 
 export const useQuestionContext = () => {
   const context = useContext(QuestionContext);

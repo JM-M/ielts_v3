@@ -11,7 +11,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useTest } from "../../hooks/use-test";
 
 export const FinishTestDialog = () => {
-  const { testId } = useParams();
+  const { testSessionId } = useParams();
   const router = useRouter();
 
   const { testStatus } = useTest();
@@ -27,7 +27,7 @@ export const FinishTestDialog = () => {
           your answers.
         </DialogDescription>
         <DialogFooter>
-          <Button onClick={() => router.push(`/tests/${testId}/review`)}>
+          <Button onClick={() => router.push(`/tests/${testSessionId}/review`)}>
             Review Answers
           </Button>
         </DialogFooter>

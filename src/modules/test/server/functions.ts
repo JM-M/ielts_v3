@@ -201,3 +201,14 @@ export const scoreTest = async (
     },
   };
 };
+
+export const getResult = async (testSessionId: string) => {
+  console.log("getting result");
+  const result = (
+    await db
+      .select()
+      .from(testResult)
+      .where(eq(testResult.testSessionId, testSessionId))
+  )[0];
+  return result;
+};

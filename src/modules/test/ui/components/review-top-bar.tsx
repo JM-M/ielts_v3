@@ -7,6 +7,7 @@ import {
   MicIcon,
   PenToolIcon,
 } from "lucide-react";
+import { useResultApi } from "../../hooks/use-result-api";
 import { useTest } from "../../hooks/use-test";
 import { ComponentName } from "../../types";
 
@@ -14,23 +15,40 @@ const componentConfig = {
   listening: {
     icon: HeadphonesIcon,
     label: "Listening",
+    bandKey: "listeningBand" as const,
   },
   reading: {
     icon: BookOpenIcon,
     label: "Reading",
+    bandKey: "readingBand" as const,
   },
   writing: {
     icon: PenToolIcon,
     label: "Writing",
+    bandKey: "writingBand" as const,
   },
   speaking: {
     icon: MicIcon,
     label: "Speaking",
+    bandKey: "speakingBand" as const,
   },
 } as const;
 
 export const ReviewTopBar = () => {
   const { testComponents, component, switchToComponent } = useTest();
+
+  const { resultQuery } = useResultApi();
+  const { overallBand, ...componentBands } = resultQuery.data || {};
+
+  const getComponentBandScore = (componentName: string) => {
+    const config =
+      componentConfig[componentName as keyof typeof componentConfig];
+    if (!config) return null;
+
+    const bandScore =
+      componentBands[config.bandKey as keyof typeof componentBands];
+    return bandScore || null;
+  };
 
   const handleTabChange = (value: string) => {
     const newComponent = value as
@@ -53,7 +71,7 @@ export const ReviewTopBar = () => {
           <Button className="bg-foreground/80 px-1.5">
             Overall{" "}
             <Badge variant="secondary" className="rounded-sm">
-              7.5
+              {overallBand}
             </Badge>
           </Button>
           <TabsList className="h-10 w-fit">
@@ -65,6 +83,10 @@ export const ReviewTopBar = () => {
               if (!config) return null;
 
               const IconComponent = config.icon;
+              const componentBandScore = getComponentBandScore(
+                testComponent.name,
+              );
+
               return (
                 <TabsTrigger
                   key={testComponent.name}
@@ -76,7 +98,7 @@ export const ReviewTopBar = () => {
                     {config.label}
                   </span>
                   <Badge variant="secondary" className="rounded-sm">
-                    7.5
+                    {componentBandScore || "—"}
                   </Badge>
                 </TabsTrigger>
               );

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useTest } from "@/modules/test/hooks/use-test";
 import { Question, QuestionType } from "@/modules/test/types";
-import { QuestionProvider } from "../../../contexts/question-context";
+import { QuestionProvider } from "../../../contexts/question";
 import { Completion } from "./completion";
 import { MultipleMCQQuestion } from "./multiple_mcq";
 import { SingleMCQQuestion } from "./single_mcq";
