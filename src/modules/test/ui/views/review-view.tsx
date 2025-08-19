@@ -7,7 +7,7 @@ import { ReviewUI } from "../components/review-ui";
 
 export const ReviewView = () => {
   return (
-    <Providers>
+    <Providers mode="review">
       <div className="relative flex min-h-screen flex-col">
         <ReviewTopBar />
         <ReviewUI />

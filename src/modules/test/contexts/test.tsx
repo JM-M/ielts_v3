@@ -4,6 +4,7 @@ import { useTestApi } from "../hooks/use-test-api";
 import {
   ComponentName,
   ComponentQuestionNumber,
+  Mode,
   Question,
   QuestionGroupWithQuestions,
   SpeakingPhase,
@@ -40,9 +41,15 @@ export const TestContext = createContext({
   setSpeakingPhase: (phase: SpeakingPhase) => {},
   testStatus: "not_started" as TestStatus,
   setTestStatus: (status: TestStatus) => {},
+  mode: "test" as Mode,
 });
 
-export const TestProvider = ({ children }: { children: React.ReactNode }) => {
+interface TestProviderProps {
+  children: React.ReactNode;
+  mode: Mode;
+}
+
+export const TestProvider = ({ children, mode }: TestProviderProps) => {
   const [test, setTest] = useState<Test | null>(null);
   const [component, setComponent] = useState<ComponentName | null>(null);
   const [part, setPart] = useState<string | null>(null);
@@ -244,6 +251,7 @@ export const TestProvider = ({ children }: { children: React.ReactNode }) => {
     setSpeakingPhase,
     testStatus,
     setTestStatus,
+    mode, // Technically not state, but it's passed in as a prop
     // Other stuff
     componentParts,
     activePart,

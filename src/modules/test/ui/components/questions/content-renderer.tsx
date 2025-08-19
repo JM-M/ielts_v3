@@ -1,7 +1,7 @@
 "use client";
 
 import { parseQuestionContent } from "../../../utils";
-import { RichText } from "../rich-text";
+import { RichText } from "./rich-text";
 
 interface ContentRendererProps {
   contentJSONstring: string;

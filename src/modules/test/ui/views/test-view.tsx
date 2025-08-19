@@ -8,7 +8,7 @@ import { TestUI } from "../components/test-ui";
 
 export const TestView = () => {
   return (
-    <Providers>
+    <Providers mode="test">
       <FinishTestDialog />
       <div className="relative flex min-h-screen flex-col">
         <TestTopBar />

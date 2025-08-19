@@ -168,3 +168,5 @@ export interface TestScoreResult {
   listening: ComponentScore;
   overall: ComponentScore;
 }
+
+export type Mode = "test" | "review";
