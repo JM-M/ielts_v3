@@ -52,7 +52,7 @@ export const BlankComponent = ({ node }: NodeProps) => {
   return (
     <span
       className={cn(
-        "my-0.5 inline-flex h-fit w-fit items-center gap-2 rounded-lg border-2 px-3",
+        "my-0.5 inline-flex h-fit w-max items-center gap-2 rounded-lg border-2 px-3",
         {
           "border-primary": isActive,
         },
