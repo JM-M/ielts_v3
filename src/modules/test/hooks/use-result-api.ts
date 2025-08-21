@@ -1,16 +1,25 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { getResult } from "../server/actions";
+import { getAnswerKeys, getResult } from "../server/actions";
+import { useTest } from "./use-test";
 
 export const useResultApi = () => {
   const { testSessionId } = useParams();
+  const { mode, test } = useTest();
 
   const resultQuery = useQuery({
     queryKey: ["result"],
     queryFn: async () => await getResult(testSessionId as string),
   });
 
+  const answerKeysQuery = useQuery({
+    queryKey: ["answer-keys"],
+    queryFn: async () => await getAnswerKeys(test!.id),
+    enabled: mode === "review" && !!test?.id,
+  });
+
   return {
     resultQuery,
+    answerKeysQuery,
   };
 };

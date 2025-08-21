@@ -7,7 +7,7 @@ import { useQuestionContext } from "@/modules/test/hooks/use-question-context";
 import { useTest } from "@/modules/test/hooks/use-test";
 import { Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
-import { CheckIcon, XIcon } from "lucide-react";
+import { CorrectnessIcon } from "../../../correctness-icon";
 
 interface NodeProps {
   node: {
@@ -25,12 +25,12 @@ export const BlankComponent = ({ node }: NodeProps) => {
   } = useTest();
   const { question } = useQuestionContext();
   const { getAnswer } = useAnswers();
-  const { setCompletionAnswer } = useAnswerHelpers();
+  const { setCompletionAnswer, isAnswerCorrect } = useAnswerHelpers();
 
   const questionNumber = node.attrs.questionNumber || 1;
   const answer = getAnswer(question.id, questionNumber);
 
-  const { value: currentAnswer, isCorrect } = answer || {};
+  const { value: currentAnswer } = answer || {};
 
   const isTestMode = mode === "test";
   const isActive = currentQuestionNumber === questionNumber;
@@ -46,8 +46,6 @@ export const BlankComponent = ({ node }: NodeProps) => {
       setQuestionNumber(questionNumber);
     }
   };
-
-  const Icon = isCorrect ? CheckIcon : XIcon;
 
   return (
     <span
@@ -73,11 +71,9 @@ export const BlankComponent = ({ node }: NodeProps) => {
         readOnly={!isTestMode}
         autoGrow
       />
-      <Icon
-        className={cn("size-4", {
-          "text-green-500": isCorrect,
-          "text-red-500": !isCorrect,
-        })}
+      <CorrectnessIcon
+        className="size-4"
+        isCorrect={isAnswerCorrect(question.id, questionNumber)}
       />
     </span>
   );

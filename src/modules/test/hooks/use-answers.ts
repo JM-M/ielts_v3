@@ -46,6 +46,11 @@ export const useAnswerHelpers = () => {
     return answer?.value as string | undefined;
   };
 
+  const isAnswerCorrect = (questionId: string, questionNumber: number) => {
+    const answer = getAnswer(questionId, questionNumber);
+    return !!answer?.isCorrect;
+  };
+
   return {
     setSimpleAnswer,
     setMultipleMCQAnswer,
@@ -54,6 +59,7 @@ export const useAnswerHelpers = () => {
     getMultipleMCQAnswer,
     getCompletionAnswer,
     hasAnswer,
+    isAnswerCorrect,
   };
 };
 

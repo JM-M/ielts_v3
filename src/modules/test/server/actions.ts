@@ -227,7 +227,7 @@ export const getResult = async (testSessionId: string) => {
       .from(testResult)
       .where(eq(testResult.testSessionId, testSessionId))
   )[0];
-  return result;
+  return result || null;
 };
 
 export const getAnswers = async (testSessionId: string) => {
@@ -236,4 +236,12 @@ export const getAnswers = async (testSessionId: string) => {
     .from(answer)
     .where(eq(answer.testSessionId, testSessionId));
   return answers;
+};
+
+export const getAnswerKeys = async (testId: string) => {
+  const answerKeys = await db
+    .select()
+    .from(answerKey)
+    .where(eq(answerKey.testId, testId));
+  return answerKeys;
 };

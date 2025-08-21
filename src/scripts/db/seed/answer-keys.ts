@@ -38,8 +38,8 @@ function createAnswerKeyForQuestion(
       break;
 
     case "multiple_mcq":
-      // For multiple MCQ, all options are correct
-      correctAnswers = ["a", "b", "c", "d"];
+      // For multiple MCQ, 2 options are correct
+      correctAnswers = ["b", "c"];
       break;
 
     case "true_false":
@@ -72,7 +72,7 @@ function createAnswerKeyForQuestion(
 
 export async function seedAnswerKeys(
   insertedQuestions: any[],
-  insertedGroups: any[]
+  insertedGroups: any[],
 ) {
   console.log("🔑 Creating answer keys...");
 
