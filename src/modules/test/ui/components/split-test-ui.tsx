@@ -16,7 +16,7 @@ export const SplitTestUI = ({ leftPanel, rightPanel }: SplitTestUIProps) => {
   const isMobile = useIsMobile();
 
   return (
-    <div className="flex w-full flex-1 flex-col md:max-h-screen">
+    <div className="flex w-full flex-1 flex-col md:max-h-[calc(100vh-158px)]">
       <ResizablePanelGroup
         direction={isMobile ? "vertical" : "horizontal"}
         className="w-full flex-1 p-0 md:max-h-[calc(100vh-140px)]"

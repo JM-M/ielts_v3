@@ -7,7 +7,7 @@ import { useQuestionContext } from "@/modules/test/hooks/use-question-context";
 import { useTest } from "@/modules/test/hooks/use-test";
 import { Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
-import { CorrectnessIcon } from "../../../correctness-icon";
+import { CorrectnessIcon } from "../../correctness-icon";
 
 interface NodeProps {
   node: {
@@ -41,10 +41,8 @@ export const BlankComponent = ({ node }: NodeProps) => {
     }
   };
 
-  const handleFocus = () => {
-    if (!isTestMode) {
-      setQuestionNumber(questionNumber);
-    }
+  const handleClick = () => {
+    setQuestionNumber(questionNumber);
   };
 
   return (
@@ -53,8 +51,10 @@ export const BlankComponent = ({ node }: NodeProps) => {
         "my-0.5 inline-flex h-fit w-max items-center gap-2 rounded-lg border-2 px-3",
         {
           "border-primary": isActive,
+          "cursor-pointer": !isTestMode,
         },
       )}
+      onClick={handleClick}
     >
       <Input
         className={cn(
@@ -67,7 +67,6 @@ export const BlankComponent = ({ node }: NodeProps) => {
         placeholder={`${questionNumber}.`}
         value={currentAnswer || ""}
         onChange={handleValueChange}
-        onFocus={handleFocus}
         readOnly={!isTestMode}
         autoGrow
       />

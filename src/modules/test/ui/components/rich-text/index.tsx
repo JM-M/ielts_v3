@@ -5,7 +5,7 @@ import { JSONContent } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
 import { renderToReactElement } from "@tiptap/static-renderer";
 import { useMemo } from "react";
-import { useQuestionContext } from "../../../../hooks/use-question-context";
+import { useQuestionContext } from "../../../hooks/use-question-context";
 import {
   BlankComponent,
   BlankExtension,

@@ -46,7 +46,7 @@ const QuestionComponent = ({
 };
 
 export const Questions = () => {
-  const { activeQuestionGroup, component, test } = useTest();
+  const { activeQuestionGroup, component } = useTest();
   const { type = "single_mcq", questions = [] } = activeQuestionGroup || {};
 
   const isGrid = !["completion"].includes(type) && component === "listening";

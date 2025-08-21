@@ -11,8 +11,8 @@ import { useTest } from "@/modules/test/hooks/use-test";
 import { Question } from "@/modules/test/types";
 import { Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
-import { useAnswerHelpers } from "../../../../../hooks/use-answers";
-import { useQuestionContext } from "../../../../../hooks/use-question-context";
+import { useAnswerHelpers } from "../../../../hooks/use-answers";
+import { useQuestionContext } from "../../../../hooks/use-question-context";
 
 interface NodeProps {
   node: {

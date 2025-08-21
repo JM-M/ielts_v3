@@ -18,7 +18,7 @@ interface SingleMCQProps {
 export const SingleMCQQuestion = ({ question }: SingleMCQProps) => {
   const { id, contentJSONstring, options = [], start, end } = question;
 
-  const { mode } = useTest();
+  const { mode, setQuestionNumber, setQuestionIdAndSyncContext } = useTest();
   const isTestMode = mode === "test";
 
   const { setSimpleAnswer, getSimpleAnswer, isAnswerCorrect } =
@@ -36,8 +36,13 @@ export const SingleMCQQuestion = ({ question }: SingleMCQProps) => {
     setSimpleAnswer(id, start, value, "single_mcq");
   };
 
+  const handleClick = () => {
+    setQuestionIdAndSyncContext(id);
+    setQuestionNumber(start);
+  };
+
   return (
-    <div>
+    <div onClick={handleClick}>
       <div>
         <Numbering start={start} end={end} />
         <ContentRenderer contentJSONstring={contentJSONstring} />

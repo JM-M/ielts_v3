@@ -12,7 +12,7 @@ import { ContentRenderer } from "./content-renderer";
 import { Numbering } from "./numbering";
 
 export const TrueFalseQuestion = ({ question }: { question: Question }) => {
-  const { mode } = useTest();
+  const { mode, setQuestionNumber, setQuestionIdAndSyncContext } = useTest();
   const isTestMode = mode === "test";
 
   const { setSimpleAnswer, getSimpleAnswer, isAnswerCorrect } =
@@ -38,8 +38,13 @@ export const TrueFalseQuestion = ({ question }: { question: Question }) => {
     setSimpleAnswer(question.id, start, value, "true_false");
   };
 
+  const handleClick = () => {
+    setQuestionIdAndSyncContext(question.id);
+    setQuestionNumber(question.start);
+  };
+
   return (
-    <div>
+    <div onClick={handleClick}>
       <div>
         <Numbering start={start} end={end} />
         <ContentRenderer contentJSONstring={contentJSONstring} />
