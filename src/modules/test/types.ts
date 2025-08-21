@@ -111,6 +111,7 @@ export interface Answer {
   questionNumber: number; // The specific question number (1-10 for a range)
   value: string | string[]; // Single value or array for multiple_mcq
   type: QuestionType;
+  isCorrect?: boolean;
   audioUrl?: string; // Add audio URL field for speaking responses
 }
 

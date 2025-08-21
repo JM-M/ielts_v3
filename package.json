@@ -8,9 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "db:push": "drizzle-kit push",
-    "db:seed": "bun run src/scripts/db/seed.ts",
+    "db:seed": "bun run src/scripts/db/seed/index.ts",
     "db:nuke": "bun run src/scripts/db/nuke.ts",
-    "db:reset": "bun run src/scripts/db/nuke.ts && sleep 1 && drizzle-kit push && sleep 1 && bun run src/scripts/db/seed.ts"
+    "db:reset": "bun run src/scripts/db/nuke.ts && sleep 1 && drizzle-kit push && sleep 1 && bun run src/scripts/db/seed/index.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.1.1",

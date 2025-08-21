@@ -1,12 +1,13 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { useAnswerHelpers, useAnswers } from "@/modules/test/hooks/use-answers";
+import { useQuestionContext } from "@/modules/test/hooks/use-question-context";
 import { useTest } from "@/modules/test/hooks/use-test";
-import { Question } from "@/modules/test/types";
 import { Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
-import { useAnswerHelpers } from "../../../../../hooks/use-answers";
-import { useQuestionContext } from "../../../../../hooks/use-question-context";
+import { CheckIcon, XIcon } from "lucide-react";
 
 interface NodeProps {
   node: {
@@ -16,83 +17,69 @@ interface NodeProps {
   };
 }
 
-export const TestBlankComponent = ({
-  node,
-  question,
-  questionNumber,
-  currentAnswer,
-  setCompletionAnswer,
-}: {
-  node: NodeProps["node"];
-  question: Question;
-  questionNumber: number;
-  currentAnswer: string;
-  setCompletionAnswer: (
-    questionId: string,
-    questionNumber: number,
-    value: string,
-  ) => void;
-}) => {
+export const BlankComponent = ({ node }: NodeProps) => {
+  const {
+    mode,
+    questionNumber: currentQuestionNumber,
+    setQuestionNumber,
+  } = useTest();
+  const { question } = useQuestionContext();
+  const { getAnswer } = useAnswers();
+  const { setCompletionAnswer } = useAnswerHelpers();
+
+  const questionNumber = node.attrs.questionNumber || 1;
+  const answer = getAnswer(question.id, questionNumber);
+
+  const { value: currentAnswer, isCorrect } = answer || {};
+
+  const isTestMode = mode === "test";
+  const isActive = currentQuestionNumber === questionNumber;
+
   const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCompletionAnswer(question.id, questionNumber, e.target.value);
+    if (isTestMode) {
+      setCompletionAnswer(question.id, questionNumber, e.target.value);
+    }
   };
 
+  const handleFocus = () => {
+    if (!isTestMode) {
+      setQuestionNumber(questionNumber);
+    }
+  };
+
+  const Icon = isCorrect ? CheckIcon : XIcon;
+
   return (
-    <Input
-      className="my-0.5 inline-block h-7 min-w-[100px] text-center placeholder:font-semibold"
-      placeholder={`${questionNumber}.`}
-      value={currentAnswer || ""}
-      onChange={handleValueChange}
-      autoGrow
-    />
-  );
-};
-
-export const ReviewBlankComponent = ({
-  node,
-  questionNumber,
-  currentAnswer,
-}: {
-  node: NodeProps["node"];
-  questionNumber: number;
-  currentAnswer: string;
-}) => {
-  return (
-    <Input
-      className="my-0.5 inline-block h-7 min-w-[100px] text-center placeholder:font-semibold"
-      placeholder={`${questionNumber}.`}
-      value={currentAnswer}
-      readOnly
-      autoGrow
-    />
-  );
-};
-
-export const BlankComponent = ({ node }: NodeProps) => {
-  const { mode } = useTest();
-  const { question } = useQuestionContext();
-  const { getCompletionAnswer, setCompletionAnswer } = useAnswerHelpers();
-  const questionNumber = node.attrs.questionNumber || 1;
-
-  const currentAnswer = getCompletionAnswer(question.id, questionNumber);
-
-  if (mode === "test") {
-    return (
-      <TestBlankComponent
-        node={node}
-        question={question}
-        questionNumber={questionNumber}
-        currentAnswer={currentAnswer || ""}
-        setCompletionAnswer={setCompletionAnswer}
+    <span
+      className={cn(
+        "my-0.5 inline-flex h-fit w-fit items-center gap-2 rounded-lg border-2 px-3",
+        {
+          "border-primary": isActive,
+        },
+      )}
+    >
+      <Input
+        className={cn(
+          "inline-block h-7 border-none p-0 text-center outline-none placeholder:font-semibold",
+          {
+            "cursor-pointer": !isTestMode,
+            "min-w-[100px]": isTestMode,
+          },
+        )}
+        placeholder={`${questionNumber}.`}
+        value={currentAnswer || ""}
+        onChange={handleValueChange}
+        onFocus={handleFocus}
+        readOnly={!isTestMode}
+        autoGrow
       />
-    );
-  }
-  return (
-    <ReviewBlankComponent
-      node={node}
-      questionNumber={questionNumber}
-      currentAnswer={currentAnswer || ""}
-    />
+      <Icon
+        className={cn("size-4", {
+          "text-green-500": isCorrect,
+          "text-red-500": !isCorrect,
+        })}
+      />
+    </span>
   );
 };
 

@@ -1,6 +1,7 @@
 import { createContext, useEffect, useMemo, useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import { useAnswersApi } from "../hooks/use-answers-api";
+import { useTest } from "../hooks/use-test";
 import { Answer } from "../types";
 
 // Answer context interface
@@ -29,7 +30,21 @@ export const AnswerContext = createContext<AnswerContextType | undefined>(
 export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
   const [answers, setAnswers] = useState<Answer[]>([]);
 
-  const { saveAnswersMutation } = useAnswersApi();
+  const { mode } = useTest();
+  const { saveAnswersMutation, answersQuery } = useAnswersApi();
+
+  // Update answers
+  useEffect(() => {
+    if (answersQuery.data) {
+      setAnswers(
+        answersQuery.data.map((answer) => ({
+          ...answer,
+          audioUrl: answer.audioUrl || undefined,
+          isCorrect: answer.isCorrect || undefined,
+        })),
+      );
+    }
+  }, [answersQuery.data, mode]);
 
   const debouncedSaveAnswers = useDebouncedCallback(
     saveAnswersMutation.mutate,

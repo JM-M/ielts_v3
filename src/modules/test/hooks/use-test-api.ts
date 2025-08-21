@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { constructTest, scoreTest } from "../server/functions";
+import { constructTest, scoreTest } from "../server/actions";
 
 export const useTestApi = () => {
   const { testSessionId } = useParams();
@@ -8,6 +8,7 @@ export const useTestApi = () => {
   const constructTestQuery = useQuery({
     queryKey: ["construct-test", { testSessionId }],
     queryFn: async () => await constructTest(testSessionId as string),
+    staleTime: 1000 * 60 * 60 * 4, // 24 hours
   });
 
   const scoreTestMutation = useMutation({

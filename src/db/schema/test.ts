@@ -1,5 +1,6 @@
 import { QUESTION_TYPES } from "@/modules/test/constants";
 import {
+  boolean,
   decimal,
   integer,
   jsonb,
@@ -144,6 +145,7 @@ export const answer = pgTable("answer", {
     .notNull()
     .$type<QuestionType>(),
   audioUrl: text("audio_url"), // Add audio URL field for speaking responses
+  isCorrect: boolean("is_correct"), // For listening and reading questions
   createdAt: timestamp("created_at")
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { getResult } from "../server/functions";
+import { getResult } from "../server/actions";
 
 export const useResultApi = () => {
   const { testSessionId } = useParams();

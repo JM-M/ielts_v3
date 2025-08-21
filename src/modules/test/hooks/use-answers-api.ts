@@ -1,12 +1,12 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { saveAnswers } from "../server/functions";
+import { getAnswers, saveAnswers } from "../server/actions";
 import { Answer } from "../types";
 import { useTest } from "./use-test";
 
 export const useAnswersApi = () => {
   const { testSessionId } = useParams();
-  const { test } = useTest();
+  const { test, mode } = useTest();
 
   const saveAnswersMutation = useMutation({
     mutationFn: async (answers: Answer[]) => {
@@ -21,7 +21,14 @@ export const useAnswersApi = () => {
     },
   });
 
+  const answersQuery = useQuery({
+    queryKey: ["answers", testSessionId],
+    queryFn: async () => await getAnswers(testSessionId as string),
+    enabled: !!testSessionId,
+  });
+
   return {
     saveAnswersMutation,
+    answersQuery,
   };
 };
