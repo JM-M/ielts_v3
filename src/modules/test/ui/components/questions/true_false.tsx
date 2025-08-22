@@ -31,7 +31,7 @@ export const TrueFalseQuestion = ({ question }: { question: Question }) => {
     { value: "not-given", label: "NOT GIVEN" },
   ];
 
-  const { start, end, contentJSONstring } = question;
+  const { start, end, contentJSONString } = question;
 
   const handleOptionChange = (value: string) => {
     if (!isTestMode) return;
@@ -47,7 +47,7 @@ export const TrueFalseQuestion = ({ question }: { question: Question }) => {
     <div onClick={handleClick}>
       <div>
         <Numbering start={start} end={end} />
-        <ContentRenderer contentJSONstring={contentJSONstring} />
+        <ContentRenderer contentJSONString={contentJSONString} />
       </div>
       <RadioGroup
         value={selectedOption}

@@ -2,7 +2,10 @@ import { db } from "@/db";
 import { question } from "@/db/schema/test";
 import { v4 as uuidv4 } from "uuid";
 
-export async function seedQuestions(testId: string, groupMap: Map<string, string>) {
+export async function seedQuestions(
+  testId: string,
+  groupMap: Map<string, string>,
+) {
   // Create questions
   const questions = [
     // Reading Completion Questions (1-10)
@@ -11,7 +14,7 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
       testId,
       groupId: groupMap.get("reading_1")!,
       component: "reading" as const,
-      contentJSONstring: JSON.stringify({
+      contentJSONString: JSON.stringify({
         type: "doc",
         content: [
           {
@@ -84,9 +87,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
         testId,
         groupId: groupMap.get("reading_11")!,
         component: "reading" as const,
-        contentJSONstring: JSON.stringify({
-          type: "simple_text",
-          content: `What is the main purpose of the passage?`,
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: "What is the main purpose of the passage?",
+                },
+              ],
+            },
+          ],
         }),
         options: [
           {
@@ -123,9 +136,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
         testId,
         groupId: groupMap.get("reading_20")!,
         component: "reading" as const,
-        contentJSONstring: JSON.stringify({
-          type: "simple_text",
-          content: `Which of the following best describes the author's view on climate change?`,
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: "Which of the following best describes the author's view on climate change?",
+                },
+              ],
+            },
+          ],
         }),
         options: [
           {
@@ -162,9 +185,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
         testId,
         groupId: groupMap.get("reading_27")!,
         component: "reading" as const,
-        contentJSONstring: JSON.stringify({
-          type: "simple_text",
-          content: `Which of the following statements are supported by the text?`,
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: "Which of the following statements are supported by the text?",
+                },
+              ],
+            },
+          ],
         }),
         options: [
           {
@@ -213,9 +246,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
         testId,
         groupId: groupMap.get("reading_31")!,
         component: "reading" as const,
-        contentJSONstring: JSON.stringify({
-          type: "simple_text",
-          content: questions[index],
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: questions[index],
+                },
+              ],
+            },
+          ],
         }),
         start: questionNumber,
         end: questionNumber,
@@ -228,10 +271,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
       testId,
       groupId: groupMap.get("writing_1")!,
       component: "writing" as const,
-      contentJSONstring: JSON.stringify({
-        type: "simple_text",
-        content:
-          "Academic Writing Task 1: Describe the information shown in the chart below. You should write at least 150 words.",
+      contentJSONString: JSON.stringify({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                text: "Academic Writing Task 1: Describe the information shown in the chart below. You should write at least 150 words.",
+              },
+            ],
+          },
+        ],
       }),
       start: 1,
       end: 1,
@@ -243,10 +295,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
       testId,
       groupId: groupMap.get("writing_2")!,
       component: "writing" as const,
-      contentJSONstring: JSON.stringify({
-        type: "simple_text",
-        content:
-          "Academic Writing Task 2: Discuss the advantages and disadvantages of remote work. You should write at least 250 words.",
+      contentJSONString: JSON.stringify({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                text: "Academic Writing Task 2: Discuss the advantages and disadvantages of remote work. You should write at least 250 words.",
+              },
+            ],
+          },
+        ],
       }),
       start: 2,
       end: 2,
@@ -261,9 +322,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
         testId,
         groupId: groupMap.get("speaking_1")!,
         component: "speaking" as const,
-        contentJSONstring: JSON.stringify({
-          type: "simple_text",
-          content: questions[index],
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: questions[index],
+                },
+              ],
+            },
+          ],
         }),
         start: questionNumber,
         end: questionNumber,
@@ -277,10 +348,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
       testId,
       groupId: groupMap.get("speaking_2")!,
       component: "speaking" as const,
-      contentJSONstring: JSON.stringify({
-        type: "simple_text",
-        content:
-          "Describe a place you would like to visit. You should say: where it is, when you would like to go there, what you would do there, and explain why you would like to visit this place.",
+      contentJSONString: JSON.stringify({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                text: "Describe a place you would like to visit. You should say: where it is, when you would like to go there, what you would do there, and explain why you would like to visit this place.",
+              },
+            ],
+          },
+        ],
       }),
       start: 2,
       end: 2,
@@ -299,9 +379,19 @@ export async function seedQuestions(testId: string, groupMap: Map<string, string
         testId,
         groupId: groupMap.get("speaking_3")!,
         component: "speaking" as const,
-        contentJSONstring: JSON.stringify({
-          type: "simple_text",
-          content: questions[index],
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: questions[index],
+                },
+              ],
+            },
+          ],
         }),
         start: questionNumber,
         end: questionNumber,

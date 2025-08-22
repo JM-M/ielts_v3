@@ -16,7 +16,7 @@ interface MultipleMCQProps {
 }
 
 export const MultipleMCQQuestion = ({ question }: MultipleMCQProps) => {
-  const { id, contentJSONstring, options = [], start, end } = question;
+  const { id, contentJSONString, options = [], start, end } = question;
 
   const { mode, setQuestionNumber, setQuestionIdAndSyncContext } = useTest();
   const isTestMode = mode === "test";
@@ -51,7 +51,7 @@ export const MultipleMCQQuestion = ({ question }: MultipleMCQProps) => {
     <div onClick={handleClick}>
       <div>
         <Numbering start={start} end={end} />
-        <ContentRenderer contentJSONstring={contentJSONstring} />
+        <ContentRenderer contentJSONString={contentJSONString} />
       </div>
       <ul className="mt-3 space-y-3">
         {options.map((option) => {

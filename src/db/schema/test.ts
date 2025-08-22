@@ -52,7 +52,7 @@ export const passage = pgTable("passage", {
     .references(() => test.id, { onDelete: "cascade" }),
   part: text("part").notNull(),
   title: text("title"),
-  content: text("content").notNull(),
+  contentJSONString: text("content").notNull(),
   createdAt: timestamp("created_at")
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),
@@ -60,6 +60,35 @@ export const passage = pgTable("passage", {
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),
 });
+
+// Passage Segment Highlight table - stores which parts of passages should be highlighted
+export const passageSegmentHighlight = pgTable("passage_segment_highlight", {
+  id: uuid("id")
+    .primaryKey()
+    .$defaultFn(() => uuidv4()),
+  testId: uuid("test_id")
+    .notNull()
+    .references(() => test.id, { onDelete: "cascade" }),
+  questionId: uuid("question_id")
+    .notNull()
+    .references(() => question.id, { onDelete: "cascade" }),
+  questionNumber: integer("question_number").notNull(),
+  passageId: uuid("passage_id")
+    .notNull()
+    .references(() => passage.id, { onDelete: "cascade" }),
+  startPos: integer("start_pos").notNull(),
+  endPos: integer("end_pos").notNull(),
+  highlightedText: text("highlighted_text"),
+  nodePath: jsonb("node_path").$type<number[]>(),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+});
+
+// ... existing code ...
 
 // Question Group table
 export const questionGroup = pgTable("question_group", {
@@ -110,7 +139,7 @@ export const question = pgTable("question", {
   })
     .notNull()
     .$type<ComponentName>(),
-  contentJSONstring: text("content_json_string").notNull(),
+  contentJSONString: text("content_json_string").notNull(),
   options: jsonb("options").$type<Option[]>(),
   start: integer("start").notNull(),
   end: integer("end").notNull(),

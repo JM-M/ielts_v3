@@ -11,7 +11,18 @@ export interface Test {
   questions: Question[];
   groups: QuestionGroup[];
   passages: Passage[];
+  passageSegmentHighlights: PassageSegmentHighlight[];
   allotedTimeSeconds: AllotedTimeSeconds;
+}
+
+export interface PassageSegmentHighlight {
+  id: string;
+  questionId: string;
+  questionNumber: number;
+  passageId: string;
+  startPos: number;
+  endPos: number;
+  nodePath: number[];
 }
 
 // Database schema types
@@ -27,7 +38,7 @@ export interface Passage {
   id: string;
   part: string;
   title?: string;
-  content: string;
+  contentJSONString: string;
 }
 
 export interface TestComponent {
@@ -76,7 +87,7 @@ export interface Question {
   id: string;
   component: ComponentName;
   groupId: string;
-  contentJSONstring: string;
+  contentJSONString: string;
   options?: Option[];
   start: number;
   end: number;

@@ -23,10 +23,10 @@ export const createSimpleTextContent = (text: string): string => {
 
 // Utility function to parse content safely
 export const parseQuestionContent = (
-  contentJSONstring: string,
+  contentJSONString: string,
 ): { text: string; isRichText: boolean } => {
   try {
-    const parsed = JSON.parse(contentJSONstring);
+    const parsed = JSON.parse(contentJSONString);
     // Check if it's a TipTap document structure
     if (parsed.type === "doc" && Array.isArray(parsed.content)) {
       // Extract plain text from TipTap JSON
@@ -42,10 +42,10 @@ export const parseQuestionContent = (
       return { text, isRichText: true };
     }
     // Fallback for plain text
-    return { text: contentJSONstring, isRichText: false };
+    return { text: contentJSONString, isRichText: false };
   } catch {
     // If JSON parsing fails, treat as plain text
-    return { text: contentJSONstring, isRichText: false };
+    return { text: contentJSONString, isRichText: false };
   }
 };
 

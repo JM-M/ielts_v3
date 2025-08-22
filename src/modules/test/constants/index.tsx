@@ -35,7 +35,7 @@ export const INIT_TEST: Test = {
       id: "1",
       component: "listening" as const,
       groupId: "1",
-      contentJSONstring: JSON.stringify({
+      contentJSONString: JSON.stringify({
         type: "doc",
         content: [
           {
@@ -107,7 +107,7 @@ export const INIT_TEST: Test = {
         id: (index + 11).toString(),
         component: "listening" as const,
         groupId: "2",
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `What is the main topic of the conversation?`,
         ),
         options: [
@@ -128,7 +128,7 @@ export const INIT_TEST: Test = {
         id: (index + 16).toString(),
         component: "listening" as const,
         groupId,
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `The speaker mentions that the new policy will be implemented next month.`,
         ),
         start: number,
@@ -142,7 +142,7 @@ export const INIT_TEST: Test = {
         id: (index + 20).toString(),
         component: "listening" as const,
         groupId: "3",
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `Which of the following are mentioned as benefits of the new system?`,
         ),
         options: [
@@ -162,7 +162,7 @@ export const INIT_TEST: Test = {
         id: (index + 27).toString(),
         component: "listening" as const,
         groupId: "3b",
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `Which of the following are mentioned as benefits of the new system?`,
         ),
         options: [
@@ -183,7 +183,7 @@ export const INIT_TEST: Test = {
         id: (index + 31).toString(),
         component: "listening" as const,
         groupId,
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `Does the speaker agree with the proposed changes?`,
         ),
         start: number,
@@ -196,7 +196,7 @@ export const INIT_TEST: Test = {
       id: "41",
       component: "reading" as const,
       groupId: "reading_1",
-      contentJSONstring: JSON.stringify({
+      contentJSONString: JSON.stringify({
         type: "doc",
         content: [
           {
@@ -222,7 +222,7 @@ export const INIT_TEST: Test = {
         id: (index + 51).toString(),
         component: "reading" as const,
         groupId: "reading_2",
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `What is the main purpose of the passage?`,
         ),
         options: [
@@ -243,7 +243,7 @@ export const INIT_TEST: Test = {
         id: (index + 56).toString(),
         component: "reading" as const,
         groupId: `reading_${groupId}`,
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `The author suggests that modern technology has improved communication.`,
         ),
         start: number,
@@ -257,7 +257,7 @@ export const INIT_TEST: Test = {
         id: (index + 60).toString(),
         component: "reading" as const,
         groupId: "reading_3",
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `Which of the following statements are supported by the text?`,
         ),
         options: [
@@ -277,7 +277,7 @@ export const INIT_TEST: Test = {
         id: (index + 67).toString(),
         component: "reading" as const,
         groupId: "reading_3b",
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `Which of the following statements are supported by the text?`,
         ),
         options: [
@@ -298,7 +298,7 @@ export const INIT_TEST: Test = {
         id: (index + 71).toString(),
         component: "reading" as const,
         groupId: `reading_${groupId}`,
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `Does the text mention any environmental concerns?`,
         ),
         start: number,
@@ -311,7 +311,7 @@ export const INIT_TEST: Test = {
       id: "81",
       component: "writing" as const,
       groupId: "writing_1",
-      contentJSONstring: createSimpleTextContent(
+      contentJSONString: createSimpleTextContent(
         "Academic Writing Task 1: Describe the information shown in the chart below.",
       ),
       start: 1,
@@ -322,7 +322,7 @@ export const INIT_TEST: Test = {
       id: "82",
       component: "writing" as const,
       groupId: "writing_2",
-      contentJSONstring: createSimpleTextContent(
+      contentJSONString: createSimpleTextContent(
         "Academic Writing Task 2: Discuss the advantages and disadvantages of remote work.",
       ),
       start: 2,
@@ -336,7 +336,7 @@ export const INIT_TEST: Test = {
         id: (index + 83).toString(),
         component: "speaking" as const,
         groupId: "speaking_1",
-        contentJSONstring: createSimpleTextContent(
+        contentJSONString: createSimpleTextContent(
           `Tell me about your hometown.`,
         ),
         start: number,
@@ -349,7 +349,7 @@ export const INIT_TEST: Test = {
       id: "93",
       component: "speaking" as const,
       groupId: "speaking_2",
-      contentJSONstring: createSimpleTextContent(
+      contentJSONString: createSimpleTextContent(
         "Describe a place you would like to visit. You should say: where it is, when you would like to go there, what you would do there, and explain why you would like to visit this place.",
       ),
       start: 11,
@@ -368,7 +368,7 @@ export const INIT_TEST: Test = {
         id: (index + 94).toString(),
         component: "speaking" as const,
         groupId: "speaking_3",
-        contentJSONstring: createSimpleTextContent(questions[index]),
+        contentJSONString: createSimpleTextContent(questions[index]),
         start: number,
         end: number,
         audioUrl: "https://milvus-1.s3.us-east-1.amazonaws.com/speaking-4.mp3",

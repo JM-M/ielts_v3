@@ -1,7 +1,7 @@
 import { useTest } from "../../hooks/use-test";
 import { ListeningPlayback } from "./listening-review";
 import { QuestionGroup } from "./question-group";
-import { ReviewReadingPassage } from "./review-reading-passage";
+import { ReadingPassage } from "./reading-passage";
 import { SpeakingFeedback } from "./speaking-feedback";
 import { SpeakingPlayback } from "./speaking-playback";
 import { SplitTestUI } from "./split-test-ui";
@@ -20,7 +20,7 @@ export const ReviewUI = () => {
   }
 
   if (component === "reading") {
-    leftPanel = <ReviewReadingPassage />;
+    leftPanel = <ReadingPassage />;
     rightPanel = <QuestionGroup />;
   }
 

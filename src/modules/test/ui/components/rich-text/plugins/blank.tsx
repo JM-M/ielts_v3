@@ -48,7 +48,7 @@ export const BlankComponent = ({ node }: NodeProps) => {
   return (
     <span
       className={cn(
-        "my-0.5 inline-flex h-fit w-max items-center gap-2 rounded-lg border-2 px-3",
+        "my-0.5 inline-flex h-fit w-max items-center gap-2 rounded-lg border-2",
         {
           "border-primary": isActive,
           "cursor-pointer": !isTestMode,
@@ -58,7 +58,7 @@ export const BlankComponent = ({ node }: NodeProps) => {
     >
       <Input
         className={cn(
-          "inline-block h-7 border-none p-0 text-center outline-none placeholder:font-semibold",
+          "inline-block h-7 border-none p-0 px-3 text-center outline-none placeholder:font-semibold",
           {
             "cursor-pointer": !isTestMode,
             "min-w-[100px]": isTestMode,
@@ -69,11 +69,14 @@ export const BlankComponent = ({ node }: NodeProps) => {
         onChange={handleValueChange}
         readOnly={!isTestMode}
         autoGrow
+        disableFocusRing={!isTestMode}
       />
-      <CorrectnessIcon
-        className="size-4"
-        isCorrect={isAnswerCorrect(question.id, questionNumber)}
-      />
+      {!isTestMode && (
+        <CorrectnessIcon
+          className="mr-3 size-4"
+          isCorrect={isAnswerCorrect(question.id, questionNumber)}
+        />
+      )}
     </span>
   );
 };

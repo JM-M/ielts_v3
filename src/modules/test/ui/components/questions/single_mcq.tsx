@@ -16,7 +16,7 @@ interface SingleMCQProps {
 }
 
 export const SingleMCQQuestion = ({ question }: SingleMCQProps) => {
-  const { id, contentJSONstring, options = [], start, end } = question;
+  const { id, contentJSONString, options = [], start, end } = question;
 
   const { mode, setQuestionNumber, setQuestionIdAndSyncContext } = useTest();
   const isTestMode = mode === "test";
@@ -45,7 +45,7 @@ export const SingleMCQQuestion = ({ question }: SingleMCQProps) => {
     <div onClick={handleClick}>
       <div>
         <Numbering start={start} end={end} />
-        <ContentRenderer contentJSONstring={contentJSONstring} />
+        <ContentRenderer contentJSONString={contentJSONString} />
       </div>
       <RadioGroup value={selectedOption} onValueChange={handleOptionChange}>
         <ul className="mt-3 space-y-3">

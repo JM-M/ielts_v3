@@ -1,5 +1,6 @@
 import { config } from "dotenv";
 import { seedAnswerKeys } from "./answer-keys";
+import { seedPassageSegmentHighlights } from "./passage-segment-highlights";
 import { seedPassages } from "./passages";
 import { seedQuestionGroups } from "./question-groups";
 import { seedQuestions } from "./questions";
@@ -55,6 +56,13 @@ async function seedDatabase() {
       insertedGroups,
     );
 
+    // Create passage segment highlights
+    const insertedHighlights = await seedPassageSegmentHighlights(
+      insertedTest.id,
+      insertedQuestions,
+      insertedPassages,
+    );
+
     console.log("🎉 Database seeding completed successfully!");
     console.log(`📊 Summary:`);
     console.log(`   - Test: ${insertedTest.name}`);
@@ -65,6 +73,7 @@ async function seedDatabase() {
     console.log(`   - Question Groups: ${insertedGroups.length}`);
     console.log(`   - Questions: ${insertedQuestions.length}`);
     console.log(`   - Answer Keys: ${insertedAnswerKeys.length}`);
+    console.log(`   - Passage Highlights: ${insertedHighlights.length}`);
   } catch (error) {
     console.error("❌ Error during database seeding:", error);
     throw error;

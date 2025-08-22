@@ -9,8 +9,8 @@ export const WritingReview = () => {
 
   return (
     <div className="w-full">
-      {question?.contentJSONstring && (
-        <ContentRenderer contentJSONstring={question.contentJSONstring} />
+      {question?.contentJSONString && (
+        <ContentRenderer contentJSONString={question.contentJSONString} />
       )}
 
       <Tabs defaultValue="your-response" className="mt-4 w-full">

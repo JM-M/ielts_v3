@@ -5,6 +5,7 @@ import {
   answer,
   answerKey,
   passage,
+  passageSegmentHighlight,
   question,
   questionGroup,
   test,
@@ -63,6 +64,12 @@ export const constructTest = async (
     .from(question)
     .where(eq(question.testId, testId));
 
+  // Fetch all passage segment highlights for this test
+  const passageSegmentHighlights = await db
+    .select()
+    .from(passageSegmentHighlight)
+    .where(eq(passageSegmentHighlight.testId, testId));
+
   // Construct the Test object according to the interface
   const constructedTest: Test = {
     id: testData.id,
@@ -73,7 +80,16 @@ export const constructTest = async (
       id: p.id,
       part: p.part,
       title: p.title || undefined,
-      content: p.content,
+      contentJSONString: p.contentJSONString,
+    })),
+    passageSegmentHighlights: passageSegmentHighlights.map((p) => ({
+      id: p.id,
+      questionId: p.questionId,
+      questionNumber: p.questionNumber,
+      passageId: p.passageId,
+      startPos: p.startPos,
+      endPos: p.endPos,
+      nodePath: p.nodePath as number[],
     })),
     groups: groups.map((g) => ({
       id: g.id,
@@ -91,7 +107,7 @@ export const constructTest = async (
       id: q.id,
       component: q.component,
       groupId: q.groupId,
-      contentJSONstring: q.contentJSONstring,
+      contentJSONString: q.contentJSONString,
       options: q.options || undefined,
       start: q.start,
       end: q.end,
