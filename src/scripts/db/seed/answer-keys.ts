@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from "uuid";
 
 // Helper function to create answer key for a specific question
 function createAnswerKeyForQuestion(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   question: any,
   questionNumber: number,
   questionType: string,
@@ -71,11 +72,14 @@ function createAnswerKeyForQuestion(
 }
 
 export async function seedAnswerKeys(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   insertedQuestions: any[],
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   insertedGroups: any[],
 ) {
   console.log("🔑 Creating answer keys...");
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const answerKeys: any[] = [];
 
   // Create a map of group IDs to question types for easy reference

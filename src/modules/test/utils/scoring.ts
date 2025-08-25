@@ -214,6 +214,7 @@ export function calculateComponentScore(
     } else {
       // Question was not answered - mark as incorrect with 0 points
       // Try to get component from answerKey if it has it, otherwise default to "reading"
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const component = (answerKey as any).component || "reading";
       const unansweredAnswer: ScoredAnswer = {
         id: `unanswered_${answerKey.questionId}_${answerKey.questionNumber}`,

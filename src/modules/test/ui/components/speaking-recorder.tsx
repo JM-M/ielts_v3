@@ -139,7 +139,7 @@ export const SpeakingRecorder = () => {
         disabled={speakingPhase !== "user" || !isRecording}
       >
         <SquareIcon className="fill-current" />
-        I'm done
+        I&apos;m done
       </Button>
     </div>
   );

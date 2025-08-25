@@ -91,11 +91,15 @@ export async function seedPassageSegmentHighlights(
       if (content.content && Array.isArray(content.content)) {
         // Extract text from each paragraph
         paragraphs = content.content
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           .map((node: any) => {
             if (node.content && Array.isArray(node.content)) {
-              return node.content
-                .map((textNode: any) => textNode.text || "")
-                .join(" ");
+              return (
+                node.content
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  .map((textNode: any) => textNode.text || "")
+                  .join(" ")
+              );
             }
             return node.text || "";
           })

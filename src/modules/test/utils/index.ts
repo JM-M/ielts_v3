@@ -30,6 +30,7 @@ export const parseQuestionContent = (
     // Check if it's a TipTap document structure
     if (parsed.type === "doc" && Array.isArray(parsed.content)) {
       // Extract plain text from TipTap JSON
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const extractText = (node: any): string => {
         if (node.type === "text") return node.text || "";
         if (node.content && Array.isArray(node.content)) {
@@ -71,6 +72,7 @@ export const createComponentParts = (
   return Object.entries(questionGroupByPart).map(([partName, groups]) => {
     const partQuestions = componentQuestions
       .filter((question) => questionGroupIds.includes(question.groupId))
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .sort((a: any, b: any) => a.start - b.start);
 
     return {

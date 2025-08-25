@@ -95,7 +95,7 @@ export const enrichContentWithHighlights = (
   // Handle text nodes - this is where we apply highlights
   if (typeof content === "object" && content.type === "text" && content.text) {
     const text = content.text;
-    let enrichedContent: JSONContent[] = [];
+    const enrichedContent: JSONContent[] = [];
     let currentPos = 0;
 
     // Filter highlights to only include those that match the current node path

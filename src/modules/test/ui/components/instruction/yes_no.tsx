@@ -9,7 +9,7 @@ export const YesNoInstruction = () => {
       <p>
         Do the following statements agree with the information given in{" "}
         {component === "reading" ? "Reading Passage " : "Section "}
-        {activePart.name}
+        {activePart?.name}
       </p>
       <div>
         In boxes <span>{start}</span> to <span>{end}</span> on your answer
