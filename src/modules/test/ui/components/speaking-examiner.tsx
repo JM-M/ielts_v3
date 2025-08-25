@@ -18,9 +18,6 @@ export const SpeakingExaminer = () => {
   const audioUrl = activeQuestion?.audioUrl;
 
   useEffect(() => {
-    // console.log("speakingPhase", speakingPhase);
-    // console.log("audioUrl", audioUrl);
-    // console.log("isPlaying", isPlaying);
     if (speakingPhase === "examiner" && audioUrl && !isPlaying) {
       playAudio();
     }

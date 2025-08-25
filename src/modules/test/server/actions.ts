@@ -8,6 +8,7 @@ import {
   passageSegmentHighlight,
   question,
   questionGroup,
+  recording,
   test,
   testResult,
   testSession,
@@ -70,12 +71,23 @@ export const constructTest = async (
     .from(passageSegmentHighlight)
     .where(eq(passageSegmentHighlight.testId, testId));
 
+  // Fetch all recordings for this test
+  const recordings = await db
+    .select()
+    .from(recording)
+    .where(eq(recording.testId, testId));
+
   // Construct the Test object according to the interface
   const constructedTest: Test = {
     id: testData.id,
     name: testData.name,
     type: testData.type,
     allotedTimeSeconds: testData.allotedTimeSeconds,
+    recordings: recordings.map((r) => ({
+      id: r.id,
+      part: r.part,
+      audioUrl: r.audioUrl,
+    })),
     passages: passages.map((p) => ({
       id: p.id,
       part: p.part,

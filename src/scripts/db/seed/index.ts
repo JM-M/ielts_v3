@@ -4,6 +4,7 @@ import { seedPassageSegmentHighlights } from "./passage-segment-highlights";
 import { seedPassages } from "./passages";
 import { seedQuestionGroups } from "./question-groups";
 import { seedQuestions } from "./questions";
+import { seedRecordings } from "./recordings";
 import { seedTests, seedTestSessions } from "./tests";
 import { seedUsers } from "./users";
 
@@ -25,6 +26,9 @@ async function seedDatabase() {
       insertedTest.id,
       createdUsers[0].id,
     );
+
+    // Create recordings
+    const insertedRecordings = await seedRecordings(insertedTest.id);
 
     // Create passages
     const insertedPassages = await seedPassages(insertedTest.id);
@@ -69,6 +73,7 @@ async function seedDatabase() {
     console.log(
       `   - Test Session: ${insertedTestSession.id} for user ${createdUsers[0].email}`,
     );
+    console.log(`   - Recordings: ${insertedRecordings.length}`);
     console.log(`   - Passages: ${insertedPassages.length}`);
     console.log(`   - Question Groups: ${insertedGroups.length}`);
     console.log(`   - Questions: ${insertedQuestions.length}`);

@@ -1,5 +1,6 @@
 import { useTest } from "../../hooks/use-test";
 import { Instruction } from "./instruction";
+import { ListeningRecording } from "./listening-recording";
 import { QuestionGroup } from "./question-group";
 import { ReadingPassage } from "./reading-passage";
 import { SpeakingExaminer } from "./speaking-examiner";
@@ -15,6 +16,7 @@ export const TestUI = () => {
     <>
       <Instruction />
       <QuestionGroup />
+      <ListeningRecording />
     </>
   );
 

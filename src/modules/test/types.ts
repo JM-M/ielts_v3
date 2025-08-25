@@ -10,6 +10,7 @@ export interface Test {
   type: TestType;
   questions: Question[];
   groups: QuestionGroup[];
+  recordings: Recording[];
   passages: Passage[];
   passageSegmentHighlights: PassageSegmentHighlight[];
   allotedTimeSeconds: AllotedTimeSeconds;
@@ -39,6 +40,12 @@ export interface Passage {
   part: string;
   title?: string;
   contentJSONString: string;
+}
+
+export interface Recording {
+  id: string;
+  part: string;
+  audioUrl: string;
 }
 
 export interface TestComponent {

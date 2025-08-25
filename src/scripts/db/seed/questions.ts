@@ -265,6 +265,261 @@ export async function seedQuestions(
       };
     }),
 
+    // Listening Completion Questions (1-10)
+    {
+      id: uuidv4(),
+      testId,
+      groupId: groupMap.get("listening_1")!,
+      component: "listening" as const,
+      contentJSONString: JSON.stringify({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                text: "The university library is located on the ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " floor of the main building. It is open from ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " AM to ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " PM on weekdays. Students need to bring their ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " to access the facilities. The library has over ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " books and ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " journals. There are ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " study rooms available for group work. The ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " section is on the ground floor, and the ",
+              },
+              { type: "blank" },
+              {
+                type: "text",
+                text: " area is open 24 hours for students.",
+              },
+            ],
+          },
+        ],
+      }),
+      start: 1,
+      end: 10,
+    },
+
+    // Listening Single MCQ Questions (11-19)
+    ...Array.from({ length: 9 }, (_, index) => {
+      const questionNumber = index + 11;
+      return {
+        id: uuidv4(),
+        testId,
+        groupId: groupMap.get("listening_11")!,
+        component: "listening" as const,
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: "What is the main topic of the lecture?",
+                },
+              ],
+            },
+          ],
+        }),
+        options: [
+          {
+            id: `${questionNumber}_a`,
+            text: "Environmental conservation",
+            value: "a",
+          },
+          {
+            id: `${questionNumber}_b`,
+            text: "Economic development",
+            value: "b",
+          },
+          {
+            id: `${questionNumber}_c`,
+            text: "Social media impact",
+            value: "c",
+          },
+          {
+            id: `${questionNumber}_d`,
+            text: "Educational technology",
+            value: "d",
+          },
+        ],
+        start: questionNumber,
+        end: questionNumber,
+      };
+    }),
+
+    // Listening Single MCQ Questions (20-26)
+    ...Array.from({ length: 7 }, (_, index) => {
+      const questionNumber = index + 20;
+      return {
+        id: uuidv4(),
+        testId,
+        groupId: groupMap.get("listening_20")!,
+        component: "listening" as const,
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: "What does the speaker recommend for improving study habits?",
+                },
+              ],
+            },
+          ],
+        }),
+        options: [
+          {
+            id: `${questionNumber}_a`,
+            text: "Studying longer hours",
+            value: "a",
+          },
+          {
+            id: `${questionNumber}_b`,
+            text: "Taking regular breaks",
+            value: "b",
+          },
+          {
+            id: `${questionNumber}_c`,
+            text: "Using only digital resources",
+            value: "c",
+          },
+          {
+            id: `${questionNumber}_d`,
+            text: "Avoiding group study",
+            value: "d",
+          },
+        ],
+        start: questionNumber,
+        end: questionNumber,
+      };
+    }),
+
+    // Listening Multiple MCQ Questions (27-30)
+    ...Array.from({ length: 4 }, (_, index) => {
+      const questionNumber = index + 27;
+      return {
+        id: uuidv4(),
+        testId,
+        groupId: groupMap.get("listening_27")!,
+        component: "listening" as const,
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: "Which of the following facilities are mentioned in the campus tour?",
+                },
+              ],
+            },
+          ],
+        }),
+        options: [
+          {
+            id: `${questionNumber}_a`,
+            text: "Student cafeteria",
+            value: "a",
+          },
+          {
+            id: `${questionNumber}_b`,
+            text: "Sports complex",
+            value: "b",
+          },
+          {
+            id: `${questionNumber}_c`,
+            text: "Medical center",
+            value: "c",
+          },
+          {
+            id: `${questionNumber}_d`,
+            text: "Computer lab",
+            value: "d",
+          },
+        ],
+        start: questionNumber,
+        end: questionNumber,
+      };
+    }),
+
+    // Listening True/False Questions (31-40)
+    ...Array.from({ length: 10 }, (_, index) => {
+      const questionNumber = index + 31;
+      const questions = [
+        "The university was founded in 1965.",
+        "All students must live on campus during their first year.",
+        "The library is closed on weekends.",
+        "There is a shuttle bus service to the city center.",
+        "The campus has its own medical clinic.",
+        "Students can access the gym 24 hours a day.",
+        "The cafeteria serves vegetarian options.",
+        "Parking is free for all students.",
+        "There are study abroad programs available.",
+        "The university has partnerships with local businesses.",
+      ];
+      return {
+        id: uuidv4(),
+        testId,
+        groupId: groupMap.get("listening_31")!,
+        component: "listening" as const,
+        contentJSONString: JSON.stringify({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: questions[index],
+                },
+              ],
+            },
+          ],
+        }),
+        start: questionNumber,
+        end: questionNumber,
+      };
+    }),
+
     // Writing Question 1
     {
       id: uuidv4(),

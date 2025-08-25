@@ -42,6 +42,24 @@ export const test = pgTable("test", {
     .notNull(),
 });
 
+// Recording table
+export const recording = pgTable("recording", {
+  id: uuid("id")
+    .primaryKey()
+    .$defaultFn(() => uuidv4()),
+  testId: uuid("test_id")
+    .notNull()
+    .references(() => test.id, { onDelete: "cascade" }),
+  part: text("part").notNull(),
+  audioUrl: text("audio_url").notNull(),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+});
+
 // Passage table
 export const passage = pgTable("passage", {
   id: uuid("id")
@@ -87,8 +105,6 @@ export const passageSegmentHighlight = pgTable("passage_segment_highlight", {
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),
 });
-
-// ... existing code ...
 
 // Question Group table
 export const questionGroup = pgTable("question_group", {

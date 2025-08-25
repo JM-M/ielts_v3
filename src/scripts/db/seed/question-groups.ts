@@ -85,6 +85,86 @@ export async function seedQuestionGroups(testId: string) {
       start: 31,
       end: 40,
     },
+    // Listening Group 1: Completion type (questions 1-10)
+    {
+      id: uuidv4(),
+      testId,
+      component: "listening" as const,
+      type: "completion" as const,
+      part: "1",
+      title: "Listening Completion Task 1",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 1,
+      end: 10,
+    },
+    // Listening Group 2: Single MCQ type (questions 11-19)
+    {
+      id: uuidv4(),
+      testId,
+      component: "listening" as const,
+      type: "single_mcq" as const,
+      part: "2",
+      title: "Listening Multiple Choice Task 1",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 11,
+      end: 19,
+    },
+    // Listening Group 3: Single MCQ type (questions 20-26)
+    {
+      id: uuidv4(),
+      testId,
+      component: "listening" as const,
+      type: "single_mcq" as const,
+      part: "3",
+      title: "Listening Multiple Choice Task 2",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 20,
+      end: 26,
+    },
+    // Listening Group 3b: Multiple MCQ type (questions 27-30)
+    {
+      id: uuidv4(),
+      testId,
+      component: "listening" as const,
+      type: "multiple_mcq" as const,
+      part: "3",
+      title: "Listening Multiple Choice Task 3",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 27,
+      end: 30,
+    },
+    // Listening Group 4: True/False type (questions 31-40)
+    {
+      id: uuidv4(),
+      testId,
+      component: "listening" as const,
+      type: "true_false" as const,
+      part: "4",
+      title: "Listening True/False Task 1",
+      instruction: {
+        completionType: "notes" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 31,
+      end: 40,
+    },
     // Writing Group 1: Academic Writing Task 1
     {
       id: uuidv4(),

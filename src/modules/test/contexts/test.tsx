@@ -96,9 +96,6 @@ export const TestProvider = ({ children, mode }: TestProviderProps) => {
       if (firstQuestion?.start) {
         setQuestionNumber(firstQuestion.start);
       }
-      // TODO: Consider only doing this after the first question
-      // is answered or when the first question group is presented.
-      setTestStatus("in_progress");
     }
   }, [testComponents, setComponent, setPart, setGroupId, setTestStatus]);
 
@@ -230,7 +227,7 @@ export const TestProvider = ({ children, mode }: TestProviderProps) => {
       }
     });
 
-    return componentQuestionNumbers;
+    return componentQuestionNumbers.sort((a, b) => a.number - b.number);
   }, [test?.questions, test?.groups, component]);
 
   const contextValue = {
