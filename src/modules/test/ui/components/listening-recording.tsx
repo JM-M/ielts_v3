@@ -1,10 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTest } from "../../hooks/use-test";
 
 export const ListeningRecording = () => {
   const { test, testStatus, component, finishComponent } = useTest();
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const currentIndexRef = useRef<number | null>(null);
+  const [recordingIndex, setRecordingIndex] = useState<number>(0);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
 
   // Get all recordings sorted by part order
   const sortedRecordings =
@@ -14,24 +15,19 @@ export const ListeningRecording = () => {
       return partA - partB;
     }) || [];
 
+  // Effect to play next recording when isPlaying becomes false
   useEffect(() => {
     if (
+      !isPlaying &&
+      recordingIndex < sortedRecordings.length &&
       testStatus === "in_progress" &&
-      component === "listening" &&
-      sortedRecordings.length > 0
+      component === "listening"
     ) {
-      playNextRecording();
+      playNextRecording(recordingIndex);
     }
-  }, [testStatus, component, sortedRecordings]);
+  }, [isPlaying, recordingIndex, sortedRecordings, testStatus, component]);
 
-  const playNextRecording = (recordingIndex: number = 0) => {
-    // This prevents the same recording from being played twice
-    if (recordingIndex === currentIndexRef.current) {
-      return;
-    }
-
-    currentIndexRef.current = recordingIndex;
-
+  const playNextRecording = (recordingIndex: number) => {
     if (recordingIndex >= sortedRecordings.length) {
       // All recordings have been played
       finishComponent();
@@ -41,7 +37,7 @@ export const ListeningRecording = () => {
     const currentRecording = sortedRecordings[recordingIndex];
     if (!currentRecording) {
       // Skip to next recording if current one is invalid
-      playNextRecording(recordingIndex + 1);
+      setRecordingIndex(recordingIndex + 1);
       return;
     }
 
@@ -52,6 +48,7 @@ export const ListeningRecording = () => {
       "canplaythrough",
       () => {
         audio.play();
+        setIsPlaying(true);
       },
       { once: true },
     );
@@ -59,8 +56,8 @@ export const ListeningRecording = () => {
     audio.addEventListener(
       "ended",
       () => {
-        // Recursively play next recording
-        playNextRecording(recordingIndex + 1);
+        setIsPlaying(false);
+        setRecordingIndex(recordingIndex + 1);
       },
       { once: true },
     );
@@ -68,9 +65,8 @@ export const ListeningRecording = () => {
     audio.addEventListener(
       "error",
       () => {
-        console.error("Audio failed to load:", currentRecording.audioUrl);
-        // Recursively play next recording even if this one failed
-        playNextRecording(recordingIndex + 1);
+        setIsPlaying(false);
+        setRecordingIndex(recordingIndex + 1);
       },
       { once: true },
     );
@@ -83,6 +79,9 @@ export const ListeningRecording = () => {
     return () => {
       if (audioRef.current) {
         audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        audioRef.current.src = ""; // Clear the source
+        audioRef.current.load(); // Reset the audio element
         audioRef.current = null;
       }
     };

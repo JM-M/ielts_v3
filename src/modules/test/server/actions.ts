@@ -188,31 +188,32 @@ export const scoreTest = async (
     listeningAnswerKeys,
   );
 
-  // // Update answers with isCorrect field
+  // Update answers with isCorrect field
   const answersWithIsCorrect = [
     ...readingScore.scoredAnswers,
     ...listeningScore.scoredAnswers,
   ]
-    .map((a) => {
-      const answer = answersWithComponent.find((a) => a.id === a.id);
-      if (!answer) {
+    .map((scoredAnswer) => {
+      const originalAnswer = answersWithComponent.find(
+        (answer) => answer.id === scoredAnswer.id,
+      );
+      if (!originalAnswer) {
         return null;
       }
-      return { ...answer, isCorrect: a.correct };
+      return { ...originalAnswer, isCorrect: scoredAnswer.correct };
     })
-    .filter((a) => a !== null);
+    .filter((answer) => answer !== null);
 
-  // Upsert answers with isCorrect field
-  await db
-    .insert(answer)
-    .values(answersWithIsCorrect)
-    .onConflictDoUpdate({
-      target: [answer.id],
-      // set: {
-      //   isCorrect: sql`excluded.isCorrect`,
-      // },
-      set: conflictUpdateSetAllColumns(answer),
-    });
+  if (answersWithIsCorrect.length > 0) {
+    // Upsert answers with isCorrect field
+    await db
+      .insert(answer)
+      .values(answersWithIsCorrect)
+      .onConflictDoUpdate({
+        target: [answer.id],
+        set: conflictUpdateSetAllColumns(answer),
+      });
+  }
 
   // Calculate average and round to nearest 0.5
   const rawAverageBandScore =
