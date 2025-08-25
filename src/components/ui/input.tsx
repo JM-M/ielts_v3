@@ -1,3 +1,5 @@
+"use client";
+
 import autosizeInput from "autosize-input";
 import * as React from "react";
 
