@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Geist_Mono, M_PLUS_Rounded_1c, Work_Sans } from "next/font/google";
-import Providers from "./providers";
+import { Toaster } from "sonner";
 
 import { Footer } from "@/components/layout/footer";
 import { MainNavbar } from "@/components/layout/main-navbar";
 import "./globals.css";
+import Providers from "./providers";
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -38,6 +39,7 @@ export default function RootLayout({
         <body
           className={`${workSans.variable} ${geistMono.variable} ${mPlusRounded1c.variable} bg-gradient-to-br from-blue-50 to-indigo-100 font-sans antialiased`}
         >
+          <Toaster />
           <MainNavbar />
           {children}
           <Footer />

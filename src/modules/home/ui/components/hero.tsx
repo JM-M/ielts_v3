@@ -6,7 +6,7 @@ export const Hero = () => {
       <div className="mx-auto max-w-4xl">
         {/* Main Title */}
         <h1 className="mb-6 text-4xl leading-tight text-gray-700 md:text-6xl">
-          Your Easiest Path to a{" "}
+          Your Easiest Path to a <br className="hidden sm:inline" />
           <span className="font-m-plus-rounded-1c text-blue-600">
             Higher IELTS Score
           </span>

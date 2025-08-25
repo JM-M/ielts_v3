@@ -222,7 +222,7 @@ export const scoreTest = async (
 
   // Save results to testResult table
   await db.insert(testResult).values({
-    userId, // TODO: Fix this
+    userId, // TODO: Fix this type error (remove 'as any' below)
     testId,
     testSessionId,
     readingScore: readingScore.totalScore,
@@ -230,7 +230,8 @@ export const scoreTest = async (
     readingBand: readingScore.bandScore,
     listeningBand: listeningScore.bandScore,
     overallBand: overallBandScore,
-  });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } as any);
 
   return {
     reading: readingScore,
