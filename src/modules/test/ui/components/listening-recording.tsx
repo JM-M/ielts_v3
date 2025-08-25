@@ -6,6 +6,9 @@ export const ListeningRecording = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [recordingIndex, setRecordingIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [hasStarted, setHasStarted] = useState<boolean>(false);
+  const [currentRecordingFinished, setCurrentRecordingFinished] =
+    useState<boolean>(false);
 
   // Get all recordings sorted by part order
   const sortedRecordings =
@@ -15,30 +18,56 @@ export const ListeningRecording = () => {
       return partA - partB;
     }) || [];
 
-  // Effect to play next recording when isPlaying becomes false
+  // Effect to start playing recordings when component becomes active
   useEffect(() => {
     if (
-      !isPlaying &&
+      !hasStarted &&
+      testStatus === "in_progress" &&
+      component === "listening" &&
+      sortedRecordings.length > 0
+    ) {
+      setHasStarted(true);
+      playNextRecording(recordingIndex);
+    }
+  }, [hasStarted, testStatus, component, sortedRecordings.length]);
+
+  // Effect to play next recording when current one finishes
+  useEffect(() => {
+    if (
+      hasStarted &&
+      currentRecordingFinished &&
       recordingIndex < sortedRecordings.length &&
       testStatus === "in_progress" &&
       component === "listening"
     ) {
+      setCurrentRecordingFinished(false); // Reset the flag
       playNextRecording(recordingIndex);
     }
-  }, [isPlaying, recordingIndex, sortedRecordings, testStatus, component]);
+  }, [currentRecordingFinished, hasStarted, testStatus, component]);
 
-  const playNextRecording = (recordingIndex: number) => {
-    if (recordingIndex >= sortedRecordings.length) {
+  const playNextRecording = (index: number) => {
+    if (index >= sortedRecordings.length) {
       // All recordings have been played
       finishComponent();
       return;
     }
 
-    const currentRecording = sortedRecordings[recordingIndex];
+    const currentRecording = sortedRecordings[index];
     if (!currentRecording) {
       // Skip to next recording if current one is invalid
-      setRecordingIndex(recordingIndex + 1);
+      setRecordingIndex(index + 1);
+      setCurrentRecordingFinished(true);
       return;
+    }
+
+    console.log("playing recording: ", index);
+
+    // Clean up any existing audio before creating new one
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current.src = "";
+      audioRef.current.load();
     }
 
     const audio = new Audio(currentRecording.audioUrl);
@@ -57,7 +86,8 @@ export const ListeningRecording = () => {
       "ended",
       () => {
         setIsPlaying(false);
-        setRecordingIndex(recordingIndex + 1);
+        setCurrentRecordingFinished(true);
+        setRecordingIndex(index + 1);
       },
       { once: true },
     );
@@ -66,7 +96,8 @@ export const ListeningRecording = () => {
       "error",
       () => {
         setIsPlaying(false);
-        setRecordingIndex(recordingIndex + 1);
+        setCurrentRecordingFinished(true);
+        setRecordingIndex(index + 1);
       },
       { once: true },
     );
