@@ -43,7 +43,7 @@ export const CTA = () => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-2">
-      <div className="mx-auto flex w-fit items-center justify-center rounded-full border border-blue-600 bg-white p-1">
+      <div className="mx-auto flex w-fit max-w-[calc(100vw_-_48px)] items-center justify-center rounded-full border border-blue-600 bg-white p-1">
         <Input
           placeholder="Enter your email"
           className="min-w-[100px] border-none text-blue-600 shadow-none placeholder:text-blue-600/70"
