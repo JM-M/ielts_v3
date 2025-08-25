@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Work_Sans } from "next/font/google";
+import { Geist_Mono, M_PLUS_Rounded_1c, Work_Sans } from "next/font/google";
 import Providers from "./providers";
 
+import { Footer } from "@/components/layout/footer";
+import { MainNavbar } from "@/components/layout/main-navbar";
 import "./globals.css";
 
 const workSans = Work_Sans({
@@ -12,6 +14,12 @@ const workSans = Work_Sans({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const mPlusRounded1c = M_PLUS_Rounded_1c({
+  variable: "--font-m-plus-rounded-1c",
+  subsets: ["latin"],
+  weight: ["800"],
 });
 
 export const metadata: Metadata = {
@@ -28,9 +36,11 @@ export default function RootLayout({
     <Providers>
       <html lang="en">
         <body
-          className={`${workSans.variable} ${geistMono.variable} font-sans antialiased`}
+          className={`${workSans.variable} ${geistMono.variable} ${mPlusRounded1c.variable} bg-gradient-to-br from-blue-50 to-indigo-100 font-sans antialiased`}
         >
+          <MainNavbar />
           {children}
+          <Footer />
         </body>
       </html>
     </Providers>

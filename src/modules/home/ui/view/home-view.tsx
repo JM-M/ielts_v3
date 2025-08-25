@@ -1,9 +1,13 @@
-import { HomeHero } from "../components/home-hero";
+import { Benefits } from "../components/benefits";
+import { Hero } from "../components/hero";
+import { LowerCTA } from "../components/lower-cta";
 
 export const HomeView = () => {
   return (
     <div className="container mx-auto">
-      <HomeHero />
+      <Hero />
+      <Benefits />
+      <LowerCTA />
     </div>
   );
 };

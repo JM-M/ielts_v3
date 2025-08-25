@@ -1,13 +1,15 @@
 import { CTA } from "./cta";
 
-export const HomeHero = () => {
+export const Hero = () => {
   return (
-    <section className="relative bg-gradient-to-br from-blue-50 to-indigo-100 px-4 py-20 text-center">
+    <section className="relative px-4 py-20 text-center">
       <div className="mx-auto max-w-4xl">
         {/* Main Title */}
-        <h1 className="mb-6 text-4xl leading-tight font-medium text-gray-900 md:text-6xl">
+        <h1 className="mb-6 text-4xl leading-tight text-gray-700 md:text-6xl">
           Your Easiest Path to a{" "}
-          <span className="text-blue-600">Higher IELTS Score</span>
+          <span className="font-m-plus-rounded-1c text-blue-600">
+            Higher IELTS Score
+          </span>
         </h1>
 
         {/* Subtitle */}

@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 export const CTA = () => {
   return (
     <div className="space-y-2">
-      <div className="mx-auto flex w-fit items-center justify-center rounded-full border border-blue-600 p-1">
+      <div className="mx-auto flex w-fit items-center justify-center rounded-full border border-blue-600 bg-white p-1">
         <Input
           placeholder="Enter your email"
           className="border-none text-blue-600 shadow-none placeholder:text-blue-600/70"
@@ -19,7 +19,7 @@ export const CTA = () => {
         </Button>
       </div>
 
-      <p className="text-sm text-gray-500">Join 750+ test takers</p>
+      <p className="text-sm text-gray-500">Join 1750+ test takers</p>
     </div>
   );
 };
