@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { listeningTranscript } from "../../../data/listening-transcript";
+import { listeningTranscript } from "../../../mock-data/listening-transcript";
 import { TranscriptSegment } from "./transcript-segment";
 
 interface AudioTranscriptProps {
@@ -46,7 +46,7 @@ export const AudioTranscript = ({
 
   // Helper function to check if a word has been spoken in the past
   function isWordPast(wordTime: number, currentTime: number): boolean {
-    return currentTime > wordTime - 0.5;
+    return currentTime > wordTime - 0.25;
   }
 
   // Function to seek to a specific time in the audio
