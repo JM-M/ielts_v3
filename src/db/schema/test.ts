@@ -297,3 +297,27 @@ export const testResult = pgTable("test_result", {
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),
 });
+
+export const transcriptHighlight = pgTable("transcript_highlight", {
+  id: uuid("id")
+    .primaryKey()
+    .$defaultFn(() => uuidv4()),
+  testId: uuid("test_id")
+    .notNull()
+    .references(() => test.id, { onDelete: "cascade" }),
+  questionId: uuid("question_id")
+    .notNull()
+    .references(() => question.id, { onDelete: "cascade" }),
+  questionNumber: integer("question_number").notNull(),
+  recordingId: uuid("recording_id")
+    .notNull()
+    .references(() => recording.id, { onDelete: "cascade" }),
+  start_time: integer("start_time").notNull(),
+  end_time: integer("end_time").notNull(),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at")
+    .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+});

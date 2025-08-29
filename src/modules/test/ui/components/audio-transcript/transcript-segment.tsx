@@ -1,10 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { isEqual } from "lodash-es";
 import { memo } from "react";
-import {
-  TranscriptHighlight,
-  TranscriptSegment as TranscriptSegmentType,
-} from "../../../types";
+import { TranscriptSegment as TranscriptSegmentType } from "../../../types";
 
 interface TranscriptSegmentProps {
   segment: TranscriptSegmentType;
@@ -12,7 +10,10 @@ interface TranscriptSegmentProps {
   formatTime: (seconds: number) => string;
   isWordPast: (wordEnd: number, currentTime: number) => boolean;
   seekToTime: (time: number) => void;
-  highlights: TranscriptHighlight[];
+  highlights: {
+    start_time: number;
+    end_time: number;
+  }[];
 }
 
 const TranscriptSegmentComponent = ({
@@ -75,6 +76,11 @@ const arePropsEqual = (
   // If currentTime hasn't changed, no need to re-render
   if (prevProps.currentTime === nextProps.currentTime) {
     return true;
+  }
+
+  // Check if highlights have changed - if they have, we need to re-render
+  if (!isEqual(prevProps.highlights, nextProps.highlights)) {
+    return false;
   }
 
   // Check if the first word in the previous render was still in the future

@@ -216,6 +216,11 @@ export interface Transcript {
 }
 
 export interface TranscriptHighlight {
+  id: string;
   start_time: number;
   end_time: number;
+  questionId: string;
+  questionNumber: number;
+  recordingId: string;
+  testId: string;
 }

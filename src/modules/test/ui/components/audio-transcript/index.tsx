@@ -1,4 +1,5 @@
-import { TranscriptHighlight } from "@/modules/test/types";
+import { useResultApi } from "@/modules/test/hooks/use-result-api";
+import { useTest } from "@/modules/test/hooks/use-test";
 import { useEffect, useMemo, useState } from "react";
 import { listeningTranscript } from "../../../mock-data/listening-transcript";
 import { TranscriptSegment } from "./transcript-segment";
@@ -14,6 +15,32 @@ export const AudioTranscript = ({
 }: AudioTranscriptProps) => {
   const [currentTime, setCurrentTime] = useState(0);
   const { segments } = listeningTranscript;
+
+  const { test, part, questionId, questionNumber } = useTest();
+  const { transcriptHighlightsQuery } = useResultApi();
+
+  const highlights = useMemo(() => {
+    // const recording = test?.recordings.find((r) => r.part === part);
+    // const recordingId = recording?.id;
+    return (
+      transcriptHighlightsQuery.data
+        ?.filter(
+          (h) =>
+            // h.recordingId === recordingId &&
+            h.questionId === questionId && h.questionNumber === questionNumber,
+        )
+        .map((h) => ({
+          start_time: h.start_time,
+          end_time: h.end_time,
+        })) || []
+    );
+  }, [
+    transcriptHighlightsQuery.data,
+    // test?.recordings,
+    // part,
+    questionId,
+    questionNumber,
+  ]);
 
   // Function to merge consecutive segments from the same speaker
   const mergedSegments = useMemo(() => {
@@ -98,7 +125,7 @@ export const AudioTranscript = ({
 
   // Helper function to check if a word has been spoken in the past
   function isWordPast(wordTime: number, currentTime: number): boolean {
-    return currentTime > wordTime;
+    return currentTime > wordTime - 0.25;
   }
 
   // Function to seek to a specific time in the audio
@@ -107,17 +134,6 @@ export const AudioTranscript = ({
       audioRef.current.currentTime = time;
     }
   }
-
-  const highlights: TranscriptHighlight[] = [
-    {
-      start_time: 3.16,
-      end_time: 10,
-    },
-    {
-      start_time: 14,
-      end_time: 20,
-    },
-  ];
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-5">

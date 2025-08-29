@@ -12,6 +12,7 @@ import {
   test,
   testResult,
   testSession,
+  transcriptHighlight,
 } from "@/db/schema/test";
 import { conflictUpdateSetAllColumns } from "@/lib/db/utils";
 import { eq, getTableColumns, InferInsertModel } from "drizzle-orm";
@@ -274,4 +275,12 @@ export const getAnswerKeys = async (testId: string) => {
     .from(answerKey)
     .where(eq(answerKey.testId, testId));
   return answerKeys;
+};
+
+export const getTranscriptHighlights = async (testId: string) => {
+  const transcriptHighlights = await db
+    .select()
+    .from(transcriptHighlight)
+    .where(eq(transcriptHighlight.testId, testId));
+  return transcriptHighlights;
 };

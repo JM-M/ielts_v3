@@ -1,11 +1,12 @@
 import { config } from "dotenv";
 import { seedAnswerKeys } from "./answer-keys";
-import { seedPassageHighlights } from "./passage-segment-highlights";
+import { seedPassageHighlights } from "./passage-highlights";
 import { seedPassages } from "./passages";
 import { seedQuestionGroups } from "./question-groups";
 import { seedQuestions } from "./questions";
 import { seedRecordings } from "./recordings";
 import { seedTests, seedTestSessions } from "./tests";
+import { seedTranscriptHighlights } from "./transcript-highlights";
 import { seedUsers } from "./users";
 
 // Load environment variables
@@ -67,6 +68,13 @@ async function seedDatabase() {
       insertedPassages,
     );
 
+    // Create transcript highlights
+    const insertedTranscriptHighlights = await seedTranscriptHighlights(
+      insertedTest.id,
+      insertedQuestions,
+      insertedRecordings,
+    );
+
     console.log("🎉 Database seeding completed successfully!");
     console.log(`📊 Summary:`);
     console.log(`   - Test: ${insertedTest.name}`);
@@ -79,6 +87,9 @@ async function seedDatabase() {
     console.log(`   - Questions: ${insertedQuestions.length}`);
     console.log(`   - Answer Keys: ${insertedAnswerKeys.length}`);
     console.log(`   - Passage Highlights: ${insertedHighlights.length}`);
+    console.log(
+      `   - Transcript Highlights: ${insertedTranscriptHighlights.length}`,
+    );
   } catch (error) {
     console.error("❌ Error during database seeding:", error);
     throw error;

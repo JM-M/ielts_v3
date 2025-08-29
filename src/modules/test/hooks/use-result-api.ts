@@ -1,6 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { getAnswerKeys, getResult } from "../server/actions";
+import {
+  getAnswerKeys,
+  getResult,
+  getTranscriptHighlights,
+} from "../server/actions";
 import { useTest } from "./use-test";
 
 export const useResultApi = () => {
@@ -18,8 +22,15 @@ export const useResultApi = () => {
     enabled: mode === "review" && !!test?.id,
   });
 
+  const transcriptHighlightsQuery = useQuery({
+    queryKey: ["transcript-highlights"],
+    queryFn: async () => await getTranscriptHighlights(test!.id),
+    enabled: mode === "review" && !!test?.id,
+  });
+
   return {
     resultQuery,
     answerKeysQuery,
+    transcriptHighlightsQuery,
   };
 };
