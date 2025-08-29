@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useAnswerHelpers, useAnswers } from "@/modules/test/hooks/use-answers";
 import { useQuestionContext } from "@/modules/test/hooks/use-question-context";
+import { useResultHelpers } from "@/modules/test/hooks/use-result-helpers";
 import { useTest } from "@/modules/test/hooks/use-test";
 import { Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
@@ -23,8 +24,9 @@ export const BlankComponent = ({ node }: NodeProps) => {
     setQuestionNumber,
   } = useTest();
   const { question } = useQuestionContext();
-  const { getAnswer, getAnswerKey } = useAnswers();
+  const { getAnswer } = useAnswers();
   const { setCompletionAnswer, isAnswerCorrect } = useAnswerHelpers();
+  const { getQuestionAnswerKey } = useResultHelpers();
 
   const questionNumber = node.attrs.questionNumber || 1;
   const answer = getAnswer(question.id, questionNumber);
@@ -47,7 +49,7 @@ export const BlankComponent = ({ node }: NodeProps) => {
   const isCorrect = isAnswerCorrect(question.id, questionNumber);
   const showCorrectAnswer = !isTestMode && !isCorrect;
 
-  const answerKey = getAnswerKey(question.id, questionNumber);
+  const answerKey = getQuestionAnswerKey(question.id, questionNumber);
 
   return (
     <span
@@ -73,7 +75,7 @@ export const BlankComponent = ({ node }: NodeProps) => {
         placeholder={`${questionNumber}.`}
         value={currentAnswer || ""}
         onChange={handleValueChange}
-        // onFocus={focusQuestionNumber}
+        onFocus={focusQuestionNumber}
         readOnly={!isTestMode}
         autoGrow
         disableFocusRing={!isTestMode}
