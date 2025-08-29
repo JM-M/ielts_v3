@@ -12,11 +12,11 @@ export interface Test {
   groups: QuestionGroup[];
   recordings: Recording[];
   passages: Passage[];
-  passageSegmentHighlights: PassageSegmentHighlight[];
+  passageHighlights: PassageHighlight[];
   allotedTimeSeconds: AllotedTimeSeconds;
 }
 
-export interface PassageSegmentHighlight {
+export interface PassageHighlight {
   id: string;
   questionId: string;
   questionNumber: number;
@@ -213,4 +213,9 @@ export interface TranscriptSegment {
 export interface Transcript {
   language_code: string | null;
   segments: TranscriptSegment[];
+}
+
+export interface TranscriptHighlight {
+  start_time: number;
+  end_time: number;
 }

@@ -80,7 +80,7 @@ export const passage = pgTable("passage", {
 });
 
 // Passage Segment Highlight table - stores which parts of passages should be highlighted
-export const passageSegmentHighlight = pgTable("passage_segment_highlight", {
+export const passageHighlight = pgTable("passage_highlight", {
   id: uuid("id")
     .primaryKey()
     .$defaultFn(() => uuidv4()),

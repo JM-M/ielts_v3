@@ -1,6 +1,6 @@
 import { config } from "dotenv";
 import { seedAnswerKeys } from "./answer-keys";
-import { seedPassageSegmentHighlights } from "./passage-segment-highlights";
+import { seedPassageHighlights } from "./passage-segment-highlights";
 import { seedPassages } from "./passages";
 import { seedQuestionGroups } from "./question-groups";
 import { seedQuestions } from "./questions";
@@ -61,7 +61,7 @@ async function seedDatabase() {
     );
 
     // Create passage segment highlights
-    const insertedHighlights = await seedPassageSegmentHighlights(
+    const insertedHighlights = await seedPassageHighlights(
       insertedTest.id,
       insertedQuestions,
       insertedPassages,

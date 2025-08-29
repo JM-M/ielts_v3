@@ -1,7 +1,10 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { memo } from "react";
-import { TranscriptSegment as TranscriptSegmentType } from "../../../types";
+import {
+  TranscriptHighlight,
+  TranscriptSegment as TranscriptSegmentType,
+} from "../../../types";
 
 interface TranscriptSegmentProps {
   segment: TranscriptSegmentType;
@@ -9,6 +12,7 @@ interface TranscriptSegmentProps {
   formatTime: (seconds: number) => string;
   isWordPast: (wordEnd: number, currentTime: number) => boolean;
   seekToTime: (time: number) => void;
+  highlights: TranscriptHighlight[];
 }
 
 const TranscriptSegmentComponent = ({
@@ -17,6 +21,7 @@ const TranscriptSegmentComponent = ({
   formatTime,
   isWordPast,
   seekToTime,
+  highlights,
 }: TranscriptSegmentProps) => {
   return (
     <Card className="border-none py-0 shadow-none">
@@ -31,19 +36,26 @@ const TranscriptSegmentComponent = ({
             {formatTime(segment.start_time)}
           </button>
         </div>
-        <p className="leading-relaxed text-gray-700">
+        <p className="leading-relaxed text-gray-500">
           {segment.words.map((word, wordIndex) => {
             const isPast = isWordPast(word.start_time, currentTime);
+            const isHighlighted = highlights.some(
+              (highlight) =>
+                word.start_time >= highlight.start_time &&
+                word.end_time <= highlight.end_time,
+            );
 
             return (
               <span
                 key={wordIndex}
                 className={cn(
-                  "text-lg text-neutral-500 transition-colors duration-150 ease-in-out",
+                  "cursor-pointer text-lg text-neutral-500 transition-colors duration-150 ease-in-out",
                   {
                     "text-neutral-900": isPast,
+                    "bg-blue-500/10": isHighlighted,
                   },
                 )}
+                onClick={() => seekToTime(word.start_time)}
               >
                 {word.text}
               </span>

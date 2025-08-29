@@ -5,7 +5,7 @@ import {
   answer,
   answerKey,
   passage,
-  passageSegmentHighlight,
+  passageHighlight,
   question,
   questionGroup,
   recording,
@@ -66,10 +66,10 @@ export const constructTest = async (
     .where(eq(question.testId, testId));
 
   // Fetch all passage segment highlights for this test
-  const passageSegmentHighlights = await db
+  const passageHighlights = await db
     .select()
-    .from(passageSegmentHighlight)
-    .where(eq(passageSegmentHighlight.testId, testId));
+    .from(passageHighlight)
+    .where(eq(passageHighlight.testId, testId));
 
   // Fetch all recordings for this test
   const recordings = await db
@@ -94,7 +94,7 @@ export const constructTest = async (
       title: p.title || undefined,
       contentJSONString: p.contentJSONString,
     })),
-    passageSegmentHighlights: passageSegmentHighlights.map((p) => ({
+    passageHighlights: passageHighlights.map((p) => ({
       id: p.id,
       questionId: p.questionId,
       questionNumber: p.questionNumber,

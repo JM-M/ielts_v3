@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { TranscriptHighlight } from "@/modules/test/types";
+import { useEffect, useMemo, useState } from "react";
 import { listeningTranscript } from "../../../mock-data/listening-transcript";
 import { TranscriptSegment } from "./transcript-segment";
 
@@ -13,6 +14,57 @@ export const AudioTranscript = ({
 }: AudioTranscriptProps) => {
   const [currentTime, setCurrentTime] = useState(0);
   const { segments } = listeningTranscript;
+
+  // Function to merge consecutive segments from the same speaker
+  const mergedSegments = useMemo(() => {
+    if (segments.length === 0) return [];
+
+    const merged: typeof segments = [];
+    let currentSegment = { ...segments[0] };
+
+    for (let i = 1; i < segments.length; i++) {
+      const nextSegment = segments[i];
+
+      // Allow a small gap (0.75 seconds) to account for natural speech pauses
+      // const isConsecutive =
+      //   nextSegment.start_time - currentSegment.end_time <= 0.75;
+
+      // Check if segments are from the same speaker and truly consecutive
+      const isSameSpeaker =
+        nextSegment.speaker.id === currentSegment.speaker.id;
+
+      if (
+        isSameSpeaker
+        // && isConsecutive
+      ) {
+        // Merge the segments
+        currentSegment = {
+          ...currentSegment,
+          text: currentSegment.text + " " + nextSegment.text,
+          end_time: nextSegment.end_time,
+          words: [
+            ...currentSegment.words,
+            // Add a space between merged segments
+            {
+              text: " ",
+              start_time: currentSegment.end_time,
+              end_time: nextSegment.start_time,
+            },
+            ...nextSegment.words,
+          ],
+        };
+      } else {
+        // Different speaker or not consecutive, add current merged segment and start new one
+        merged.push(currentSegment);
+        currentSegment = { ...nextSegment };
+      }
+    }
+
+    // Don't forget to add the last segment
+    merged.push(currentSegment);
+
+    return merged;
+  }, [segments]);
 
   // Update currentTime more frequently for smooth highlighting
   useEffect(() => {
@@ -46,7 +98,7 @@ export const AudioTranscript = ({
 
   // Helper function to check if a word has been spoken in the past
   function isWordPast(wordTime: number, currentTime: number): boolean {
-    return currentTime > wordTime - 0.25;
+    return currentTime > wordTime;
   }
 
   // Function to seek to a specific time in the audio
@@ -56,9 +108,20 @@ export const AudioTranscript = ({
     }
   }
 
+  const highlights: TranscriptHighlight[] = [
+    {
+      start_time: 3.16,
+      end_time: 10,
+    },
+    {
+      start_time: 14,
+      end_time: 20,
+    },
+  ];
+
   return (
     <div className="mx-auto w-full max-w-4xl space-y-5">
-      {segments.map((segment, index) => (
+      {mergedSegments.map((segment, index) => (
         <TranscriptSegment
           key={index}
           segment={segment}
@@ -66,6 +129,7 @@ export const AudioTranscript = ({
           formatTime={formatTime}
           isWordPast={isWordPast}
           seekToTime={seekToTime}
+          highlights={highlights}
         />
       ))}
     </div>

@@ -4,10 +4,10 @@ import { RichText } from "./rich-text";
 export const ReadingPassage = () => {
   const { test, mode, part, questionId, questionNumber } = useTest();
   const isTestMode = mode === "test";
-  const { passages = [], passageSegmentHighlights = [] } = test || {};
+  const { passages = [], passageHighlights = [] } = test || {};
   const passage = passages.find((p) => p.part === part);
 
-  const highlights = passageSegmentHighlights.filter(
+  const highlights = passageHighlights.filter(
     (highlight) =>
       highlight.questionId === questionId &&
       highlight.questionNumber === questionNumber,

@@ -1,5 +1,5 @@
 import { db } from "@/db";
-import { passageSegmentHighlight } from "@/db/schema/test";
+import { passageHighlight } from "@/db/schema/test";
 import { v4 as uuidv4 } from "uuid";
 
 // Helper function to generate random text segments from a paragraph
@@ -40,7 +40,7 @@ function generateRandomHighlights(
   return highlights;
 }
 
-export async function seedPassageSegmentHighlights(
+export async function seedPassageHighlights(
   testId: string,
   questions: Array<{
     id: string;
@@ -180,7 +180,7 @@ export async function seedPassageSegmentHighlights(
 
   console.log("🎯 Creating passage segment highlights...");
   const insertedHighlights = await db
-    .insert(passageSegmentHighlight)
+    .insert(passageHighlight)
     .values(highlights)
     .returning();
 
