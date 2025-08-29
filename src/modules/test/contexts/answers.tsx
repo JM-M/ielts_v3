@@ -2,17 +2,22 @@ import { createContext, useEffect, useMemo, useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import { useAnswersApi } from "../hooks/use-answers-api";
 import { useTest } from "../hooks/use-test";
-import { Answer } from "../types";
+import { Answer, AnswerKey } from "../types";
 
 // Answer context interface
 interface AnswerContextType {
   answers: Answer[];
+  answerKeys: AnswerKey[];
   setAnswer: (
     questionId: string,
     questionNumber: number,
     value: string | string[],
     audioUrl?: string,
   ) => void;
+  getAnswerKey: (
+    questionId: string,
+    questionNumber: number,
+  ) => AnswerKey | undefined;
   getAnswer: (questionId: string, questionNumber: number) => Answer | undefined;
   getAnswersForQuestion: (questionId: string) => Answer[];
   clearAnswers: (questionId: string) => void;
@@ -31,7 +36,9 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
   const [answers, setAnswers] = useState<Answer[]>([]);
 
   const { mode } = useTest();
-  const { saveAnswersMutation, answersQuery } = useAnswersApi();
+  const { saveAnswersMutation, answersQuery, answerKeysQuery } =
+    useAnswersApi();
+  const answerKeys = answerKeysQuery.data || [];
 
   // Update answers
   useEffect(() => {
@@ -91,6 +98,13 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
     return answers.filter((answer) => answer.questionId === questionId);
   };
 
+  const getAnswerKey = (questionId: string, questionNumber: number) => {
+    return answerKeys.find(
+      (key) =>
+        key.questionId === questionId && key.questionNumber === questionNumber,
+    );
+  };
+
   const clearAnswers = (questionId: string) => {
     setAnswers((prev) =>
       prev.filter((answer) => answer.questionId !== questionId),
@@ -116,15 +130,17 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
   const contextValue = useMemo(
     () => ({
       answers,
+      answerKeys,
       setAnswer,
       getAnswer,
+      getAnswerKey,
       getAnswersForQuestion,
       clearAnswers,
       clearAllAnswers,
       hasAnswer,
       getAnswerCount,
     }),
-    [answers],
+    [answers, answerKeys],
   );
 
   return (

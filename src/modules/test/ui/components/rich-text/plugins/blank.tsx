@@ -7,7 +7,6 @@ import { useQuestionContext } from "@/modules/test/hooks/use-question-context";
 import { useTest } from "@/modules/test/hooks/use-test";
 import { Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
-import { CorrectnessIcon } from "../../correctness-icon";
 
 interface NodeProps {
   node: {
@@ -24,7 +23,7 @@ export const BlankComponent = ({ node }: NodeProps) => {
     setQuestionNumber,
   } = useTest();
   const { question } = useQuestionContext();
-  const { getAnswer } = useAnswers();
+  const { getAnswer, getAnswerKey } = useAnswers();
   const { setCompletionAnswer, isAnswerCorrect } = useAnswerHelpers();
 
   const questionNumber = node.attrs.questionNumber || 1;
@@ -41,42 +40,50 @@ export const BlankComponent = ({ node }: NodeProps) => {
     }
   };
 
-  const handleClick = () => {
+  const focusQuestionNumber = () => {
     setQuestionNumber(questionNumber);
   };
+
+  const isCorrect = isAnswerCorrect(question.id, questionNumber);
+  const showCorrectAnswer = !isTestMode && !isCorrect;
+
+  const answerKey = getAnswerKey(question.id, questionNumber);
 
   return (
     <span
       className={cn(
-        "my-0.5 inline-flex h-fit w-max items-center gap-2 rounded-lg border-2",
+        "my-0.5 inline-flex h-fit w-max items-center gap-2 rounded-lg border-2 px-2",
         {
           "border-primary": isActive,
           "cursor-pointer": !isTestMode,
         },
       )}
-      onClick={handleClick}
+      onClick={focusQuestionNumber}
     >
       <Input
         className={cn(
-          "inline-block h-7 border-none p-0 px-3 text-center outline-none placeholder:font-semibold",
+          "inline-block h-7 border-none p-0 text-center outline-none placeholder:font-semibold",
           {
             "cursor-pointer": !isTestMode,
             "min-w-[100px]": isTestMode,
+            "text-red-600 line-through decoration-red-600/50":
+              showCorrectAnswer,
           },
         )}
         placeholder={`${questionNumber}.`}
         value={currentAnswer || ""}
         onChange={handleValueChange}
+        // onFocus={focusQuestionNumber}
         readOnly={!isTestMode}
         autoGrow
         disableFocusRing={!isTestMode}
       />
-      {!isTestMode && (
-        <CorrectnessIcon
-          className="mr-3 size-4"
-          isCorrect={isAnswerCorrect(question.id, questionNumber)}
-        />
-      )}
+      {showCorrectAnswer &&
+        answerKey?.correctAnswers.map((answer: string) => (
+          <span key={answer} className="text-green-800">
+            {answer}
+          </span>
+        ))}
     </span>
   );
 };

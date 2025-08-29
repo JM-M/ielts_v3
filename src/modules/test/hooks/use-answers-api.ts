@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { getAnswers, saveAnswers } from "../server/actions";
+import { getAnswerKeys, getAnswers, saveAnswers } from "../server/actions";
 import { Answer } from "../types";
 import { useTest } from "./use-test";
 
@@ -27,8 +27,15 @@ export const useAnswersApi = () => {
     enabled: !!testSessionId,
   });
 
+  const answerKeysQuery = useQuery({
+    queryKey: ["answer-keys", testSessionId],
+    queryFn: async () => await getAnswerKeys(test!.id),
+    enabled: !!testSessionId && !!test?.id && mode === "review",
+  });
+
   return {
     saveAnswersMutation,
     answersQuery,
+    answerKeysQuery,
   };
 };

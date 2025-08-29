@@ -28,6 +28,10 @@ export const TestContext = createContext({
   setQuestionId: (questionId: string) => {},
   questionNumber: null as number | null,
   setQuestionNumber: (questionNumber: number) => {},
+  setSpeakingPhase: (phase: SpeakingPhase) => {},
+  testStatus: "not_started" as TestStatus,
+  setTestStatus: (status: TestStatus) => {},
+  mode: "test" as Mode,
   componentParts: [] as TestPart[],
   activePart: null as TestPart | null,
   questionGroups: [] as QuestionGroupWithQuestions[],
@@ -38,10 +42,6 @@ export const TestContext = createContext({
   componentQuestionNumbers: [] as ComponentQuestionNumber[],
   testComponents: [] as TestComponent[],
   speakingPhase: "examiner" as SpeakingPhase,
-  setSpeakingPhase: (phase: SpeakingPhase) => {},
-  testStatus: "not_started" as TestStatus,
-  setTestStatus: (status: TestStatus) => {},
-  mode: "test" as Mode,
 });
 
 interface TestProviderProps {
