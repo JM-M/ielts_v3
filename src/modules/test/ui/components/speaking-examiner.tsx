@@ -3,13 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTest } from "../../hooks/use-test";
 
 export const SpeakingExaminer = () => {
-  const {
-    speakingPhase,
-    setSpeakingPhase,
-    activeQuestion,
-    questionId,
-    questionNumber,
-  } = useTest();
+  const { speakingPhase, setSpeakingPhase, activeQuestion } = useTest();
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);

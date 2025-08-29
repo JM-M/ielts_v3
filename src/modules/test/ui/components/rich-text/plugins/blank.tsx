@@ -75,7 +75,7 @@ export const BlankComponent = ({ node }: NodeProps) => {
         placeholder={`${questionNumber}.`}
         value={currentAnswer || ""}
         onChange={handleValueChange}
-        onFocus={focusQuestionNumber}
+        // onFocus={focusQuestionNumber}
         readOnly={!isTestMode}
         autoGrow
         disableFocusRing={!isTestMode}
