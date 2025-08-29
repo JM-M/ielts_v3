@@ -189,3 +189,28 @@ export interface TestScoreResult {
 }
 
 export type Mode = "test" | "review";
+
+// Transcript types
+export interface TranscriptWord {
+  text: string;
+  start_time: number;
+  end_time: number;
+}
+
+export interface TranscriptSpeaker {
+  id: string;
+  name: string;
+}
+
+export interface TranscriptSegment {
+  text: string;
+  start_time: number;
+  end_time: number;
+  speaker: TranscriptSpeaker;
+  words: TranscriptWord[];
+}
+
+export interface Transcript {
+  language_code: string | null;
+  segments: TranscriptSegment[];
+}

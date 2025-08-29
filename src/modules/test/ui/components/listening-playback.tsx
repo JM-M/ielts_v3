@@ -180,7 +180,7 @@ export const ListeningPlayback = () => {
   return (
     <div className="relative flex-1">
       <div className="pb-8">
-        <AudioTranscript />
+        <AudioTranscript audioRef={audioRef} isPlaying={isPlaying} />
       </div>
       <div className="sticky bottom-2 left-0 flex w-full items-center justify-center">
         <AudioControls
