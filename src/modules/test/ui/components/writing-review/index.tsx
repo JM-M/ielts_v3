@@ -1,6 +1,8 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useTest } from "../../hooks/use-test";
-import { ContentRenderer } from "./questions/content-renderer";
+import { useTest } from "../../../hooks/use-test";
+import { ContentRenderer } from "../questions/content-renderer";
+import { ModelResponse } from "./model-response";
+import { UserResponse } from "./user-response";
 
 export const WritingReview = () => {
   const { activeQuestionGroup } = useTest();
@@ -24,15 +26,11 @@ export const WritingReview = () => {
         </TabsList>
 
         <TabsContent value="your-response" className="mt-1">
-          <div>
-            <p>Your response will be displayed here...</p>
-          </div>
+          <UserResponse />
         </TabsContent>
 
         <TabsContent value="model-response" className="mt-1">
-          <div>
-            <p>Model response will be displayed here...</p>
-          </div>
+          <ModelResponse />
         </TabsContent>
       </Tabs>
     </div>

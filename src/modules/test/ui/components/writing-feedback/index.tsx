@@ -1,13 +1,14 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Criteria } from "./criteria";
+import { Overview } from "./overview";
 
 export const WritingFeedback = () => {
   return (
     <div className="@container">
-      <Tabs defaultValue="overall" className="w-full">
+      <Tabs defaultValue="overview" className="w-full">
         <TabsList className="mx-auto w-fit md:mx-0">
-          <TabsTrigger value="overall" className="w-fit">
-            <span className="hidden @[736px]:inline">Overall Score</span>
-            <span className="@[736px]:hidden">Overall</span>
+          <TabsTrigger value="overview" className="w-fit">
+            <span>Overview</span>
           </TabsTrigger>
           <TabsTrigger value="task-achievement" className="w-fit">
             <span className="hidden @[736px]:inline">Task Achievement</span>
@@ -29,24 +30,24 @@ export const WritingFeedback = () => {
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="overall">
-          Overall score placeholder text
+        <TabsContent value="overview">
+          <Overview />
         </TabsContent>
 
         <TabsContent value="task-achievement">
-          Task achievement placeholder text
+          <Criteria criteria="Task Achievement" />
         </TabsContent>
 
         <TabsContent value="coherence-cohesion">
-          Coherence and cohesion placeholder text
+          <Criteria criteria="Coherence & Cohesion" />
         </TabsContent>
 
         <TabsContent value="lexical-resource">
-          Lexical resource placeholder text
+          <Criteria criteria="Lexical Resource" />
         </TabsContent>
 
         <TabsContent value="grammatical-range">
-          Grammatical range and accuracy placeholder text
+          <Criteria criteria="Grammatical Range & Accuracy" />
         </TabsContent>
       </Tabs>
     </div>
