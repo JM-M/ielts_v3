@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { constructTest, scoreTest } from "../server/actions";
+import { constructTest } from "../server/actions";
+import { scoreTest } from "../server/actions/scoring";
 
 export const useTestApi = () => {
   const { testSessionId } = useParams();

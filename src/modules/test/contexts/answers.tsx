@@ -30,7 +30,7 @@ export const AnswerContext = createContext<AnswerContextType | undefined>(
 export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
   const [answers, setAnswers] = useState<Answer[]>([]);
 
-  const { mode } = useTest();
+  const { mode, test } = useTest();
   const { saveAnswersMutation, answersQuery } = useAnswersApi();
 
   // Update answers
@@ -46,6 +46,7 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, [answersQuery.data, mode]);
 
+  // TODO: Modify to save only added or modified answers
   const debouncedSaveAnswers = useDebouncedCallback(
     saveAnswersMutation.mutate,
     2000,
@@ -71,10 +72,18 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
           ),
       );
 
+      const groupId = test?.questions.find(
+        (question) => question.id === questionId,
+      )?.groupId;
+
+      const type =
+        test?.groups.find((group) => group.id === groupId)?.type ||
+        "single_mcq"; // TODO: Better handle situation where group type is not found
+
       // Add new answer
       return [
         ...filtered,
-        { questionId, questionNumber, value, type: "single_mcq", audioUrl },
+        { questionId, questionNumber, value, type, audioUrl },
       ];
     });
   };

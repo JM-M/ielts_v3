@@ -7,6 +7,7 @@ import {
   pgTable,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 import { v4 as uuidv4 } from "uuid";
@@ -169,35 +170,45 @@ export const question = pgTable("question", {
 });
 
 // Answer table
-export const answer = pgTable("answer", {
-  id: uuid("id")
-    .primaryKey()
-    .$defaultFn(() => uuidv4()),
-  testId: uuid("test_id")
-    .notNull()
-    .references(() => test.id, { onDelete: "cascade" }),
-  testSessionId: uuid("test_session_id")
-    .notNull()
-    .references(() => testSession.id, { onDelete: "cascade" }),
-  questionId: uuid("question_id")
-    .notNull()
-    .references(() => question.id, { onDelete: "cascade" }),
-  questionNumber: integer("question_number").notNull(),
-  value: jsonb("value").notNull().$type<string | string[]>(),
-  type: text("type", {
-    enum: QUESTION_TYPES,
-  })
-    .notNull()
-    .$type<QuestionType>(),
-  audioUrl: text("audio_url"), // Add audio URL field for speaking responses
-  isCorrect: boolean("is_correct"), // For listening and reading questions
-  createdAt: timestamp("created_at")
-    .$defaultFn(() => /* @__PURE__ */ new Date())
-    .notNull(),
-  updatedAt: timestamp("updated_at")
-    .$defaultFn(() => /* @__PURE__ */ new Date())
-    .notNull(),
-});
+export const answer = pgTable(
+  "answer",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv4()),
+    testId: uuid("test_id")
+      .notNull()
+      .references(() => test.id, { onDelete: "cascade" }),
+    testSessionId: uuid("test_session_id")
+      .notNull()
+      .references(() => testSession.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => question.id, { onDelete: "cascade" }),
+    questionNumber: integer("question_number").notNull(),
+    value: jsonb("value").notNull().$type<string | string[]>(),
+    type: text("type", {
+      enum: QUESTION_TYPES,
+    })
+      .notNull()
+      .$type<QuestionType>(),
+    audioUrl: text("audio_url"), // Add audio URL field for speaking responses
+    isCorrect: boolean("is_correct"), // For listening and reading questions
+    createdAt: timestamp("created_at")
+      .$defaultFn(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    updatedAt: timestamp("updated_at")
+      .$defaultFn(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex("unique_answer_per_session_question").on(
+      table.testSessionId,
+      table.questionId,
+      table.questionNumber,
+    ),
+  ],
+);
 
 // Answer Key table
 export const answerKey = pgTable("answer_key", {

@@ -15,9 +15,8 @@ import {
   transcriptHighlight,
 } from "@/db/schema/test";
 import { conflictUpdateSetAllColumns } from "@/lib/db/utils";
-import { eq, getTableColumns, InferInsertModel } from "drizzle-orm";
-import { Test, TestScoreResult } from "../types";
-import { calculateComponentScore } from "../utils/scoring";
+import { eq, InferInsertModel } from "drizzle-orm";
+import { Test } from "../../types";
 
 export const saveAnswers = async (
   answers: InferInsertModel<typeof answer>[],
@@ -26,7 +25,7 @@ export const saveAnswers = async (
     .insert(answer)
     .values(answers)
     .onConflictDoUpdate({
-      target: [answer.id],
+      target: [answer.testSessionId, answer.questionId, answer.questionNumber],
       set: conflictUpdateSetAllColumns(answer),
     });
 };
@@ -129,125 +128,6 @@ export const constructTest = async (
   };
 
   return constructedTest;
-};
-
-export const scoreTest = async (
-  testSessionId: string,
-): Promise<TestScoreResult> => {
-  const testSessionRecord = await db
-    .select()
-    .from(testSession)
-    .where(eq(testSession.id, testSessionId));
-  if (!testSessionRecord.length) {
-    throw new Error("Test session not found");
-  }
-
-  const { testId, userId } = testSessionRecord[0];
-
-  // Get answers with question component information
-  const answersWithComponent = await db
-    .select({
-      ...getTableColumns(answer),
-      component: question.component,
-    })
-    .from(answer)
-    .innerJoin(question, eq(answer.questionId, question.id))
-    .where(eq(answer.testId, testId));
-
-  // Get answer keys with question component information for filtering
-  const answerKeysWithComponent = await db
-    .select({
-      ...getTableColumns(answerKey),
-      component: question.component,
-    })
-    .from(answerKey)
-    .innerJoin(question, eq(answerKey.questionId, question.id))
-    .where(eq(answerKey.testId, testId));
-
-  // Separate answers and answer keys by component
-  const readingAnswers = answersWithComponent
-    .filter((answer) => answer.component === "reading")
-    .map((answer) => ({ ...answer }));
-  const listeningAnswers = answersWithComponent
-    .filter((answer) => answer.component === "listening")
-    .map((answer) => ({ ...answer }));
-
-  const readingAnswerKeys = answerKeysWithComponent.filter(
-    (key) => key.component === "reading",
-  );
-  const listeningAnswerKeys = answerKeysWithComponent.filter(
-    (key) => key.component === "listening",
-  );
-
-  // Calculate scores for each component separately
-  const readingScore = calculateComponentScore(
-    readingAnswers,
-    readingAnswerKeys,
-  );
-  const listeningScore = calculateComponentScore(
-    listeningAnswers,
-    listeningAnswerKeys,
-  );
-
-  // Update answers with isCorrect field
-  const answersWithIsCorrect = [
-    ...readingScore.scoredAnswers,
-    ...listeningScore.scoredAnswers,
-  ]
-    .map((scoredAnswer) => {
-      const originalAnswer = answersWithComponent.find(
-        (answer) => answer.id === scoredAnswer.id,
-      );
-      if (!originalAnswer) {
-        return null;
-      }
-      return { ...originalAnswer, isCorrect: scoredAnswer.correct };
-    })
-    .filter((answer) => answer !== null);
-
-  if (answersWithIsCorrect.length > 0) {
-    // Upsert answers with isCorrect field
-    await db
-      .insert(answer)
-      .values(answersWithIsCorrect)
-      .onConflictDoUpdate({
-        target: [answer.id],
-        set: conflictUpdateSetAllColumns(answer),
-      });
-  }
-
-  // Calculate average and round to nearest 0.5
-  const rawAverageBandScore =
-    (readingScore.bandScore + listeningScore.bandScore) / 2;
-  const overallBandScore = Math.round(rawAverageBandScore * 2) / 2;
-
-  // Save results to testResult table
-  await db.insert(testResult).values({
-    userId, // TODO: Fix this type error (remove 'as any' below)
-    testId,
-    testSessionId,
-    readingScore: readingScore.totalScore,
-    listeningScore: listeningScore.totalScore,
-    readingBand: readingScore.bandScore,
-    listeningBand: listeningScore.bandScore,
-    overallBand: overallBandScore,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } as any);
-
-  return {
-    reading: readingScore,
-    listening: listeningScore,
-    overall: {
-      totalScore: readingScore.totalScore + listeningScore.totalScore,
-      totalQuestions:
-        readingScore.totalQuestions + listeningScore.totalQuestions,
-      scoredAnswers: [
-        ...readingScore.scoredAnswers,
-        ...listeningScore.scoredAnswers,
-      ],
-      bandScore: overallBandScore,
-    },
-  };
 };
 
 export const getResult = async (testSessionId: string) => {
