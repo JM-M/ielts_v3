@@ -150,3 +150,52 @@ export const enrichContentWithHighlights = (
   // For other nodes, just return as is
   return content;
 };
+
+// Helper function to convert TipTap JSONContent to plain text
+export const jsonContentToPlainText = (
+  content: JSONContent | JSONContent[],
+): string => {
+  if (!content) {
+    return "";
+  }
+
+  // Handle arrays of content
+  if (Array.isArray(content)) {
+    return content.map((item) => jsonContentToPlainText(item)).join("");
+  }
+
+  // Handle objects with content property
+  if (typeof content === "object" && content.content) {
+    const textContent = jsonContentToPlainText(content.content);
+
+    // Add appropriate line breaks based on node type
+    switch (content.type) {
+      case "paragraph":
+        return textContent + "\n";
+      case "heading":
+        return textContent + "\n";
+      case "listItem":
+        return textContent + "\n";
+      case "bulletList":
+      case "orderedList":
+        return textContent;
+      case "blockquote":
+        return textContent + "\n";
+      default:
+        return textContent;
+    }
+  }
+
+  // Handle text nodes
+  if (typeof content === "object" && content.type === "text" && content.text) {
+    return content.text;
+  }
+
+  // Handle hard breaks
+  if (typeof content === "object" && content.type === "hardBreak") {
+    return "\n";
+  }
+
+  // For other nodes, return empty string
+  return "";
+};

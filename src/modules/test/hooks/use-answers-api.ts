@@ -1,6 +1,11 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { getAnswerKeys, getAnswers, saveAnswers } from "../server/actions";
+import {
+  getAnswerKeys,
+  getAnswers,
+  getWritingFeedback,
+  saveAnswers,
+} from "../server/actions";
 import { Answer } from "../types";
 import { useTest } from "./use-test";
 
@@ -33,9 +38,16 @@ export const useAnswersApi = () => {
     enabled: !!testSessionId && !!test?.id && mode === "review",
   });
 
+  const writingFeedbackQuery = useQuery({
+    queryKey: ["writing-feedback", testSessionId],
+    queryFn: async () => await getWritingFeedback(testSessionId as string),
+    enabled: !!testSessionId && mode === "review",
+  });
+
   return {
     saveAnswersMutation,
     answersQuery,
     answerKeysQuery,
+    writingFeedbackQuery,
   };
 };

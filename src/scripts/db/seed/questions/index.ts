@@ -15,10 +15,10 @@ export async function seedQuestions(
   const speakingQuestions = createSpeakingQuestions(testId, groupMap);
   // Create questions
   const questions = [
-    ...listeningQuestions,
-    ...readingQuestions,
+    // ...listeningQuestions,
+    // ...readingQuestions,
     ...writingQuestions,
-    ...speakingQuestions,
+    // ...speakingQuestions,
   ];
 
   console.log("❓ Creating questions...");

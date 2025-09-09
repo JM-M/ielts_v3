@@ -192,10 +192,10 @@ export async function seedTranscriptHighlights(
   }
 
   console.log("🎯 Creating transcript highlights...");
-  const insertedHighlights = await db
-    .insert(transcriptHighlight)
-    .values(validHighlights)
-    .returning();
+  const insertedHighlights =
+    validHighlights.length > 0
+      ? await db.insert(transcriptHighlight).values(validHighlights).returning()
+      : [];
 
   console.log(`✅ Created ${insertedHighlights.length} transcript highlights`);
   return insertedHighlights;

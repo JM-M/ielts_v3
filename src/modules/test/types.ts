@@ -224,3 +224,57 @@ export interface TranscriptHighlight {
   recordingId: string;
   testId: string;
 }
+
+// Writing Feedback types
+export interface WritingFeedbackData {
+  chartData: Array<{ criteria: string; score: number }>;
+  overallScore: number;
+  criteria: {
+    taskAchievement: {
+      score: number;
+      comments: string;
+      strengths: string[];
+      weaknesses: string[];
+    };
+    coherenceAndCohesion: {
+      score: number;
+      comments: string;
+      strengths: string[];
+      weaknesses: string[];
+    };
+    lexicalResource: {
+      score: number;
+      comments: string;
+      strengths: string[];
+      weaknesses: string[];
+    };
+    grammaticalRangeAndAccuracy: {
+      score: number;
+      comments: string;
+      strengths: string[];
+      weaknesses: string[];
+    };
+  };
+  overallComments: string;
+  recommendations: string[];
+  wordCount: number;
+}
+
+export interface WritingFeedback {
+  id: string;
+  testSessionId: string;
+  questionId: string;
+  overallScore: string;
+  wordCount: number;
+  taskAchievementScore: string;
+  coherenceCohesionScore: string;
+  lexicalResourceScore: string;
+  grammaticalRangeScore: string;
+  feedbackData: WritingFeedbackData;
+  chartData: Array<{ criteria: string; score: number }>;
+  llmModel: string;
+  llmVersion: string | null;
+  processingTimeMs: number | null;
+  createdAt: Date;
+  updatedAt: Date;
+}

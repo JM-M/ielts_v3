@@ -41,6 +41,7 @@ export const WritingTextarea = ({
 
   return (
     <div className="relative mx-1 h-full">
+      <h3 className="mb-3 text-sm font-medium">Your Response</h3>
       <Textarea
         className={cn("h-full", className)}
         placeholder="Enter your answer here..."

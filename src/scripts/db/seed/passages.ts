@@ -196,10 +196,10 @@ export async function seedPassages(testId: string) {
   ];
 
   console.log("📚 Creating passages...");
-  const insertedPassages = await db
-    .insert(passage)
-    .values(passages)
-    .returning();
+  const insertedPassages =
+    passages.length > 0
+      ? await db.insert(passage).values(passages).returning()
+      : [];
 
   console.log(`✅ Created ${insertedPassages.length} passages`);
   return insertedPassages;

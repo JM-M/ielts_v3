@@ -13,9 +13,10 @@ import {
   testResult,
   testSession,
   transcriptHighlight,
+  writingFeedback,
 } from "@/db/schema/test";
 import { conflictUpdateSetAllColumns } from "@/lib/db/utils";
-import { eq, InferInsertModel } from "drizzle-orm";
+import { and, eq, InferInsertModel } from "drizzle-orm";
 import { Test } from "../../types";
 
 export const saveAnswers = async (
@@ -131,7 +132,6 @@ export const constructTest = async (
 };
 
 export const getResult = async (testSessionId: string) => {
-  console.log("getting result");
   const result = (
     await db
       .select()
@@ -163,4 +163,29 @@ export const getTranscriptHighlights = async (testId: string) => {
     .from(transcriptHighlight)
     .where(eq(transcriptHighlight.testId, testId));
   return transcriptHighlights;
+};
+
+// Writing Feedback API functions
+export const getWritingFeedback = async (testSessionId: string) => {
+  const feedback = await db
+    .select()
+    .from(writingFeedback)
+    .where(eq(writingFeedback.testSessionId, testSessionId));
+  return feedback;
+};
+
+export const getWritingFeedbackByQuestion = async (
+  testSessionId: string,
+  questionId: string,
+) => {
+  const feedback = await db
+    .select()
+    .from(writingFeedback)
+    .where(
+      and(
+        eq(writingFeedback.testSessionId, testSessionId),
+        eq(writingFeedback.questionId, questionId),
+      ),
+    );
+  return feedback[0] || null;
 };

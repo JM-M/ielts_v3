@@ -179,10 +179,10 @@ export async function seedPassageHighlights(
   }
 
   console.log("🎯 Creating passage segment highlights...");
-  const insertedHighlights = await db
-    .insert(passageHighlight)
-    .values(highlights)
-    .returning();
+  const insertedHighlights =
+    highlights.length > 0
+      ? await db.insert(passageHighlight).values(highlights).returning()
+      : [];
 
   console.log(
     `✅ Created ${insertedHighlights.length} passage segment highlights`,

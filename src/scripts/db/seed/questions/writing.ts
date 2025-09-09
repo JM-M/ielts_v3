@@ -6,28 +6,28 @@ export const createWritingQuestions = (
 ) => {
   return [
     // Writing Question 1
-    {
-      id: uuidv4(),
-      testId,
-      groupId: groupMap.get("writing_1")!,
-      component: "writing" as const,
-      contentJSONString: JSON.stringify({
-        type: "doc",
-        content: [
-          {
-            type: "paragraph",
-            content: [
-              {
-                type: "text",
-                text: "Academic Writing Task 1: Describe the information shown in the chart below. You should write at least 150 words.",
-              },
-            ],
-          },
-        ],
-      }),
-      start: 1,
-      end: 1,
-    },
+    // {
+    //   id: uuidv4(),
+    //   testId,
+    //   groupId: groupMap.get("writing_1")!,
+    //   component: "writing" as const,
+    //   contentJSONString: JSON.stringify({
+    //     type: "doc",
+    //     content: [
+    //       {
+    //         type: "paragraph",
+    //         content: [
+    //           {
+    //             type: "text",
+    //             text: "Academic Writing Task 1: Describe the information shown in the chart below. You should write at least 150 words.",
+    //           },
+    //         ],
+    //       },
+    //     ],
+    //   }),
+    //   start: 1,
+    //   end: 1,
+    // },
 
     // Writing Question 2
     {
@@ -43,7 +43,7 @@ export const createWritingQuestions = (
             content: [
               {
                 type: "text",
-                text: "Academic Writing Task 2: Discuss the advantages and disadvantages of remote work. You should write at least 250 words.",
+                text: "In many countries, people are now living longer than ever before. Some people say an ageing population problems for governments. Other people think there are benefits if society has more elderly people. To what extent do the advantages of having an ageing population outweigh the disadvantages?",
               },
             ],
           },

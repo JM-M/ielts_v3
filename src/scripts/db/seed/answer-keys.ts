@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { answerKey } from "@/db/schema/test";
+import { AnswerKey } from "@/modules/test/types";
 import { v4 as uuidv4 } from "uuid";
 
 // Helper function to create answer key for a specific question
@@ -121,10 +122,13 @@ export async function seedAnswerKeys(
     }
   }
 
-  const insertedAnswerKeys = await db
-    .insert(answerKey)
-    .values(answerKeys)
-    .returning();
+  let insertedAnswerKeys: AnswerKey[] = [];
+  if (answerKeys.length > 0) {
+    insertedAnswerKeys = await db
+      .insert(answerKey)
+      .values(answerKeys)
+      .returning();
+  }
 
   console.log(`✅ Created ${insertedAnswerKeys.length} answer keys`);
   return insertedAnswerKeys;

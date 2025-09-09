@@ -31,10 +31,10 @@ export async function seedRecordings(testId: string) {
     },
   ];
 
-  const insertedRecordings = await db
-    .insert(recording)
-    .values(recordingsData)
-    .returning();
+  const insertedRecordings =
+    recordingsData.length > 0
+      ? await db.insert(recording).values(recordingsData).returning()
+      : [];
 
   console.log(
     `✅ Created ${insertedRecordings.length} recordings successfully`,

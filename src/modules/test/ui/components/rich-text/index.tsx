@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  enrichContentWithHighlights,
+  enrichContentWithQuestionNumbers,
+} from "@/lib/rich-text/utils";
 import { cn } from "@/lib/utils";
 import { JSONContent } from "@tiptap/core";
 import Highlight from "@tiptap/extension-highlight";
@@ -13,10 +17,6 @@ import {
   SelectComponent,
   SelectExtension,
 } from "./plugins";
-import {
-  enrichContentWithHighlights,
-  enrichContentWithQuestionNumbers,
-} from "./utils";
 
 interface RichTextProps {
   content: JSONContent;

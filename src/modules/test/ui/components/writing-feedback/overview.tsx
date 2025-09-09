@@ -1,12 +1,24 @@
+import { useContext } from "react";
+import { AnswerContext } from "../../../contexts/answers";
+import { useTest } from "../../../hooks/use-test";
 import { ScoresChart } from "./scores-chart";
 import { Suggestions } from "./suggestions";
 
 export const Overview = () => {
-  const chartData = [
-    { criteria: "Task Achievement", score: 7.5 },
-    { criteria: "Coherence and Cohesion", score: 8.0 },
-    { criteria: "Lexical Resource", score: 7.0 },
-    { criteria: "Grammatical Range and Accuracy", score: 7.5 },
+  const { writingFeedback } = useContext(AnswerContext)!;
+  const { activeQuestionGroup } = useTest();
+
+  // Get feedback for the current writing question
+  const currentQuestion = activeQuestionGroup?.questions[0];
+  const feedback = currentQuestion 
+    ? writingFeedback.find(f => f.questionId === currentQuestion.id)
+    : null;
+
+  const chartData = feedback?.chartData || [
+    { criteria: "Task Achievement", score: 0 },
+    { criteria: "Coherence and Cohesion", score: 0 },
+    { criteria: "Lexical Resource", score: 0 },
+    { criteria: "Grammatical Range and Accuracy", score: 0 },
   ];
 
   return (
@@ -17,7 +29,7 @@ export const Overview = () => {
       </div>
       <div>
         <h3 className="text-lg font-medium">Recommendation</h3>
-        <Suggestions />
+        <Suggestions feedback={feedback} />
       </div>
     </div>
   );

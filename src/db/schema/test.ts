@@ -2,6 +2,7 @@ import { QUESTION_TYPES } from "@/modules/test/constants";
 import {
   boolean,
   decimal,
+  index,
   integer,
   jsonb,
   pgTable,
@@ -332,3 +333,72 @@ export const transcriptHighlight = pgTable("transcript_highlight", {
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),
 });
+
+// Writing Feedback table - stores detailed LLM feedback for writing tasks
+export const writingFeedback = pgTable(
+  "writing_feedback",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv4()),
+    testSessionId: uuid("test_session_id")
+      .notNull()
+      .references(() => testSession.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => question.id, { onDelete: "cascade" }),
+
+    // Core scoring data
+    overallScore: decimal("overall_score", {
+      precision: 3,
+      scale: 1,
+    }).notNull(),
+    wordCount: integer("word_count").notNull(),
+
+    // Individual criterion scores
+    taskAchievementScore: decimal("task_achievement_score", {
+      precision: 3,
+      scale: 1,
+    }).notNull(),
+    coherenceCohesionScore: decimal("coherence_cohesion_score", {
+      precision: 3,
+      scale: 1,
+    }).notNull(),
+    lexicalResourceScore: decimal("lexical_resource_score", {
+      precision: 3,
+      scale: 1,
+    }).notNull(),
+    grammaticalRangeScore: decimal("grammatical_range_score", {
+      precision: 3,
+      scale: 1,
+    }).notNull(),
+
+    // Detailed feedback (stored as JSONB for flexibility)
+    feedbackData: jsonb("feedback_data").notNull(),
+
+    // Chart data for quick UI access
+    chartData: jsonb("chart_data").notNull(),
+
+    // Metadata
+    llmModel: text("llm_model").notNull().default("gpt-4o"),
+    llmVersion: text("llm_version"), // Track prompt versions
+    processingTimeMs: integer("processing_time_ms"),
+
+    createdAt: timestamp("created_at")
+      .$defaultFn(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    updatedAt: timestamp("updated_at")
+      .$defaultFn(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [
+    // Ensure one feedback per question per session
+    uniqueIndex("unique_feedback_per_session_question").on(
+      table.testSessionId,
+      table.questionId,
+    ),
+    // Index for quick lookups
+    index("feedback_session_idx").on(table.testSessionId),
+    index("feedback_question_idx").on(table.questionId),
+  ],
+);

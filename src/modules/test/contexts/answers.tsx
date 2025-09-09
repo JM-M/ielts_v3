@@ -2,11 +2,12 @@ import { createContext, useEffect, useMemo, useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import { useAnswersApi } from "../hooks/use-answers-api";
 import { useTest } from "../hooks/use-test";
-import { Answer } from "../types";
+import { Answer, WritingFeedback, WritingFeedbackData } from "../types";
 
 // Answer context interface
 interface AnswerContextType {
   answers: Answer[];
+  writingFeedback: WritingFeedback[];
   setAnswer: (
     questionId: string,
     questionNumber: number,
@@ -15,6 +16,9 @@ interface AnswerContextType {
   ) => void;
   getAnswer: (questionId: string, questionNumber: number) => Answer | undefined;
   getAnswersForQuestion: (questionId: string) => Answer[];
+  getWritingFeedbackForQuestion: (
+    questionId: string,
+  ) => WritingFeedback | undefined;
   clearAnswers: (questionId: string) => void;
   clearAllAnswers: () => void;
   hasAnswer: (questionId: string, questionNumber: number) => boolean;
@@ -29,9 +33,11 @@ export const AnswerContext = createContext<AnswerContextType | undefined>(
 // Provider component
 export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
   const [answers, setAnswers] = useState<Answer[]>([]);
+  const [writingFeedback, setWritingFeedback] = useState<WritingFeedback[]>([]);
 
   const { mode, test } = useTest();
-  const { saveAnswersMutation, answersQuery } = useAnswersApi();
+  const { saveAnswersMutation, answersQuery, writingFeedbackQuery } =
+    useAnswersApi();
 
   // Update answers
   useEffect(() => {
@@ -45,6 +51,22 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
       );
     }
   }, [answersQuery.data, mode]);
+
+  // Update writing feedback
+  useEffect(() => {
+    if (writingFeedbackQuery.data) {
+      setWritingFeedback(
+        writingFeedbackQuery.data.map((feedback) => ({
+          ...feedback,
+          feedbackData: feedback.feedbackData as WritingFeedbackData,
+          chartData: feedback.chartData as Array<{
+            criteria: string;
+            score: number;
+          }>,
+        })) as WritingFeedback[],
+      );
+    }
+  }, [writingFeedbackQuery.data, mode]);
 
   // TODO: Modify to save only added or modified answers
   const debouncedSaveAnswers = useDebouncedCallback(
@@ -100,6 +122,12 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
     return answers.filter((answer) => answer.questionId === questionId);
   };
 
+  const getWritingFeedbackForQuestion = (questionId: string) => {
+    return writingFeedback.find(
+      (feedback) => feedback.questionId === questionId,
+    );
+  };
+
   const clearAnswers = (questionId: string) => {
     setAnswers((prev) =>
       prev.filter((answer) => answer.questionId !== questionId),
@@ -125,15 +153,17 @@ export const AnswerProvider = ({ children }: { children: React.ReactNode }) => {
   const contextValue = useMemo(
     () => ({
       answers,
+      writingFeedback,
       setAnswer,
       getAnswer,
       getAnswersForQuestion,
+      getWritingFeedbackForQuestion,
       clearAnswers,
       clearAllAnswers,
       hasAnswer,
       getAnswerCount,
     }),
-    [answers],
+    [answers, writingFeedback],
   );
 
   return (
