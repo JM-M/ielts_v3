@@ -1,0 +1,613 @@
+[
+  {
+    "id": "ac7bc0fd-d079-4d7e-ad72-8225212ea5f7",
+    "eval": {
+      "CC": {
+        "band": 6,
+        "criteria": "CC",
+        "strengths": [
+          {
+            "title": "Logical Progression of Ideas",
+            "description": "The response presents a clear progression of ideas, moving from the benefits of international food availability to the potential drawbacks, which helps the reader follow the argument easily."
+          },
+          {
+            "title": "Use of Examples",
+            "description": "The candidate effectively uses examples, such as French cheese and wine, to illustrate points, enhancing the clarity and relevance of the argument."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Cohesive Device Misuse",
+            "description": "There are instances of awkward phrasing and misuse of cohesive devices, such as 'in these cases' and 'the only disadvantage,' which disrupt the flow of the argument."
+          },
+          {
+            "title": "Paragraphing Issues",
+            "description": "The response lacks clear paragraphing, making it difficult to distinguish between different points and arguments, which affects overall coherence."
+          }
+        ],
+        "overallComment": "The response demonstrates a generally coherent structure with a clear progression of ideas, but issues with cohesive devices and paragraphing hinder its effectiveness, placing it at a Band 6."
+      },
+      "LR": {
+        "band": 6,
+        "criteria": "LR",
+        "strengths": [
+          {
+            "title": "Variety of Vocabulary",
+            "description": "The response demonstrates a good range of vocabulary, such as 'extraordinary', 'satisfied', and 'delicious', which effectively conveys the writer's ideas."
+          },
+          {
+            "title": "Use of Examples",
+            "description": "The inclusion of specific examples, like French cheese and wine, enhances the argument and provides clarity to the points made."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Inaccurate Word Choice",
+            "description": "There are several instances of inappropriate word choices, such as 'suply' instead of 'supply' and 'choise' instead of 'choice', which detract from the overall clarity."
+          },
+          {
+            "title": "Spelling and Grammar Errors",
+            "description": "Frequent spelling errors, such as 'especialy' and 'culturies', along with grammatical issues, impact the professionalism of the writing."
+          },
+          {
+            "title": "Repetitive Language",
+            "description": "The response tends to repeat certain phrases and ideas, such as the benefits of variety in food, which could be expressed more succinctly."
+          }
+        ],
+        "overallComment": "The response shows an adequate range of vocabulary and some effective examples, but frequent inaccuracies in word choice and spelling errors limit clarity and precision."
+      },
+      "TA": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "TR": {
+        "band": 6,
+        "criteria": "TR",
+        "strengths": [
+          {
+            "title": "Clear Position on the Topic",
+            "description": "The response presents a clear position that buying food from other countries is a positive development, which directly addresses the prompt."
+          },
+          {
+            "title": "Use of Relevant Examples",
+            "description": "The candidate provides relevant examples, such as the availability of French cheese and wine, to support their argument about the benefits of international food."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Lack of Depth in Arguments",
+            "description": "While the candidate presents some ideas, they are not fully developed, particularly regarding the advantages and disadvantages of buying foreign food."
+          },
+          {
+            "title": "Language and Clarity Issues",
+            "description": "There are several grammatical errors and awkward phrases, such as 'good choise' and 'in some cases products can be not so fresh,' which detract from the overall clarity of the response."
+          },
+          {
+            "title": "Repetitive Ideas",
+            "description": "Some ideas are repeated, such as the benefits of variety in food choices, which could have been expanded upon instead of reiterating similar points."
+          }
+        ],
+        "overallComment": "The response addresses the prompt and presents a clear position, but lacks depth and clarity in some arguments, leading to a band score of 6."
+      },
+      "GRA": {
+        "band": 6,
+        "criteria": "GRA",
+        "strengths": [
+          {
+            "title": "Variety of Sentence Structures",
+            "description": "The response includes a mix of simple and complex sentences, demonstrating an attempt to use varied structures."
+          },
+          {
+            "title": "Clear Argumentation",
+            "description": "The candidate presents a clear argument in favor of buying food from other countries, supported by relevant examples."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Frequent Grammatical Errors",
+            "description": "There are several grammatical errors, such as 'all kind of stuff' instead of 'all kinds of stuff' and 'suply' instead of 'supply', which affect clarity."
+          },
+          {
+            "title": "Punctuation Issues",
+            "description": "Punctuation is often incorrect or missing, such as the lack of commas in complex sentences, which can confuse the reader."
+          },
+          {
+            "title": "Limited Flexibility in Complex Structures",
+            "description": "While there are attempts at complex sentences, they are not always used flexibly or accurately, leading to awkward phrasing."
+          }
+        ],
+        "overallComment": "The response demonstrates a mix of simple and complex sentence forms, but frequent grammatical errors and punctuation issues limit clarity and flexibility, placing it at Band 6."
+      }
+    },
+    "tr_band": "6",
+    "ta_band": null,
+    "cc_band": "6",
+    "lr_band": "6",
+    "gra_band": "6",
+    "overall_band": "6",
+    "status": "success",
+    "attempt_id": "90741ac2-9d91-4942-8619-9a15825f14df",
+    "test_id": "f8c8f981-bd06-44b0-8753-5f4e6c8e83bb",
+    "user_id": "02438ea7-23b1-4bdc-9f9f-344671836a4e",
+    "question_id": "f20e9cfb-9903-4cc2-b318-1e19d2d5763f"
+  },
+  {
+    "id": "94b837c3-2862-4ebf-8b9e-7cf113ced6ad",
+    "eval": {
+      "CC": {
+        "band": 6,
+        "criteria": "CC",
+        "strengths": [
+          {
+            "title": "Logical Progression of Ideas",
+            "description": "The response presents a clear progression of ideas, moving from the benefits of international food availability to specific examples and concluding with a summary."
+          },
+          {
+            "title": "Effective Use of Examples",
+            "description": "The candidate provides relevant examples, such as French cheese and wine, which help to illustrate the points made about the advantages of buying international food."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Inconsistent Cohesion",
+            "description": "There are instances of awkward phrasing and unclear connections between sentences, such as 'In this cases food which is produced in other countries will help them to be satisfied with their demands,' which disrupts the flow."
+          },
+          {
+            "title": "Paragraphing Issues",
+            "description": "The response lacks clear paragraphing, making it difficult to distinguish between different ideas and arguments, which affects overall coherence."
+          }
+        ],
+        "overallComment": "The response demonstrates a generally coherent structure with a clear progression of ideas, but issues with cohesion and paragraphing hinder its effectiveness, placing it at a Band 6."
+      },
+      "LR": {
+        "band": 6,
+        "criteria": "LR",
+        "strengths": [
+          {
+            "title": "Use of Varied Vocabulary",
+            "description": "The response demonstrates a reasonable range of vocabulary, such as 'extraordinary,' 'satisfied,' and 'delicious,' which helps convey precise meanings."
+          },
+          {
+            "title": "Contextual Examples",
+            "description": "The candidate effectively uses examples, like French cheese and wine, to illustrate points, enhancing the clarity and relevance of the argument."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Inaccurate Word Forms",
+            "description": "There are several instances of incorrect word forms, such as 'suply' instead of 'supply' and 'choise' instead of 'choice,' which detract from the overall clarity."
+          },
+          {
+            "title": "Repetitive Language",
+            "description": "The response contains repetitive phrases and ideas, such as the emphasis on food from abroad, which limits lexical variety and sophistication."
+          },
+          {
+            "title": "Spelling and Grammar Errors",
+            "description": "Frequent spelling errors, such as 'especialy' and 'culturies,' along with grammatical issues, impact the overall readability and professionalism of the writing."
+          }
+        ],
+        "overallComment": "The response demonstrates an adequate range of vocabulary and some effective examples, but frequent spelling and grammatical errors, along with repetitive language, limit its overall effectiveness, placing it at a Band 6."
+      },
+      "TA": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "TR": {
+        "band": 6,
+        "criteria": "TR",
+        "strengths": [
+          {
+            "title": "Clear Position on the Topic",
+            "description": "The response presents a clear position that buying food from other countries is a positive development, which directly addresses the prompt."
+          },
+          {
+            "title": "Use of Relevant Examples",
+            "description": "The candidate provides relevant examples, such as the availability of French cheese and wine, to support their argument about the benefits of international food."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Lack of Depth in Arguments",
+            "description": "While the candidate presents some ideas, they are not fully developed, particularly regarding the advantages and disadvantages of buying foreign food."
+          },
+          {
+            "title": "Language and Clarity Issues",
+            "description": "There are several grammatical errors and awkward phrases, such as 'good choise' and 'in some cases products can be not so fresh,' which detract from the overall clarity of the response."
+          },
+          {
+            "title": "Repetitive Ideas",
+            "description": "Some ideas are repeated, such as the benefits of variety in food choices, which could have been expanded upon instead of restated."
+          }
+        ],
+        "overallComment": "The response addresses the prompt and presents a clear position, but the development of ideas lacks depth and clarity, leading to a Band 6 score."
+      },
+      "GRA": {
+        "band": 6,
+        "criteria": "GRA",
+        "strengths": [
+          {
+            "title": "Variety of Sentence Structures",
+            "description": "The response includes a mix of simple and complex sentences, demonstrating an attempt to use varied structures."
+          },
+          {
+            "title": "Clear Argumentation",
+            "description": "The candidate presents a clear argument in favor of buying food from other countries, supported by relevant examples."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Frequent Grammatical Errors",
+            "description": "There are several grammatical errors, such as 'all kind of stuff' instead of 'all kinds of stuff' and 'suply' instead of 'supply', which affect clarity."
+          },
+          {
+            "title": "Punctuation Issues",
+            "description": "Punctuation is often incorrect or missing, such as the lack of commas in complex sentences, which can lead to confusion."
+          },
+          {
+            "title": "Limited Flexibility in Complex Structures",
+            "description": "While there are attempts at complex sentences, they are not always used accurately, limiting the overall flexibility of the response."
+          }
+        ],
+        "overallComment": "The response demonstrates a mix of simple and complex sentence forms, but frequent grammatical errors and punctuation issues limit clarity and flexibility, placing it at Band 6."
+      }
+    },
+    "tr_band": "6",
+    "ta_band": null,
+    "cc_band": "6",
+    "lr_band": "6",
+    "gra_band": "6",
+    "overall_band": "6",
+    "status": "success",
+    "attempt_id": "8c07794f-7d25-4d7a-b56d-d13e173853ff",
+    "test_id": "f8c8f981-bd06-44b0-8753-5f4e6c8e83bb",
+    "user_id": "02438ea7-23b1-4bdc-9f9f-344671836a4e",
+    "question_id": "f20e9cfb-9903-4cc2-b318-1e19d2d5763f"
+  },
+  {
+    "id": "30d85bf2-daf3-48d9-a8ad-6d0b4655d9dd",
+    "eval": {
+      "CC": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "LR": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "TA": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "TR": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "GRA": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      }
+    },
+    "tr_band": null,
+    "ta_band": null,
+    "cc_band": null,
+    "lr_band": null,
+    "gra_band": null,
+    "overall_band": null,
+    "status": "loading",
+    "attempt_id": "06ba7dd4-2010-45d5-a565-823bb790b1a2",
+    "test_id": "88d7003f-3fc6-46a4-9068-5d3a6e92242b",
+    "user_id": "02438ea7-23b1-4bdc-9f9f-344671836a4e",
+    "question_id": "7c8f5b4a-e42d-4ab9-b974-5f892da12820"
+  },
+  {
+    "id": "96077e3d-f1f5-4c21-8f68-9b37bbb1fd1a",
+    "eval": {
+      "CC": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "LR": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "TA": {
+        "band": 8,
+        "criteria": "TA",
+        "strengths": [
+          {
+            "title": "Clear Overview",
+            "description": "The response provides a clear overview of the trends in shop closures and openings over the period."
+          },
+          {
+            "title": "Accurate Data Representation",
+            "description": "The response accurately describes the data, including specific figures and trends for both shop closures and openings."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Limited Comparative Analysis",
+            "description": "The response could include more detailed comparisons between the trends in shop closures and openings to enhance the analysis."
+          }
+        ],
+        "overallComment": "The response effectively covers the task requirements with a clear overview and accurate data representation. However, it could benefit from more detailed comparative analysis to achieve a higher band score."
+      },
+      "TR": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "GRA": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      }
+    },
+    "tr_band": null,
+    "ta_band": "8",
+    "cc_band": "0",
+    "lr_band": "0",
+    "gra_band": "0",
+    "overall_band": "2",
+    "status": "success",
+    "attempt_id": "ec9c3966-ace8-4f02-8c21-0ccb4b24b5e1",
+    "test_id": "88d7003f-3fc6-46a4-9068-5d3a6e92242b",
+    "user_id": "02438ea7-23b1-4bdc-9f9f-344671836a4e",
+    "question_id": "7c8f5b4a-e42d-4ab9-b974-5f892da12820"
+  },
+  {
+    "id": "9f9bbe04-6e7c-466d-9c7f-4a165237d140",
+    "eval": {
+      "CC": {
+        "band": 7,
+        "criteria": "CC",
+        "strengths": [
+          {
+            "title": "Clear Overview of Trends",
+            "description": "The response effectively summarizes the main trends in shop closures and openings, providing a clear overview of the data presented in the graph."
+          },
+          {
+            "title": "Logical Sequence of Information",
+            "description": "The information is presented in a logical order, following the timeline from 2011 to 2018, which helps the reader understand the progression of shop closures and openings."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Inconsistent Use of Cohesive Devices",
+            "description": "While some cohesive devices are used, there are instances where transitions between ideas could be smoother, leading to minor lapses in cohesion."
+          },
+          {
+            "title": "Limited Analysis of Data",
+            "description": "The response could benefit from a deeper analysis of the data, such as discussing potential reasons for the trends observed, which would enhance the overall depth of the response."
+          }
+        ],
+        "overallComment": "The response is logically organized and presents the main features of the graph clearly, but it lacks some depth in analysis and has minor cohesion issues."
+      },
+      "LR": {
+        "band": 7,
+        "criteria": "LR",
+        "strengths": [
+          {
+            "title": "Clear Overview of Trends",
+            "description": "The response effectively summarizes the main trends in shop closures and openings, providing a clear overview of the data presented in the graph."
+          },
+          {
+            "title": "Use of Specific Data",
+            "description": "The candidate includes specific numerical data to support their observations, which enhances the clarity and precision of the report."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Limited Range of Vocabulary",
+            "description": "The vocabulary used is somewhat basic and lacks variety, which limits the overall sophistication of the response."
+          },
+          {
+            "title": "Inconsistent Use of Tenses",
+            "description": "There are instances of inconsistent tense usage, particularly when describing past events, which can confuse the reader."
+          }
+        ],
+        "overallComment": "The response demonstrates sufficient lexical resource with some flexibility and precision, but it could benefit from a wider range of vocabulary and improved tense consistency."
+      },
+      "TA": {
+        "band": 8,
+        "criteria": "TA",
+        "strengths": [
+          {
+            "title": "Clear Overview",
+            "description": "The response provides a clear overview of the trends in shop closures and openings over the period."
+          },
+          {
+            "title": "Accurate Data Description",
+            "description": "The response accurately describes the data, including specific figures and trends for both shop closures and openings."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Limited Comparative Analysis",
+            "description": "While the response mentions trends, it could include more direct comparisons between the number of closures and openings to enhance the analysis."
+          }
+        ],
+        "overallComment": "The response effectively covers the task requirements with a clear overview and accurate data description. However, it could benefit from more comparative analysis between closures and openings to achieve a higher band score."
+      },
+      "TR": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "GRA": {
+        "band": 7,
+        "criteria": "GRA",
+        "strengths": [
+          {
+            "title": "Clear Overview of Trends",
+            "description": "The response effectively summarizes the main trends in shop closures and openings, providing a clear overview of the data presented in the graph."
+          },
+          {
+            "title": "Use of Specific Data",
+            "description": "The candidate includes specific numerical data to support their observations, enhancing the clarity and credibility of the analysis."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Limited Sentence Variety",
+            "description": "The response primarily uses simple and compound sentences, lacking a wider range of complex structures that could enhance the overall sophistication of the writing."
+          },
+          {
+            "title": "Minor Grammatical Errors",
+            "description": "There are a few minor grammatical errors, such as inconsistent verb tenses, which could slightly impede the clarity of the communication."
+          }
+        ],
+        "overallComment": "The response demonstrates a good understanding of the task with relevant data and clear trends, but it could benefit from more complex sentence structures and improved grammatical accuracy."
+      }
+    },
+    "tr_band": null,
+    "ta_band": "8",
+    "cc_band": "7",
+    "lr_band": "7",
+    "gra_band": "7",
+    "overall_band": "7.25",
+    "status": "success",
+    "attempt_id": "6cc55117-5372-4886-97e1-70dcdcdd82ff",
+    "test_id": "88d7003f-3fc6-46a4-9068-5d3a6e92242b",
+    "user_id": "02438ea7-23b1-4bdc-9f9f-344671836a4e",
+    "question_id": "7c8f5b4a-e42d-4ab9-b974-5f892da12820"
+  },
+  {
+    "id": "2925f9c2-c392-456d-b319-3efa1c9fddec",
+    "eval": {
+      "CC": {
+        "band": 7,
+        "criteria": "CC",
+        "strengths": [
+          {
+            "title": "Clear Structure and Progression",
+            "description": "The response is logically structured, with a clear progression of ideas that allows the reader to follow the trends in shop closures and openings easily."
+          },
+          {
+            "title": "Effective Use of Cohesive Devices",
+            "description": "Cohesive devices such as 'In contrast' and 'Overall' are used effectively to link ideas and provide clarity in comparisons."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Minor Lapses in Cohesion",
+            "description": "There are occasional lapses in cohesion, particularly in the transition between discussing closures and openings, which could be smoother."
+          },
+          {
+            "title": "Repetitive Language",
+            "description": "Some phrases, such as 'the number of closures' and 'the number of openings', are repeated frequently, which could be varied for better readability."
+          }
+        ],
+        "overallComment": "The response demonstrates a clear organization and logical progression of ideas, with effective use of cohesive devices, though minor lapses in cohesion and some repetition prevent it from reaching a higher band."
+      },
+      "LR": {
+        "band": 7,
+        "criteria": "LR",
+        "strengths": [
+          {
+            "title": "Effective Use of Vocabulary",
+            "description": "The response demonstrates a good range of vocabulary, such as 'fluctuated', 'dramatic fall', and 'rebounded', which effectively conveys the trends in shop closures and openings."
+          },
+          {
+            "title": "Clear Descriptions of Trends",
+            "description": "The candidate clearly describes the trends in both shop closures and openings, using precise language to indicate changes over the years."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Occasional Inaccuracies in Word Choice",
+            "description": "There are minor inaccuracies in word choice, such as 'the number of closures fluctuated' which could be more precisely described as 'the rate of closures fluctuated'."
+          },
+          {
+            "title": "Limited Use of Idiomatic Expressions",
+            "description": "The response lacks the use of idiomatic expressions or less common lexical items that could enhance the sophistication of the writing."
+          }
+        ],
+        "overallComment": "The response demonstrates sufficient lexical resource with some flexibility and precision, but occasional inaccuracies and a lack of idiomatic expressions prevent it from reaching a higher band."
+      },
+      "TA": {
+        "band": 8,
+        "criteria": "TA",
+        "strengths": [
+          {
+            "title": "Clear Overview",
+            "description": "The response provides a clear overview of the trends in shop closures and openings, highlighting the general patterns over the period."
+          },
+          {
+            "title": "Detailed Data Description",
+            "description": "The response includes specific data points and trends, such as the dramatic fall in closures in 2015 and the overall downward trend in openings."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Limited Comparison",
+            "description": "While the response mentions trends, it could include more direct comparisons between the number of closures and openings to enhance the analysis."
+          }
+        ],
+        "overallComment": "The response effectively covers the task requirements with a clear overview and detailed data description. However, it could improve by including more direct comparisons between closures and openings. Overall, it fits well within Band 8."
+      },
+      "TR": {
+        "band": 0,
+        "strengths": [],
+        "weaknesses": [],
+        "overallComment": ""
+      },
+      "GRA": {
+        "band": 7,
+        "criteria": "GRA",
+        "strengths": [
+          {
+            "title": "Effective Use of Complex Sentences",
+            "description": "The response demonstrates a good variety of complex sentence structures, which enhances the overall clarity and depth of the analysis."
+          },
+          {
+            "title": "Clear and Logical Organization",
+            "description": "The information is presented in a logical sequence, making it easy for the reader to follow the trends in shop closures and openings."
+          }
+        ],
+        "weaknesses": [
+          {
+            "title": "Minor Grammatical Errors",
+            "description": "There are a few grammatical inaccuracies, such as 'the number of closures fluctuated over the next four years until 2015,' which could be more clearly expressed."
+          },
+          {
+            "title": "Limited Range of Vocabulary",
+            "description": "While the response is clear, the vocabulary used is somewhat repetitive, particularly in describing trends, which could be enhanced with more varied language."
+          }
+        ],
+        "overallComment": "The response effectively uses a variety of complex structures and presents information clearly, but minor grammatical errors and limited vocabulary prevent it from reaching a higher band."
+      }
+    },
+    "tr_band": null,
+    "ta_band": "8",
+    "cc_band": "7",
+    "lr_band": "7",
+    "gra_band": "7",
+    "overall_band": "7.25",
+    "status": "success",
+    "attempt_id": "9714701c-faf2-46ef-91b5-a762899cf772",
+    "test_id": "88d7003f-3fc6-46a4-9068-5d3a6e92242b",
+    "user_id": "02438ea7-23b1-4bdc-9f9f-344671836a4e",
+    "question_id": "7c8f5b4a-e42d-4ab9-b974-5f892da12820"
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "exportDate": "2025-09-09T14:05:19.098Z",
+  "totalTables": 20,
+  "results": [
+    {
+      "tableName": "user",
+      "rowCount": 3
+    },
+    {
+      "tableName": "account",
+      "rowCount": 3
+    },
+    {
+      "tableName": "session",
+      "rowCount": 0
+    },
+    {
+      "tableName": "authenticator",
+      "rowCount": 0
+    },
+    {
+      "tableName": "verificationToken",
+      "rowCount": 4
+    },
+    {
+      "tableName": "user_profile",
+      "rowCount": 0
+    },
+    {
+      "tableName": "tests",
+      "rowCount": 39
+    },
+    {
+      "tableName": "audio_scripts",
+      "rowCount": 0
+    },
+    {
+      "tableName": "passages",
+      "rowCount": 81
+    },
+    {
+      "tableName": "question_groups",
+      "rowCount": 668
+    },
+    {
+      "tableName": "questions",
+      "rowCount": 1989
+    },
+    {
+      "tableName": "answers",
+      "rowCount": 1911
+    },
+    {
+      "tableName": "test_attempts",
+      "rowCount": 196
+    },
+    {
+      "tableName": "question_attempts",
+      "rowCount": 657
+    },
+    {
+      "tableName": "question_group_attempts",
+      "rowCount": 52
+    },
+    {
+      "tableName": "study_plan_templates",
+      "rowCount": 0
+    },
+    {
+      "tableName": "template_practice_sessions",
+      "rowCount": 0
+    },
+    {
+      "tableName": "study_plan_practice_sessions",
+      "rowCount": 0
+    },
+    {
+      "tableName": "writing_task_answers",
+      "rowCount": 102
+    },
+    {
+      "tableName": "writing_task_scores_table",
+      "rowCount": 6
+    }
+  ],
+  "totalRows": 5711
+}
