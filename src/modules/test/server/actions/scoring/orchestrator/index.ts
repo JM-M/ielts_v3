@@ -1,6 +1,7 @@
 "use server";
 
 import { TestScoreResult } from "../../../../types";
+import { scoreWriting } from "../components/writing";
 import {
   getAnswerKeysWithComponent,
   getAnswersWithComponent,
@@ -8,14 +9,13 @@ import {
   saveTestResults,
   saveUpdatedAnswers,
 } from "../database/scoring";
-import { scoreWriting } from "../scoring/writing";
 import {
   buildTestScoreResult,
   calculateOverallBandScore,
   scoreReadingAndListening,
   separateByComponent,
   updateAnswersWithIsCorrect,
-} from "../utils/scoring";
+} from "../utils";
 
 // TODO: Optimize db calls, e.g. don't fetch or join questions multiple times.
 
