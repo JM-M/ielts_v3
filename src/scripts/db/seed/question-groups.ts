@@ -165,22 +165,23 @@ export async function seedQuestionGroups(testId: string) {
     //   start: 31,
     //   end: 40,
     // },
-    // // Writing Group 1: Academic Writing Task 1
-    // {
-    //   id: uuidv4(),
-    //   testId,
-    //   component: "writing" as const,
-    //   type: "academic_writing_1" as const,
-    //   part: "1",
-    //   title: "Academic Writing Task 1",
-    //   instruction: {
-    //     completionType: "sentences" as const,
-    //     completionValueType: "one_word" as const,
-    //   },
-    //   matchOptions: [],
-    //   start: 1,
-    //   end: 1,
-    // },
+    // Writing Group 1: Academic Writing Task 1
+    {
+      id: uuidv4(),
+      testId,
+      component: "writing" as const,
+      type: "academic_writing_1" as const,
+      part: "1",
+      title: "Academic Writing Task 1",
+      instruction: {
+        completionType: "sentences" as const,
+        completionValueType: "one_word" as const,
+      },
+      matchOptions: [],
+      start: 1,
+      end: 1,
+      image: "path/to/chart-image.jpg", // Placeholder for future image support
+    },
     // Writing Group 2: Academic Writing Task 2
     {
       id: uuidv4(),

@@ -6,28 +6,28 @@ export const createWritingQuestions = (
 ) => {
   return [
     // Writing Question 1
-    // {
-    //   id: uuidv4(),
-    //   testId,
-    //   groupId: groupMap.get("writing_1")!,
-    //   component: "writing" as const,
-    //   contentJSONString: JSON.stringify({
-    //     type: "doc",
-    //     content: [
-    //       {
-    //         type: "paragraph",
-    //         content: [
-    //           {
-    //             type: "text",
-    //             text: "Academic Writing Task 1: Describe the information shown in the chart below. You should write at least 150 words.",
-    //           },
-    //         ],
-    //       },
-    //     ],
-    //   }),
-    //   start: 1,
-    //   end: 1,
-    // },
+    {
+      id: uuidv4(),
+      testId,
+      groupId: groupMap.get("writing_1")!,
+      component: "writing" as const,
+      contentJSONString: JSON.stringify({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                text: "The chart below shows the percentage of households in owned and rented accommodation in England and Wales between 1918 and 2011. Summarize the information by selecting and reporting the main features, and make comparisons where relevant. You should write at least 150 words.",
+              },
+            ],
+          },
+        ],
+      }),
+      start: 1,
+      end: 1,
+    },
 
     // Writing Question 2
     {

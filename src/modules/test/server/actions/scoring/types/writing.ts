@@ -43,6 +43,9 @@ export interface ScoreWritingResponseParams {
   question: {
     contentJSONString: string;
   };
+  questionGroup?: {
+    image?: string | null;
+  };
 }
 
 // Parameters for scoring multiple writing responses

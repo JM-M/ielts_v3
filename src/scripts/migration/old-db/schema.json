@@ -1,0 +1,2742 @@
+{
+  "tables": [
+    {
+      "name": "account",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "answers",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "audio_scripts",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "authenticator",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "passages",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "question_attempts",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "question_group_attempts",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "question_groups",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "questions",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "session",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "study_plan_practice_sessions",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "study_plan_templates",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "template_practice_sessions",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "test_attempts",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "tests",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "user",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "user_profile",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "verificationToken",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "writing_task_answers",
+      "type": "BASE TABLE"
+    },
+    {
+      "name": "writing_task_scores_table",
+      "type": "BASE TABLE"
+    }
+  ],
+  "columns": [
+    {
+      "table": "account",
+      "name": "userId",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "account",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "account",
+      "name": "provider",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "account",
+      "name": "providerAccountId",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "account",
+      "name": "refresh_token",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "account",
+      "name": "access_token",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "account",
+      "name": "expires_at",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 7
+    },
+    {
+      "table": "account",
+      "name": "token_type",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "account",
+      "name": "scope",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "account",
+      "name": "id_token",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "account",
+      "name": "session_state",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 11
+    },
+    {
+      "table": "answers",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "answers",
+      "name": "question_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "answers",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "answers",
+      "name": "answer_keys",
+      "type": "jsonb",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "answers",
+      "name": "label",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "answers",
+      "name": "question_group_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "answers",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "answers",
+      "name": "component",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "answers",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "answers",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "audio_scripts",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "audio_scripts",
+      "name": "audio",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "audio_scripts",
+      "name": "script",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "audio_scripts",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "audio_scripts",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "authenticator",
+      "name": "credentialID",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "authenticator",
+      "name": "userId",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "authenticator",
+      "name": "providerAccountId",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "authenticator",
+      "name": "credentialPublicKey",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "authenticator",
+      "name": "counter",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 5
+    },
+    {
+      "table": "authenticator",
+      "name": "credentialDeviceType",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "authenticator",
+      "name": "credentialBackedUp",
+      "type": "boolean",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "authenticator",
+      "name": "transports",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "passages",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "passages",
+      "name": "content",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "passages",
+      "name": "title",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "passages",
+      "name": "labelled",
+      "type": "boolean",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "passages",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "passages",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "question_attempts",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "question_attempts",
+      "name": "question_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "question_attempts",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "question_attempts",
+      "name": "answer_keys",
+      "type": "jsonb",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "question_attempts",
+      "name": "label",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "question_attempts",
+      "name": "question_group_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "question_attempts",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "question_attempts",
+      "name": "component",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "question_attempts",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "question_attempts",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "question_attempts",
+      "name": "user_id",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 11
+    },
+    {
+      "table": "question_attempts",
+      "name": "attempt_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 12
+    },
+    {
+      "table": "question_attempts",
+      "name": "is_correct",
+      "type": "boolean",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 13
+    },
+    {
+      "table": "question_attempts",
+      "name": "score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 14
+    },
+    {
+      "table": "question_attempts",
+      "name": "max_score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 15
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "user_id",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "attempt_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "question_group_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "component",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "is_completed",
+      "type": "boolean",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 9
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "max_score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 10
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 11
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 12
+    },
+    {
+      "table": "question_groups",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "question_groups",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "question_groups",
+      "name": "instruction",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "question_groups",
+      "name": "title",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "question_groups",
+      "name": "questions",
+      "type": "jsonb",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "question_groups",
+      "name": "match_options",
+      "type": "jsonb",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "question_groups",
+      "name": "label_options",
+      "type": "jsonb",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "question_groups",
+      "name": "image",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "question_groups",
+      "name": "passage_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "question_groups",
+      "name": "audio_script_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "question_groups",
+      "name": "book_page_number",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 11
+    },
+    {
+      "table": "question_groups",
+      "name": "book",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 12
+    },
+    {
+      "table": "question_groups",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 13
+    },
+    {
+      "table": "question_groups",
+      "name": "component",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 14
+    },
+    {
+      "table": "question_groups",
+      "name": "section_index",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 15
+    },
+    {
+      "table": "question_groups",
+      "name": "page_index",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 16
+    },
+    {
+      "table": "question_groups",
+      "name": "index",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 17
+    },
+    {
+      "table": "question_groups",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 18
+    },
+    {
+      "table": "question_groups",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 19
+    },
+    {
+      "table": "question_groups",
+      "name": "match_options_title",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 20
+    },
+    {
+      "table": "question_groups",
+      "name": "image_title",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 21
+    },
+    {
+      "table": "questions",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "questions",
+      "name": "question_group_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "questions",
+      "name": "content",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "questions",
+      "name": "options",
+      "type": "jsonb",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "questions",
+      "name": "num_correct_options",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 5
+    },
+    {
+      "table": "questions",
+      "name": "range",
+      "type": "jsonb",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "questions",
+      "name": "label",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "questions",
+      "name": "title",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "questions",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "questions",
+      "name": "component",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "questions",
+      "name": "section_index",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 11
+    },
+    {
+      "table": "questions",
+      "name": "page_index",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 12
+    },
+    {
+      "table": "questions",
+      "name": "question_group_index",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 13
+    },
+    {
+      "table": "questions",
+      "name": "index",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 14
+    },
+    {
+      "table": "questions",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 15
+    },
+    {
+      "table": "questions",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 16
+    },
+    {
+      "table": "questions",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 17
+    },
+    {
+      "table": "session",
+      "name": "sessionToken",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "session",
+      "name": "userId",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "session",
+      "name": "expires",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "template",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "test_name",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "component",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "question_type",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "duration_secs",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 7
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "user_id",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 11
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "date",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 12
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "is_completed",
+      "type": "boolean",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 13
+    },
+    {
+      "table": "study_plan_templates",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "study_plan_templates",
+      "name": "name",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "study_plan_templates",
+      "name": "description",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "template",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "test_name",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "component",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "question_type",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "duration_secs",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 7
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "day",
+      "type": "integer",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 11
+    },
+    {
+      "table": "test_attempts",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "test_attempts",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "test_attempts",
+      "name": "user_id",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "test_attempts",
+      "name": "reading_score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 4
+    },
+    {
+      "table": "test_attempts",
+      "name": "reading_total",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 5
+    },
+    {
+      "table": "test_attempts",
+      "name": "listening_score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 6
+    },
+    {
+      "table": "test_attempts",
+      "name": "listening_total",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 7
+    },
+    {
+      "table": "test_attempts",
+      "name": "speaking_score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 8
+    },
+    {
+      "table": "test_attempts",
+      "name": "speaking_total",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 9
+    },
+    {
+      "table": "test_attempts",
+      "name": "writing_score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 10
+    },
+    {
+      "table": "test_attempts",
+      "name": "writing_total",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 11
+    },
+    {
+      "table": "test_attempts",
+      "name": "total_score",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 12
+    },
+    {
+      "table": "test_attempts",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 13
+    },
+    {
+      "table": "test_attempts",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 14
+    },
+    {
+      "table": "test_attempts",
+      "name": "config",
+      "type": "jsonb",
+      "nullable": true,
+      "default": "'{\"isTimed\": true, \"components\": {\"reading\": true, \"writing\": true, \"speaking\": true, \"listening\": true}}'::jsonb",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 15
+    },
+    {
+      "table": "test_attempts",
+      "name": "status",
+      "type": "text",
+      "nullable": false,
+      "default": "'ongoing'::text",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 16
+    },
+    {
+      "table": "tests",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "tests",
+      "name": "name",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "tests",
+      "name": "components",
+      "type": "jsonb",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "tests",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "tests",
+      "name": "source",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "tests",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "tests",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "tests",
+      "name": "hidden",
+      "type": "boolean",
+      "nullable": false,
+      "default": "false",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "tests",
+      "name": "book_num",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 9
+    },
+    {
+      "table": "tests",
+      "name": "test_num",
+      "type": "integer",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": 32,
+      "scale": 0,
+      "position": 10
+    },
+    {
+      "table": "user",
+      "name": "id",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "user",
+      "name": "name",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "user",
+      "name": "email",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "user",
+      "name": "emailVerified",
+      "type": "timestamp without time zone",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "user",
+      "name": "image",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "user_profile",
+      "name": "user_id",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "user_profile",
+      "name": "test_date",
+      "type": "timestamp without time zone",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "user_profile",
+      "name": "test_type",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "user_profile",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "user_profile",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "verificationToken",
+      "name": "identifier",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "verificationToken",
+      "name": "token",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "verificationToken",
+      "name": "expires",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "question_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "question_group_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "response",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "comment",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "band_score",
+      "type": "numeric",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "created_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "updated_at",
+      "type": "timestamp without time zone",
+      "nullable": false,
+      "default": "now()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "type",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "source",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 11
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "question_prompt",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 12
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "question_image",
+      "type": "text",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 13
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "id",
+      "type": "uuid",
+      "nullable": false,
+      "default": "gen_random_uuid()",
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 1
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "eval",
+      "type": "jsonb",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 2
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "tr_band",
+      "type": "numeric",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 3
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "ta_band",
+      "type": "numeric",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 4
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "cc_band",
+      "type": "numeric",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 5
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "lr_band",
+      "type": "numeric",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 6
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "gra_band",
+      "type": "numeric",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 7
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "overall_band",
+      "type": "numeric",
+      "nullable": true,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 8
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "status",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 9
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "attempt_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 10
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "test_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 11
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "user_id",
+      "type": "text",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 12
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "question_id",
+      "type": "uuid",
+      "nullable": false,
+      "default": null,
+      "maxLength": null,
+      "precision": null,
+      "scale": null,
+      "position": 13
+    }
+  ],
+  "foreignKeys": [
+    {
+      "table": "account",
+      "column": "userId",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "account_userId_user_id_fk"
+    },
+    {
+      "table": "answers",
+      "column": "question_group_id",
+      "foreignTable": "question_groups",
+      "foreignColumn": "id",
+      "constraintName": "answers_question_group_id_question_groups_id_fk"
+    },
+    {
+      "table": "answers",
+      "column": "question_id",
+      "foreignTable": "questions",
+      "foreignColumn": "id",
+      "constraintName": "answers_question_id_questions_id_fk"
+    },
+    {
+      "table": "answers",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "answers_test_id_tests_id_fk"
+    },
+    {
+      "table": "authenticator",
+      "column": "userId",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "authenticator_userId_user_id_fk"
+    },
+    {
+      "table": "question_attempts",
+      "column": "attempt_id",
+      "foreignTable": "test_attempts",
+      "foreignColumn": "id",
+      "constraintName": "question_attempts_attempt_id_test_attempts_id_fk"
+    },
+    {
+      "table": "question_attempts",
+      "column": "question_group_id",
+      "foreignTable": "question_groups",
+      "foreignColumn": "id",
+      "constraintName": "question_attempts_question_group_id_question_groups_id_fk"
+    },
+    {
+      "table": "question_attempts",
+      "column": "question_id",
+      "foreignTable": "questions",
+      "foreignColumn": "id",
+      "constraintName": "question_attempts_question_id_questions_id_fk"
+    },
+    {
+      "table": "question_attempts",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "question_attempts_test_id_tests_id_fk"
+    },
+    {
+      "table": "question_attempts",
+      "column": "user_id",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "question_attempts_user_id_user_id_fk"
+    },
+    {
+      "table": "question_group_attempts",
+      "column": "attempt_id",
+      "foreignTable": "test_attempts",
+      "foreignColumn": "id",
+      "constraintName": "question_group_attempts_attempt_id_test_attempts_id_fk"
+    },
+    {
+      "table": "question_group_attempts",
+      "column": "question_group_id",
+      "foreignTable": "question_groups",
+      "foreignColumn": "id",
+      "constraintName": "question_group_attempts_question_group_id_question_groups_id_fk"
+    },
+    {
+      "table": "question_group_attempts",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "question_group_attempts_test_id_tests_id_fk"
+    },
+    {
+      "table": "question_group_attempts",
+      "column": "user_id",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "question_group_attempts_user_id_user_id_fk"
+    },
+    {
+      "table": "question_groups",
+      "column": "audio_script_id",
+      "foreignTable": "audio_scripts",
+      "foreignColumn": "id",
+      "constraintName": "question_groups_audio_script_id_audio_scripts_id_fk"
+    },
+    {
+      "table": "question_groups",
+      "column": "passage_id",
+      "foreignTable": "passages",
+      "foreignColumn": "id",
+      "constraintName": "question_groups_passage_id_passages_id_fk"
+    },
+    {
+      "table": "question_groups",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "question_groups_test_id_tests_id_fk"
+    },
+    {
+      "table": "questions",
+      "column": "question_group_id",
+      "foreignTable": "question_groups",
+      "foreignColumn": "id",
+      "constraintName": "questions_question_group_id_question_groups_id_fk"
+    },
+    {
+      "table": "questions",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "questions_test_id_tests_id_fk"
+    },
+    {
+      "table": "session",
+      "column": "userId",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "session_userId_user_id_fk"
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "column": "template",
+      "foreignTable": "study_plan_templates",
+      "foreignColumn": "id",
+      "constraintName": "study_plan_practice_sessions_template_study_plan_templates_id_f"
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "study_plan_practice_sessions_test_id_tests_id_fk"
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "column": "user_id",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "study_plan_practice_sessions_user_id_user_id_fk"
+    },
+    {
+      "table": "template_practice_sessions",
+      "column": "template",
+      "foreignTable": "study_plan_templates",
+      "foreignColumn": "id",
+      "constraintName": "template_practice_sessions_template_study_plan_templates_id_fk"
+    },
+    {
+      "table": "template_practice_sessions",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "template_practice_sessions_test_id_tests_id_fk"
+    },
+    {
+      "table": "test_attempts",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "test_attempts_test_id_tests_id_fk"
+    },
+    {
+      "table": "test_attempts",
+      "column": "user_id",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "test_attempts_user_id_user_id_fk"
+    },
+    {
+      "table": "user_profile",
+      "column": "user_id",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "user_profile_user_id_user_id_fk"
+    },
+    {
+      "table": "writing_task_answers",
+      "column": "question_group_id",
+      "foreignTable": "question_groups",
+      "foreignColumn": "id",
+      "constraintName": "writing_task_answers_question_group_id_question_groups_id_fk"
+    },
+    {
+      "table": "writing_task_answers",
+      "column": "question_id",
+      "foreignTable": "questions",
+      "foreignColumn": "id",
+      "constraintName": "writing_task_answers_question_id_questions_id_fk"
+    },
+    {
+      "table": "writing_task_answers",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "writing_task_answers_test_id_tests_id_fk"
+    },
+    {
+      "table": "writing_task_scores_table",
+      "column": "attempt_id",
+      "foreignTable": "test_attempts",
+      "foreignColumn": "id",
+      "constraintName": "writing_task_scores_table_attempt_id_test_attempts_id_fk"
+    },
+    {
+      "table": "writing_task_scores_table",
+      "column": "question_id",
+      "foreignTable": "questions",
+      "foreignColumn": "id",
+      "constraintName": "writing_task_scores_table_question_id_questions_id_fk"
+    },
+    {
+      "table": "writing_task_scores_table",
+      "column": "test_id",
+      "foreignTable": "tests",
+      "foreignColumn": "id",
+      "constraintName": "writing_task_scores_table_test_id_tests_id_fk"
+    },
+    {
+      "table": "writing_task_scores_table",
+      "column": "user_id",
+      "foreignTable": "user",
+      "foreignColumn": "id",
+      "constraintName": "writing_task_scores_table_user_id_user_id_fk"
+    }
+  ],
+  "primaryKeys": [
+    {
+      "table": "question_groups",
+      "column": "id"
+    },
+    {
+      "table": "passages",
+      "column": "id"
+    },
+    {
+      "table": "question_attempts",
+      "column": "id"
+    },
+    {
+      "table": "question_group_attempts",
+      "column": "id"
+    },
+    {
+      "table": "answers",
+      "column": "id"
+    },
+    {
+      "table": "audio_scripts",
+      "column": "id"
+    },
+    {
+      "table": "questions",
+      "column": "id"
+    },
+    {
+      "table": "session",
+      "column": "sessionToken"
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "column": "id"
+    },
+    {
+      "table": "study_plan_templates",
+      "column": "id"
+    },
+    {
+      "table": "template_practice_sessions",
+      "column": "id"
+    },
+    {
+      "table": "test_attempts",
+      "column": "id"
+    },
+    {
+      "table": "tests",
+      "column": "id"
+    },
+    {
+      "table": "user",
+      "column": "id"
+    },
+    {
+      "table": "writing_task_answers",
+      "column": "id"
+    },
+    {
+      "table": "writing_task_scores_table",
+      "column": "id"
+    }
+  ],
+  "indexes": [
+    {
+      "table": "answers",
+      "name": "answers_pkey",
+      "definition": "CREATE UNIQUE INDEX answers_pkey ON public.answers USING btree (id)"
+    },
+    {
+      "table": "answers",
+      "name": "question_label_unique",
+      "definition": "CREATE UNIQUE INDEX question_label_unique ON public.answers USING btree (question_id, label)"
+    },
+    {
+      "table": "audio_scripts",
+      "name": "audio_scripts_pkey",
+      "definition": "CREATE UNIQUE INDEX audio_scripts_pkey ON public.audio_scripts USING btree (id)"
+    },
+    {
+      "table": "authenticator",
+      "name": "authenticator_credentialID_unique",
+      "definition": "CREATE UNIQUE INDEX \"authenticator_credentialID_unique\" ON public.authenticator USING btree (\"credentialID\")"
+    },
+    {
+      "table": "passages",
+      "name": "passages_pkey",
+      "definition": "CREATE UNIQUE INDEX passages_pkey ON public.passages USING btree (id)"
+    },
+    {
+      "table": "question_attempts",
+      "name": "question_attempts_pkey",
+      "definition": "CREATE UNIQUE INDEX question_attempts_pkey ON public.question_attempts USING btree (id)"
+    },
+    {
+      "table": "question_attempts",
+      "name": "user_attempt_answer_unique",
+      "definition": "CREATE UNIQUE INDEX user_attempt_answer_unique ON public.question_attempts USING btree (question_id, label, attempt_id, user_id)"
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "question_group_attempts_pkey",
+      "definition": "CREATE UNIQUE INDEX question_group_attempts_pkey ON public.question_group_attempts USING btree (id)"
+    },
+    {
+      "table": "question_group_attempts",
+      "name": "user_attempt_question_group_unique",
+      "definition": "CREATE UNIQUE INDEX user_attempt_question_group_unique ON public.question_group_attempts USING btree (user_id, question_group_id, attempt_id)"
+    },
+    {
+      "table": "question_groups",
+      "name": "question_group_path_unique",
+      "definition": "CREATE UNIQUE INDEX question_group_path_unique ON public.question_groups USING btree (test_id, component, section_index, page_index, index)"
+    },
+    {
+      "table": "question_groups",
+      "name": "question_groups_pkey",
+      "definition": "CREATE UNIQUE INDEX question_groups_pkey ON public.question_groups USING btree (id)"
+    },
+    {
+      "table": "questions",
+      "name": "question_path_unique",
+      "definition": "CREATE UNIQUE INDEX question_path_unique ON public.questions USING btree (test_id, component, section_index, page_index, question_group_index, index)"
+    },
+    {
+      "table": "questions",
+      "name": "questions_pkey",
+      "definition": "CREATE UNIQUE INDEX questions_pkey ON public.questions USING btree (id)"
+    },
+    {
+      "table": "session",
+      "name": "session_pkey",
+      "definition": "CREATE UNIQUE INDEX session_pkey ON public.session USING btree (\"sessionToken\")"
+    },
+    {
+      "table": "study_plan_practice_sessions",
+      "name": "study_plan_practice_sessions_pkey",
+      "definition": "CREATE UNIQUE INDEX study_plan_practice_sessions_pkey ON public.study_plan_practice_sessions USING btree (id)"
+    },
+    {
+      "table": "study_plan_templates",
+      "name": "study_plan_templates_name_unique",
+      "definition": "CREATE UNIQUE INDEX study_plan_templates_name_unique ON public.study_plan_templates USING btree (name)"
+    },
+    {
+      "table": "study_plan_templates",
+      "name": "study_plan_templates_pkey",
+      "definition": "CREATE UNIQUE INDEX study_plan_templates_pkey ON public.study_plan_templates USING btree (id)"
+    },
+    {
+      "table": "template_practice_sessions",
+      "name": "template_practice_sessions_pkey",
+      "definition": "CREATE UNIQUE INDEX template_practice_sessions_pkey ON public.template_practice_sessions USING btree (id)"
+    },
+    {
+      "table": "test_attempts",
+      "name": "test_attempts_pkey",
+      "definition": "CREATE UNIQUE INDEX test_attempts_pkey ON public.test_attempts USING btree (id)"
+    },
+    {
+      "table": "tests",
+      "name": "tests_name_unique",
+      "definition": "CREATE UNIQUE INDEX tests_name_unique ON public.tests USING btree (name)"
+    },
+    {
+      "table": "tests",
+      "name": "tests_pkey",
+      "definition": "CREATE UNIQUE INDEX tests_pkey ON public.tests USING btree (id)"
+    },
+    {
+      "table": "user",
+      "name": "user_email_unique",
+      "definition": "CREATE UNIQUE INDEX user_email_unique ON public.\"user\" USING btree (email)"
+    },
+    {
+      "table": "user",
+      "name": "user_pkey",
+      "definition": "CREATE UNIQUE INDEX user_pkey ON public.\"user\" USING btree (id)"
+    },
+    {
+      "table": "user_profile",
+      "name": "user_profile_user_id_unique",
+      "definition": "CREATE UNIQUE INDEX user_profile_user_id_unique ON public.user_profile USING btree (user_id)"
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "test_type_unique",
+      "definition": "CREATE UNIQUE INDEX test_type_unique ON public.writing_task_answers USING btree (test_id, type)"
+    },
+    {
+      "table": "writing_task_answers",
+      "name": "writing_task_answers_pkey",
+      "definition": "CREATE UNIQUE INDEX writing_task_answers_pkey ON public.writing_task_answers USING btree (id)"
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "attempt_question_unique",
+      "definition": "CREATE UNIQUE INDEX attempt_question_unique ON public.writing_task_scores_table USING btree (attempt_id, question_id)"
+    },
+    {
+      "table": "writing_task_scores_table",
+      "name": "writing_test_scores_table_pkey",
+      "definition": "CREATE UNIQUE INDEX writing_test_scores_table_pkey ON public.writing_task_scores_table USING btree (id)"
+    }
+  ],
+  "exportedAt": "2025-09-09T13:38:29.781Z"
+}
