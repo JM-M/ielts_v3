@@ -34,51 +34,85 @@ export const saveAnswers = async (
 export const constructTest = async (
   testSessionId: string,
 ): Promise<Test | null> => {
+  console.log("🔍 constructTest: Starting with testSessionId:", testSessionId);
+
   const testSessionRecord = await db
     .select()
     .from(testSession)
     .where(eq(testSession.id, testSessionId));
-  if (!testSessionRecord.length) return null;
+
+  console.log(
+    "📊 constructTest: testSessionRecord found:",
+    testSessionRecord.length > 0,
+  );
+  if (!testSessionRecord.length) {
+    console.log(
+      "❌ constructTest: No test session found for ID:",
+      testSessionId,
+    );
+    return null;
+  }
 
   const { testId } = testSessionRecord[0];
+  console.log("🆔 constructTest: Found testId:", testId);
 
   // Fetch the test record
   const testRecord = await db.select().from(test).where(eq(test.id, testId));
-  if (!testRecord.length) return null;
+  console.log("📊 constructTest: testRecord found:", testRecord.length > 0);
+  if (!testRecord.length) {
+    console.log("❌ constructTest: No test record found for testId:", testId);
+    return null;
+  }
 
   const testData = testRecord[0];
+  console.log("📋 constructTest: testData:", {
+    id: testData.id,
+    name: testData.name,
+    type: testData.type,
+    allotedTimeSeconds: testData.allotedTimeSeconds,
+  });
 
   // Fetch all passages for this test
   const passages = await db
     .select()
     .from(passage)
     .where(eq(passage.testId, testId));
+  console.log("📄 constructTest: Found passages:", passages.length);
 
   // Fetch all question groups for this test
   const groups = await db
     .select()
     .from(questionGroup)
     .where(eq(questionGroup.testId, testId));
+  console.log("📝 constructTest: Found question groups:", groups.length);
 
   // Fetch all questions for this test
   const questions = await db
     .select()
     .from(question)
     .where(eq(question.testId, testId));
+  console.log("❓ constructTest: Found questions:", questions.length);
 
   // Fetch all passage segment highlights for this test
   const passageHighlights = await db
     .select()
     .from(passageHighlight)
     .where(eq(passageHighlight.testId, testId));
+  console.log(
+    "🎯 constructTest: Found passage highlights:",
+    passageHighlights.length,
+  );
 
   // Fetch all recordings for this test
   const recordings = await db
     .select()
     .from(recording)
     .where(eq(recording.testId, testId));
+  console.log("🎵 constructTest: Found recordings:", recordings.length);
 
   // Construct the Test object according to the interface
+  console.log("🔨 constructTest: Starting test construction...");
+
   const constructedTest: Test = {
     id: testData.id,
     name: testData.name,
@@ -127,6 +161,18 @@ export const constructTest = async (
       audioUrl: q.audioUrl || undefined,
     })),
   };
+
+  console.log("✅ constructTest: Test construction completed successfully");
+  console.log("📊 constructTest: Final test structure:", {
+    id: constructedTest.id,
+    name: constructedTest.name,
+    type: constructedTest.type,
+    recordingsCount: constructedTest.recordings.length,
+    passagesCount: constructedTest.passages.length,
+    passageHighlightsCount: constructedTest.passageHighlights.length,
+    groupsCount: constructedTest.groups.length,
+    questionsCount: constructedTest.questions.length,
+  });
 
   return constructedTest;
 };

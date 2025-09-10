@@ -6,9 +6,9 @@ import { Input } from "@/components/ui/input";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { addToWaitlist } from "../../server/actions";
+import { addToWaitlist } from "../../../home/server/actions";
 
-export const CTA = () => {
+export const LandingCTA = () => {
   const [email, setEmail] = useState("");
 
   const mutation = useMutation({

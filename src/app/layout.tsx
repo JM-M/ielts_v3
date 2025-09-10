@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Geist_Mono, M_PLUS_Rounded_1c, Work_Sans } from "next/font/google";
+import {
+  EB_Garamond,
+  Geist_Mono,
+  M_PLUS_Rounded_1c,
+  Work_Sans,
+} from "next/font/google";
 import { Toaster } from "sonner";
 
 import "./globals.css";
@@ -21,6 +26,12 @@ const mPlusRounded1c = M_PLUS_Rounded_1c({
   weight: ["800"],
 });
 
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Simple IELTS",
   description: "The easiest path to a higher IELTS score",
@@ -35,7 +46,7 @@ export default function RootLayout({
     <Providers>
       <html lang="en">
         <body
-          className={`${workSans.variable} ${geistMono.variable} ${mPlusRounded1c.variable} font-sans antialiased`}
+          className={`${workSans.variable} ${geistMono.variable} ${mPlusRounded1c.variable} ${ebGaramond.variable} font-sans antialiased`}
         >
           <Toaster />
           {children}

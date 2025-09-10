@@ -1,6 +1,6 @@
 import { HomeView } from "@/modules/home/ui/view/home-view";
 
 const HomePage = () => {
-	return <HomeView />;
+  return <HomeView />;
 };
 export default HomePage;

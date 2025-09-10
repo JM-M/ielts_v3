@@ -1,6 +1,6 @@
-import { CTA } from "./cta";
+import { LandingCTA } from "./landing-cta";
 
-export const LowerCTA = () => {
+export const LandingLowerCTA = () => {
   return (
     <section className="px-4 py-8">
       <div className="space-y-4 text-center">
@@ -11,7 +11,7 @@ export const LowerCTA = () => {
           Join thousands of students who have already improved their scores with
           our platform.
         </p>
-        <CTA />
+        <LandingCTA />
       </div>
     </section>
   );

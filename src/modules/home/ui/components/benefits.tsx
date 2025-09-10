@@ -1,48 +1,54 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 export const Benefits = () => {
   const benefits = [
     {
-      title: "Practice your way",
+      title: "High quality questions",
       description:
-        "Take full tests, single components, or mix and match. Study at your own pace with flexible practice options.",
+        "Access carefully crafted questions that mirror the actual IELTS exam format and difficulty level for authentic practice.",
+      icon: "⭐",
+    },
+    {
+      title: "Accurate assessment",
+      description:
+        "Get precise scoring and evaluation that reflects your true IELTS performance with detailed breakdowns by skill area.",
       icon: "🎯",
     },
     {
-      title: "See Exactly where you stand",
+      title: "AI powered corrections",
       description:
-        "Get detailed insights into your performance with precise tracking of strengths and areas for improvement.",
-      icon: "📊",
+        "Receive intelligent feedback and corrections powered by advanced AI to help you understand and improve your mistakes.",
+      icon: "🤖",
     },
     {
-      title: "Simulate Speaking Interview",
+      title: "Progress tracking",
       description:
-        "Practice with realistic speaking scenarios and get evaluated on all official IELTS criteria.",
-      icon: "🗣️",
-    },
-    {
-      title: "Get Actionable feedback",
-      description:
-        "Receive specific, targeted feedback on each evaluation criteria to know exactly how to improve.",
-      icon: "💡",
+        "Monitor your improvement over time with detailed analytics and personalized study recommendations based on your performance.",
+      icon: "📈",
     },
   ];
 
   return (
-    <section className="px-4 py-8">
-      <div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-4">
+    <section>
+      <div className="container">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {benefits.map((benefit, index) => (
-            <div
+            <Card
               key={index}
-              className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md"
+              className="gap-2 text-center shadow-md transition-shadow duration-300 hover:shadow-xl"
             >
-              <div className="mb-4 text-4xl">{benefit.icon}</div>
-              <h3 className="mb-3 text-xl font-semibold text-gray-900">
-                {benefit.title}
-              </h3>
-              <p className="leading-relaxed text-gray-600">
-                {benefit.description}
-              </p>
-            </div>
+              <CardHeader>
+                <div className="mb-4 text-4xl">{benefit.icon}</div>
+                <CardTitle className="text-xl font-medium">
+                  {benefit.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground leading-relaxed">
+                  {benefit.description}
+                </p>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>

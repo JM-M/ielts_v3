@@ -1,13 +1,18 @@
-import { Benefits } from "../components/benefits";
+"use client";
+
+import { GetReady } from "../components/get-ready";
 import { Hero } from "../components/hero";
-import { LowerCTA } from "../components/lower-cta";
+import { TestTypes } from "../components/test-types";
+import { Testimonials } from "../components/testimonials";
 
 export const HomeView = () => {
   return (
-    <div className="container mx-auto">
+    <>
       <Hero />
-      <Benefits />
-      <LowerCTA />
-    </div>
+      <TestTypes />
+      {/* <Benefits /> */}
+      <Testimonials />
+      <GetReady />
+    </>
   );
 };
