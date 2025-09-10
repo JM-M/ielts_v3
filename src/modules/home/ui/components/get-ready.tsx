@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export const GetReady = () => {
   return (
-    <section className="py-16 lg:py-24">
+    <section id="get-ready" className="py-16 lg:py-24">
       <div className="container">
         <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           {/* Text Content */}

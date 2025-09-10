@@ -1,181 +1,161 @@
 "use client";
 
+import { siteConfig } from "@/app/site.config";
+import { Separator } from "@/components/ui/separator";
 import {
-	BookOpen,
-	Headphones,
-	FileText,
-	PenTool,
-	Mic,
-	Info,
-} from "lucide-react";
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import { useIsMobile } from "@/hooks/use-mobile";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Button } from "../ui/button";
+// import { DashboardTrial } from "./dashboard-trial";
+// import { DashboardUserButton } from "./dashboard-user-button";
 
-import {
-	Sidebar,
-	SidebarContent,
-	SidebarFooter,
-	SidebarGroup,
-	SidebarGroupContent,
-	SidebarGroupLabel,
-	SidebarHeader,
-	SidebarMenu,
-	SidebarMenuButton,
-	SidebarMenuItem,
-	SidebarTrigger,
-} from "@/components/ui/sidebar";
-import { NavHeader } from "./nav-header";
+const mainSection = [
+  {
+    label: "Home",
+    href: "/",
+  },
+];
+
+const practiceTestsSection = [
+  {
+    label: "Full Test",
+    href: "/#test-types",
+  },
+  {
+    label: "Writing",
+    href: "/#test-types",
+  },
+  {
+    label: "Speaking",
+    href: "/#test-types",
+  },
+  {
+    label: "Listening",
+    href: "/#test-types",
+  },
+  {
+    label: "Reading",
+    href: "/#test-types",
+  },
+];
+
+const otherSection = [
+  {
+    label: "Testimonials",
+    href: "/#testimonials",
+  },
+  {
+    label: "Pricing",
+    href: "/#pricing",
+  },
+];
 
 export const MainSidebar = () => {
-	const pathname = usePathname();
+  const pathname = usePathname();
+  const isMobile = useIsMobile();
 
-	return (
-		<Sidebar>
-			<SidebarHeader>
-				<NavHeader />
-			</SidebarHeader>
-			<SidebarContent>
-				{/* <SidebarGroup>
-					<SidebarGroupLabel>Course</SidebarGroupLabel>
-					<SidebarGroupContent>
-						<SidebarMenu>
-							<SidebarMenuItem>
-								<Link href="/course/introduction" className="w-full">
-									<SidebarMenuButton
-										tooltip="Introduction"
-										isActive={pathname === "/course/introduction"}
-									>
-										<Info className="h-4 w-4" />
-										<span>Introduction</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
+  if (!isMobile) return null;
 
-							<SidebarMenuItem>
-								<Link href="/course/listening" className="w-full">
-									<SidebarMenuButton
-										tooltip="Listening"
-										isActive={pathname === "/course/listening"}
-									>
-										<Headphones className="h-4 w-4" />
-										<span>Listening</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
+  return (
+    <Sidebar side="right">
+      <SidebarHeader className="text-sidebar-accent-foreground">
+        <Link href="/" className="flex items-center gap-2 px-2 pt-2">
+          <Image src="/logo.png" width={36} height={36} alt="logo" />
+          <span className="font-m-plus-rounded-1c text-2xl font-bold">
+            <span className="lg:hidden">{siteConfig.acronym}</span>
+            <span className="hidden lg:block">{siteConfig.name}</span>
+          </span>
+        </Link>
+      </SidebarHeader>
+      <div className="px-2 py-2">
+        <Separator />
+      </div>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {mainSection.map((item) => {
+                const { href, label } = item;
+                const isActive = pathname === href;
+                return (
+                  <SidebarMenuItem key={href}>
+                    <SidebarMenuButton isActive={isActive} asChild>
+                      <Link href={href}>
+                        <span>{label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
 
-							<SidebarMenuItem>
-								<Link href="/course/reading" className="w-full">
-									<SidebarMenuButton
-										tooltip="Reading"
-										isActive={pathname === "/course/reading"}
-									>
-										<FileText className="h-4 w-4" />
-										<span>Reading</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
+        <div className="px-2 py-2">
+          <Separator />
+        </div>
 
-							<SidebarMenuItem>
-								<Link href="/course/speaking" className="w-full">
-									<SidebarMenuButton
-										tooltip="Speaking"
-										isActive={pathname === "/course/speaking"}
-									>
-										<Mic className="h-4 w-4" />
-										<span>Speaking</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
+        <SidebarGroup>
+          <SidebarGroupLabel>Practice</SidebarGroupLabel>
+          <SidebarGroupContent className="pl-3">
+            <SidebarMenu>
+              {practiceTestsSection.map((item, i) => {
+                const { href, label } = item;
+                const isActive = pathname === href;
+                return (
+                  <SidebarMenuItem key={i}>
+                    <SidebarMenuButton isActive={isActive} asChild>
+                      <Link href={href}>
+                        <span>{label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
 
-							<SidebarMenuItem>
-								<Link href="/course/writing" className="w-full">
-									<SidebarMenuButton
-										tooltip="Writing"
-										isActive={pathname === "/course/writing"}
-									>
-										<PenTool className="h-4 w-4" />
-										<span>Writing</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
-						</SidebarMenu>
-					</SidebarGroupContent>
-				</SidebarGroup> */}
+        <div className="px-2 py-2">
+          <Separator />
+        </div>
 
-				<SidebarGroup>
-					<SidebarGroupLabel>Practice</SidebarGroupLabel>
-					<SidebarGroupContent>
-						<SidebarMenu>
-							<SidebarMenuItem>
-								<Link href="/practice/full-tests" className="w-full">
-									<SidebarMenuButton
-										tooltip="Full Tests"
-										isActive={pathname === "/practice/full-tests"}
-									>
-										<BookOpen className="h-4 w-4" />
-										<span>Full Tests</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
-
-							<SidebarMenuItem>
-								<Link href="/practice/listening" className="w-full">
-									<SidebarMenuButton
-										tooltip="Listening"
-										isActive={pathname === "/practice/listening"}
-									>
-										<Headphones className="h-4 w-4" />
-										<span>Listening</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
-
-							<SidebarMenuItem>
-								<Link href="/practice/reading" className="w-full">
-									<SidebarMenuButton
-										tooltip="Reading"
-										isActive={pathname === "/practice/reading"}
-									>
-										<FileText className="h-4 w-4" />
-										<span>Reading</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
-
-							<SidebarMenuItem>
-								<Link href="/practice/speaking" className="w-full">
-									<SidebarMenuButton
-										tooltip="Speaking"
-										isActive={pathname === "/practice/speaking"}
-									>
-										<Mic className="h-4 w-4" />
-										<span>Speaking</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
-
-							<SidebarMenuItem>
-								<Link href="/practice/writing" className="w-full">
-									<SidebarMenuButton
-										tooltip="Writing"
-										isActive={pathname === "/practice/writing"}
-									>
-										<PenTool className="h-4 w-4" />
-										<span>Writing</span>
-									</SidebarMenuButton>
-								</Link>
-							</SidebarMenuItem>
-						</SidebarMenu>
-					</SidebarGroupContent>
-				</SidebarGroup>
-			</SidebarContent>
-
-			<SidebarFooter>
-				<div className="flex items-center gap-2 px-2">
-					<SidebarTrigger />
-					<span className="text-xs text-muted-foreground">Toggle Sidebar</span>
-				</div>
-			</SidebarFooter>
-		</Sidebar>
-	);
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {otherSection.map((item) => {
+                const { href, label } = item;
+                const isActive = pathname === href;
+                return (
+                  <SidebarMenuItem key={href}>
+                    <SidebarMenuButton isActive={isActive} asChild>
+                      <Link href={href}>
+                        <span>{label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <Button variant="outline">Login</Button>
+      </SidebarFooter>
+    </Sidebar>
+  );
 };

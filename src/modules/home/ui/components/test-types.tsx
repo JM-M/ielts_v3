@@ -40,7 +40,7 @@ export const TestTypes = () => {
   ];
 
   return (
-    <section className="py-10">
+    <section id="test-types" className="py-10">
       <div className="container grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <Card
           key="full-test"

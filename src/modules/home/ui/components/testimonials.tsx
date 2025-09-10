@@ -63,7 +63,7 @@ export const Testimonials = () => {
   }, [api]);
 
   return (
-    <section className="bg-white py-20">
+    <section id="testimonials" className="bg-white py-20">
       <div className="container">
         <div className="mb-12 text-center">
           <h2 className="mb-4 font-serif text-3xl font-semibold text-gray-900">

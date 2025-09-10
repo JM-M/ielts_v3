@@ -46,7 +46,7 @@ export default function RootLayout({
     <Providers>
       <html lang="en">
         <body
-          className={`${workSans.variable} ${geistMono.variable} ${mPlusRounded1c.variable} ${ebGaramond.variable} font-sans antialiased`}
+          className={`${workSans.variable} ${geistMono.variable} ${mPlusRounded1c.variable} ${ebGaramond.variable} overflow-x-hidden font-sans antialiased`}
         >
           <Toaster />
           {children}

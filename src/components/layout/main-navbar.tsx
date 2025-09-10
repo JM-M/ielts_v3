@@ -1,17 +1,37 @@
+"use client";
+
 import { siteConfig } from "@/app/site.config";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Button } from "../ui/button";
+import { NavigationMenu } from "../ui/navigation-menu";
+import { useSidebar } from "../ui/sidebar";
+import { MainNavItems } from "./main-nav-items";
 
 export const MainNavbar = () => {
+  const isMobile = useIsMobile();
+  const { toggleSidebar } = useSidebar();
+
   return (
-    <nav className="container flex items-center justify-between py-4">
+    <NavigationMenu className="container flex items-center justify-between py-4 max-[639px]:max-w-screen">
       <Link href="/" className="inline-flex items-center gap-1">
         <Image alt="logo" src="/logo.png" width={50} height={50} />
         <span className="font-m-plus-rounded-1c text-lg font-bold">
-          <span className="md:hidden">{siteConfig.acronym}</span>
-          <span className="hidden md:block">{siteConfig.name}</span>
+          <span className="lg:hidden">{siteConfig.acronym}</span>
+          <span className="hidden lg:block">{siteConfig.name}</span>
         </span>
       </Link>
-    </nav>
+      {!isMobile && <MainNavItems />}
+      <div className="flex items-center gap-2">
+        <Button variant="outline">Login</Button>
+        {isMobile && (
+          <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+            <MenuIcon className="size-5" />
+          </Button>
+        )}
+      </div>
+    </NavigationMenu>
   );
 };

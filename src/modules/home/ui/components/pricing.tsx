@@ -203,7 +203,7 @@ export const Pricing = () => {
   const currentPricing = PRICING_PLANS[billingCycle];
 
   return (
-    <section className="bg-gray-50 py-20">
+    <section id="pricing" className="bg-gray-50 py-20">
       <div className="container">
         {/* Header */}
         <div className="mb-16 text-center">
