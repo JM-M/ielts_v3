@@ -209,7 +209,7 @@ export const SignUpView = () => {
           </Form>
           <div className="from-sidebar-accent to-sidebar relative hidden flex-col items-center justify-center gap-y-4 bg-radial md:flex">
             <Image
-              src="/logo.svg"
+              src="/logo.png"
               alt="Image"
               className="h-[92px] w-[92px]"
               height={92}

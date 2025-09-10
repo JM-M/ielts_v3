@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 const mPlusRounded1c = M_PLUS_Rounded_1c({
   variable: "--font-m-plus-rounded-1c",
   subsets: ["latin"],
-  weight: ["800"],
+  weight: ["400", "500", "700", "800"],
 });
 
 const ebGaramond = EB_Garamond({
