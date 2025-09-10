@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { addToWaitlist } from "../../../home/server/actions";
+import { addToWaitlist } from "../../server/actions";
 
 export const LandingCTA = () => {
   const [email, setEmail] = useState("");
@@ -47,7 +47,7 @@ export const LandingCTA = () => {
         <Input
           placeholder="Enter your email"
           className="min-w-[100px] border-none text-blue-600 shadow-none placeholder:text-blue-600/70"
-          disableFocusRing
+          // disableFocusRing
           autoGrow
           value={email}
           onChange={(e) => setEmail(e.target.value)}

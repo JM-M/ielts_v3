@@ -16,6 +16,14 @@ export const QUESTION_TYPES = [
   "speaking_part_3",
 ] as const;
 
+export const TEST_TYPES = [
+  "full_test",
+  "listening",
+  "reading",
+  "writing",
+  "speaking",
+] as const;
+
 // export const INIT_TEST: Test = {
 //   id: "1",
 //   name: "Test 1",

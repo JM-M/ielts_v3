@@ -109,7 +109,7 @@ export const MainSidebar = () => {
         </div>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Practice</SidebarGroupLabel>
+          <SidebarGroupLabel>PRACTICE</SidebarGroupLabel>
           <SidebarGroupContent className="pl-3">
             <SidebarMenu>
               {practiceTestsSection.map((item, i) => {

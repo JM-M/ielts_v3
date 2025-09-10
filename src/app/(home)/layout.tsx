@@ -8,7 +8,7 @@ const HomeLayout = ({ children }: PropsWithChildren) => {
   return (
     <SidebarProvider>
       <MainSidebar />
-      <main className="flex h-screen w-screen flex-col">
+      <main className="flex min-h-screen w-screen flex-col">
         <MainNavbar />
         {children}
         <Footer />

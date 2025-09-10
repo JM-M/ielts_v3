@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import { Toaster } from "sonner";
 
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 import Providers from "./providers";
 
@@ -49,7 +50,7 @@ export default function RootLayout({
           className={`${workSans.variable} ${geistMono.variable} ${mPlusRounded1c.variable} ${ebGaramond.variable} overflow-x-hidden font-sans antialiased`}
         >
           <Toaster />
-          {children}
+          <NuqsAdapter>{children}</NuqsAdapter>
         </body>
       </html>
     </Providers>
