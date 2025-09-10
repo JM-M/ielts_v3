@@ -1,8 +1,8 @@
 import { TEST_TYPES } from "@/modules/test/constants";
 import { parseAsStringEnum, useQueryStates } from "nuqs";
 
-export const useTestTypeFilter = () => {
+export const useTestsFilter = () => {
   return useQueryStates({
-    testType: parseAsStringEnum([...TEST_TYPES]).withDefault("full_test"),
+    type: parseAsStringEnum([...TEST_TYPES]).withDefault("full_test"),
   });
 };

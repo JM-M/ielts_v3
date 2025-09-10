@@ -54,13 +54,9 @@ export function MainNavItems() {
           <NavigationMenuTrigger>Practice Tests</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-              {testTypes.map((testType) => (
-                <ListItem
-                  key={testType.title}
-                  title={testType.title}
-                  href={testType.href}
-                >
-                  {testType.description}
+              {testTypes.map((type) => (
+                <ListItem key={type.title} title={type.title} href={type.href}>
+                  {type.description}
                 </ListItem>
               ))}
             </ul>

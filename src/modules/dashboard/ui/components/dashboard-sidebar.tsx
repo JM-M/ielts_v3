@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTestTypeFilter } from "../../hooks/use-test-type-filter";
+import { useTestsFilter } from "../../hooks/use-tests-filter";
 
 const practiceTestsSection = [
   {
@@ -43,7 +43,7 @@ const practiceTestsSection = [
 ];
 
 export const DashboardSidebar = () => {
-  const [testTypeFilter, setTestTypeFilter] = useTestTypeFilter();
+  const [testTypeFilter, setTestTypeFilter] = useTestsFilter();
   const pathname = usePathname();
 
   return (
@@ -64,13 +64,13 @@ export const DashboardSidebar = () => {
               {practiceTestsSection.map((item, i) => {
                 const { label, key } = item;
                 const isActive =
-                  pathname === "/tests" && testTypeFilter.testType === key;
+                  pathname === "/tests" && testTypeFilter.type === key;
                 return (
                   <SidebarMenuItem
                     key={i}
                     onClick={() =>
                       setTestTypeFilter({
-                        testType: key as typeof testTypeFilter.testType,
+                        type: key as typeof testTypeFilter.type,
                       })
                     }
                   >

@@ -73,7 +73,7 @@ export const userProfile = pgTable("user_profile", {
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
   testDate: timestamp("test_date"),
-  testType: text("test_type"),
+  type: text("test_type"),
   createdAt: timestamp("created_at")
     .$defaultFn(() => new Date())
     .notNull(),

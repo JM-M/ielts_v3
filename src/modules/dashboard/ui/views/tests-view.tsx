@@ -5,7 +5,7 @@ import { TestsGrid } from "../components/tests-grid";
 
 export const TestsView = () => {
   return (
-    <div className="h-fit space-y-3 p-5">
+    <div className="h-fit space-y-4 p-5">
       <TestsFilter />
       <TestsGrid />
     </div>
