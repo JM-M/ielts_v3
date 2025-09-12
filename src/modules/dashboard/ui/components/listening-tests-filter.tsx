@@ -1,12 +1,19 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const ListeningTestsFilter = () => {
+  const parts = Array.from({ length: 4 }, (_, i) => ({
+    value: `part-${i + 1}`,
+    label: `Part ${i + 1}`,
+  }));
+
   return (
-    <Tabs defaultValue="section-1">
+    <Tabs defaultValue="part-1">
       <TabsList>
-        <TabsTrigger value="section-1">Section 1</TabsTrigger>
-        <TabsTrigger value="section-2">Section 2</TabsTrigger>
-        <TabsTrigger value="section-3">Section 3</TabsTrigger>
+        {parts.map((section) => (
+          <TabsTrigger key={section.value} value={section.value}>
+            {section.label}
+          </TabsTrigger>
+        ))}
       </TabsList>
     </Tabs>
   );

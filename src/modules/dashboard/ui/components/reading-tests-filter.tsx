@@ -1,12 +1,19 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const ReadingTestsFilter = () => {
+  const passages = Array.from({ length: 3 }, (_, i) => ({
+    value: `passage-${i + 1}`,
+    label: `Passage ${i + 1}`,
+  }));
+
   return (
     <Tabs defaultValue="passage-1">
       <TabsList>
-        <TabsTrigger value="passage-1">Passage 1</TabsTrigger>
-        <TabsTrigger value="passage-2">Passage 2</TabsTrigger>
-        <TabsTrigger value="passage-3">Passage 3</TabsTrigger>
+        {passages.map((passage) => (
+          <TabsTrigger key={passage.value} value={passage.value}>
+            {passage.label}
+          </TabsTrigger>
+        ))}
       </TabsList>
     </Tabs>
   );
