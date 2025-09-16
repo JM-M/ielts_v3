@@ -40,7 +40,7 @@ const QuestionComponent = ({
 }) => {
   return (
     <QuestionProvider question={question}>
-      <div>{renderQuestionByType({ type, question })}</div>
+      <div className="max-w-sm">{renderQuestionByType({ type, question })}</div>
     </QuestionProvider>
   );
 };
@@ -53,9 +53,9 @@ export const Questions = () => {
   return (
     <div className="@container">
       <div
-        className={cn({
-          "grid gap-6 @md:grid-cols-1 @lg:grid-cols-2": isGrid,
-          "flex flex-col gap-6": !isGrid,
+        className={cn("gap-x-6 gap-y-8", {
+          "grid @md:grid-cols-1 @lg:grid-cols-2": isGrid,
+          "flex flex-col": !isGrid,
         })}
       >
         {questions.map((question: Question) => (

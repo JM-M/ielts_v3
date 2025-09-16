@@ -75,29 +75,34 @@ export const TestsGrid = () => {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let tests: { title: string }[] = data.map((test: any) => ({
+  let tests: { title: string; testId: string }[] = data.map((test: any) => ({
     title: test.name,
+    testId: test.id,
   }));
 
   if (testsFilter.type === "writing") {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tests = data.map((question: any) => ({
       title: jsonContentToPlainText(JSON.parse(question.contentJSONString)), // TODO: Use some sort of summary instead
+      testId: question.testId,
     }));
   } else if (testsFilter.type === "speaking") {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tests = data.map((question: any) => ({
       title: "Hi", // TODO: Use some sort of the short summary instead
+      testId: question.testId,
     }));
   } else if (testsFilter.type === "listening") {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tests = data.map((recording: any) => ({
       title: "Hi", // TODO: Use some sort of the short summary instead
+      testId: recording.testId,
     }));
   } else if (testsFilter.type === "reading") {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tests = data.map((passage: any) => ({
       title: passage.title,
+      testId: passage.testId,
     }));
   }
 
@@ -105,7 +110,12 @@ export const TestsGrid = () => {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {tests.map((test, i) => (
-          <TestCard key={i} type={testsFilter.type} title={test.title} />
+          <TestCard
+            key={i}
+            type={testsFilter.type}
+            title={test.title}
+            testId={test.testId}
+          />
         ))}
       </div>
 

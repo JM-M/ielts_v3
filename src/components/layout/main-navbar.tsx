@@ -2,7 +2,8 @@
 
 import { siteConfig } from "@/app/site.config";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { MenuIcon } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
+import { MenuIcon, UserIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "../ui/button";
@@ -11,6 +12,9 @@ import { useSidebar } from "../ui/sidebar";
 import { MainNavItems } from "./main-nav-items";
 
 export const MainNavbar = () => {
+  const { data } = authClient.useSession();
+  const user = data?.user;
+
   const isMobile = useIsMobile();
   const { toggleSidebar } = useSidebar();
 
@@ -25,7 +29,15 @@ export const MainNavbar = () => {
       </Link>
       {!isMobile && <MainNavItems />}
       <div className="flex items-center gap-2">
-        <Button variant="outline">Login</Button>
+        {user ? (
+          <Button size="icon" variant="ghost">
+            <UserIcon />
+          </Button>
+        ) : (
+          <Button variant="outline" asChild>
+            <Link href="/sign-in">Login</Link>
+          </Button>
+        )}
         {isMobile && (
           <Button variant="ghost" size="icon" onClick={toggleSidebar}>
             <MenuIcon className="size-5" />

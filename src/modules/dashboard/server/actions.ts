@@ -7,7 +7,9 @@ import {
   questionGroup,
   recording,
   test,
+  testSession,
 } from "@/db/schema/test";
+import { auth } from "@/lib/auth";
 import {
   ListeningPart,
   QuestionType,
@@ -16,6 +18,8 @@ import {
 } from "@/modules/test/types";
 import { PaginationParams } from "@/types/api";
 import { and, desc, eq, getTableColumns } from "drizzle-orm";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 export const fetchFullTests = async ({ page, pageSize }: PaginationParams) => {
   // TODO: Filter by ielts type (academic or general training)
@@ -112,4 +116,27 @@ export const fetchReadingTests = async ({
     .limit(pageSize);
 
   return readingPassages;
+};
+
+export const startTest = async (testId: string) => {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    throw new Error("Unauthorized");
+  }
+
+  const userId = session.user.id;
+
+  // Create test session
+  const [createdTestSession] = await db
+    .insert(testSession)
+    .values({
+      userId,
+      testId,
+    })
+    .returning();
+
+  redirect(`/tests/${createdTestSession.id}`);
 };

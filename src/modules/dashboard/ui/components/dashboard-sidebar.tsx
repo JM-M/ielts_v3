@@ -91,6 +91,9 @@ export const DashboardSidebar = () => {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <div className="px-2 py-2">
+        <Separator />
+      </div>
       <SidebarFooter>{/* Empty footer as requested */}</SidebarFooter>
     </Sidebar>
   );

@@ -1,29 +1,51 @@
 import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { TestType } from "@/modules/test/types";
 import {
-  BookOpenIcon,
+  BookOpenTextIcon,
   HeadphonesIcon,
   MicIcon,
   PenToolIcon,
 } from "lucide-react";
+import { useStartTestApi } from "../../hooks/use-start-test-api";
 
 interface TestCardProps {
   type: TestType;
   title: string;
+  testId: string;
 }
 
-export const TestCard = ({ type, title }: TestCardProps) => {
+export const TestCard = ({ type, title, testId }: TestCardProps) => {
+  const { startTestMutation } = useStartTestApi();
+
   const icons: Partial<Record<TestType, React.ReactNode>> = {
     listening: (
-      <HeadphonesIcon key="listening" className="size-3.5" strokeWidth={1.2} />
+      <HeadphonesIcon
+        key="listening"
+        className="size-3.5 min-w-3.5"
+        strokeWidth={1.2}
+      />
     ),
     reading: (
-      <BookOpenIcon key="reading" className="size-3.5" strokeWidth={1.2} />
+      <BookOpenTextIcon
+        key="reading"
+        className="size-3.5 min-w-3.5"
+        strokeWidth={1.2}
+      />
     ),
     writing: (
-      <PenToolIcon key="writing" className="size-3.5" strokeWidth={1.2} />
+      <PenToolIcon
+        key="writing"
+        className="size-3.5 min-w-3.5"
+        strokeWidth={1.2}
+      />
     ),
-    speaking: <MicIcon key="speaking" className="size-3.5" strokeWidth={1.2} />,
+    speaking: (
+      <MicIcon
+        key="speaking"
+        className="size-3.5 min-w-3.5"
+        strokeWidth={1.2}
+      />
+    ),
   };
 
   let icon: React.ReactNode = (
@@ -35,8 +57,11 @@ export const TestCard = ({ type, title }: TestCardProps) => {
   }
 
   return (
-    <Card className="group relative mx-auto w-full max-w-sm cursor-pointer gap-3 p-3 transition-all duration-200 hover:scale-[1.02]">
-      <CardHeader className="flex items-center justify-between p-0">
+    <Card
+      className="group relative mx-auto w-full max-w-sm cursor-pointer gap-3 p-3 transition-all duration-200 hover:scale-[1.02]"
+      onClick={() => startTestMutation.mutate(testId)}
+    >
+      <CardHeader className="flex items-start justify-between p-0">
         <CardTitle className="line-clamp-2 text-sm leading-4 font-medium">
           {title}
         </CardTitle>
