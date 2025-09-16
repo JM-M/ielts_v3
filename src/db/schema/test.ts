@@ -23,6 +23,7 @@ import {
 import { user } from "./auth";
 
 // Test table
+// TODO: Add ielts type (academic or general training)
 export const test = pgTable("test", {
   id: uuid("id")
     .primaryKey()

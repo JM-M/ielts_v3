@@ -1,17 +1,23 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { LISTENING_PARTS } from "@/modules/test/constants";
+import { ListeningPart } from "@/modules/test/types";
+import { useTestsFilter } from "../../hooks/use-tests-filter";
 
 export const ListeningTestsFilter = () => {
-  const parts = Array.from({ length: 4 }, (_, i) => ({
-    value: `part-${i + 1}`,
-    label: `Part ${i + 1}`,
-  }));
+  const [{ listeningPart }, setFilter] = useTestsFilter();
 
   return (
-    <Tabs defaultValue="part-1">
+    <Tabs
+      defaultValue="1"
+      value={listeningPart ?? undefined}
+      onValueChange={(part) =>
+        setFilter({ listeningPart: part as ListeningPart })
+      }
+    >
       <TabsList>
-        {parts.map((section) => (
-          <TabsTrigger key={section.value} value={section.value}>
-            {section.label}
+        {LISTENING_PARTS.map((part) => (
+          <TabsTrigger key={part} value={part.toString()}>
+            Part {part}
           </TabsTrigger>
         ))}
       </TabsList>

@@ -1,12 +1,25 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SPEAKING_PARTS } from "@/modules/test/constants";
+import { SpeakingPart } from "@/modules/test/types";
+import { useTestsFilter } from "../../hooks/use-tests-filter";
 
 export const SpeakingTestsFilter = () => {
+  const [{ speakingPart }, setFilter] = useTestsFilter();
+
   return (
-    <Tabs defaultValue="part-1">
+    <Tabs
+      defaultValue="1"
+      value={speakingPart ?? undefined}
+      onValueChange={(part) =>
+        setFilter({ speakingPart: part as SpeakingPart })
+      }
+    >
       <TabsList>
-        <TabsTrigger value="part-1">Part 1</TabsTrigger>
-        <TabsTrigger value="part-2">Part 2</TabsTrigger>
-        <TabsTrigger value="part-3">Part 3</TabsTrigger>
+        {SPEAKING_PARTS.map((part) => (
+          <TabsTrigger key={part} value={part.toString()}>
+            Part {part}
+          </TabsTrigger>
+        ))}
       </TabsList>
     </Tabs>
   );

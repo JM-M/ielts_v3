@@ -1,4 +1,21 @@
-import { QUESTION_TYPES } from "./constants";
+import {
+  IELTS_TYPES,
+  LISTENING_PARTS,
+  QUESTION_TYPES,
+  READING_PARTS,
+  SPEAKING_PARTS,
+  WRITING_TYPES,
+} from "./constants";
+
+export type ReadingPart = (typeof READING_PARTS)[number];
+
+export type ListeningPart = (typeof LISTENING_PARTS)[number];
+
+export type WritingType = (typeof WRITING_TYPES)[number];
+
+export type SpeakingPart = (typeof SPEAKING_PARTS)[number];
+
+export type IELTSType = (typeof IELTS_TYPES)[number];
 
 export type ComponentName = "listening" | "reading" | "writing" | "speaking";
 
@@ -7,7 +24,8 @@ export type TestType = ComponentName | "full_test";
 export interface Test {
   id: string;
   name: string;
-  type: TestType;
+  // Add examType: ''
+  type: TestType; // Remove
   questions: Question[];
   groups: QuestionGroup[];
   recordings: Recording[];
