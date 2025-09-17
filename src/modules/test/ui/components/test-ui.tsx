@@ -1,3 +1,4 @@
+import { SplitTestUI } from "@/components/shared/split-test-ui";
 import { useTest } from "../../hooks/use-test";
 import { Instruction } from "./instruction";
 import { ListeningRecording } from "./listening-recording";
@@ -5,7 +6,6 @@ import { QuestionGroup } from "./question-group";
 import { ReadingPassage } from "./reading-passage";
 import { SpeakingExaminer } from "./speaking-examiner";
 import { SpeakingRecorder } from "./speaking-recorder";
-import { SplitTestUI } from "./split-test-ui";
 import { TestUIHeader } from "./test-ui-header";
 import { WritingTextarea } from "./writing-textarea";
 
@@ -51,7 +51,13 @@ export const TestUI = () => {
       );
     }
 
-    content = <SplitTestUI leftPanel={leftPanel} rightPanel={rightPanel} />;
+    content = (
+      <SplitTestUI
+        leftPanel={leftPanel}
+        rightPanel={rightPanel}
+        classNames={{ container: "md:max-h-[calc(100vh-158px)]" }}
+      />
+    );
   }
 
   return (

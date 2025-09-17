@@ -69,13 +69,14 @@ export const RichTextEditor = ({
         "data-placeholder": placeholder,
       },
     },
+    immediatelyRender: false,
   });
 
   useEffect(() => {
     if (editor && content) {
       const currentContent = editor.getJSON();
       if (JSON.stringify(currentContent) !== JSON.stringify(content)) {
-        editor.commands.setContent(content, false);
+        editor.commands.setContent(content, { emitUpdate: false });
       }
     }
   }, [editor, content]);

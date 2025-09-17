@@ -5,18 +5,26 @@ import {
 } from "@/components/ui/resizable";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
 
 interface SplitTestUIProps {
   leftPanel: ReactNode;
   rightPanel: ReactNode;
+  classNames?: {
+    container?: string;
+  };
 }
 
-export const SplitTestUI = ({ leftPanel, rightPanel }: SplitTestUIProps) => {
+export const SplitTestUI = ({
+  leftPanel,
+  rightPanel,
+  classNames,
+}: SplitTestUIProps) => {
   const isMobile = useIsMobile();
 
   return (
-    <div className="flex w-full flex-1 flex-col md:max-h-[calc(100vh-158px)]">
+    <div className={cn("flex w-full flex-1 flex-col", classNames?.container)}>
       <ResizablePanelGroup
         direction={isMobile ? "vertical" : "horizontal"}
         className="w-full flex-1 p-0 md:max-h-[calc(100vh-140px)]"
