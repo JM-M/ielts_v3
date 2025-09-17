@@ -1,5 +1,6 @@
 import { SplitTestUI } from "@/components/shared/split-test-ui";
 import { PassageEditor } from "./passage-editor";
+import { QuestionGroupEditor } from "./question-group-editor";
 
 export const TestEditorUI = () => {
   const component = "reading";
@@ -7,7 +8,7 @@ export const TestEditorUI = () => {
   let leftPanel, rightPanel;
   if (component === "reading") {
     leftPanel = <PassageEditor />;
-    rightPanel = <div>Right Panel</div>;
+    rightPanel = <QuestionGroupEditor />;
   }
 
   return (
