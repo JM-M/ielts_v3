@@ -1,12 +1,17 @@
+import { EmptyState } from "@/components/shared/empty-state";
+import { ErrorState } from "@/components/shared/error-state";
 import { InfiniteLoadingTrigger } from "@/components/shared/infinite-loading-trigger";
-import { Spinner2 } from "@/components/shared/spinner-2";
+import { LoadingState } from "@/components/shared/loading-state";
 import { jsonContentToPlainText } from "@/lib/rich-text/utils";
+import { useStartTestApi } from "../../hooks/use-start-test-api";
 import { useTestsApi } from "../../hooks/use-tests-api";
 import { useTestsFilter } from "../../hooks/use-tests-filter";
 import { TestCard } from "./test-card";
 
 export const TestsGrid = () => {
   const [testsFilter] = useTestsFilter();
+
+  const { startTestMutation } = useStartTestApi();
 
   const {
     fullTestsInifiniteQuery,
@@ -38,39 +43,24 @@ export const TestsGrid = () => {
   } = testsInifiniteQuery;
 
   if (isLoading) {
-    return (
-      <div className="flex justify-center py-12">
-        <div className="flex items-center space-x-2">
-          <Spinner2 />
-          <span className="text-gray-600">Loading tests...</span>
-        </div>
-      </div>
-    );
+    return <LoadingState message="Loading tests..." />;
   }
 
   if (isError) {
     return (
-      <div className="flex justify-center py-12">
-        <div className="text-center">
-          <div className="mb-2 text-red-600">Failed to load tests</div>
-          <div className="text-sm text-gray-500">
-            {error?.message || "An error occurred while loading tests"}
-          </div>
-        </div>
-      </div>
+      <ErrorState
+        title="Failed to load tests"
+        message={error?.message || "An error occurred while loading tests"}
+      />
     );
   }
 
   if (!data || data.length === 0) {
     return (
-      <div className="flex justify-center py-12">
-        <div className="text-center">
-          <div className="mb-2 text-gray-600">No tests found</div>
-          <div className="text-sm text-gray-500">
-            Try adjusting your filters or check back later
-          </div>
-        </div>
-      </div>
+      <EmptyState
+        title="No tests found"
+        message="Try adjusting your filters or check back later"
+      />
     );
   }
 
@@ -114,7 +104,7 @@ export const TestsGrid = () => {
             key={i}
             type={testsFilter.type}
             title={test.title}
-            testId={test.testId}
+            onClick={() => startTestMutation.mutate(test.testId)}
           />
         ))}
       </div>

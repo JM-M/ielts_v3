@@ -6,17 +6,14 @@ import {
   MicIcon,
   PenToolIcon,
 } from "lucide-react";
-import { useStartTestApi } from "../../hooks/use-start-test-api";
 
 interface TestCardProps {
   type: TestType;
   title: string;
-  testId: string;
+  onClick: () => void;
 }
 
-export const TestCard = ({ type, title, testId }: TestCardProps) => {
-  const { startTestMutation } = useStartTestApi();
-
+export const TestCard = ({ type, title, onClick }: TestCardProps) => {
   const icons: Partial<Record<TestType, React.ReactNode>> = {
     listening: (
       <HeadphonesIcon
@@ -59,7 +56,7 @@ export const TestCard = ({ type, title, testId }: TestCardProps) => {
   return (
     <Card
       className="group relative mx-auto w-full max-w-sm cursor-pointer gap-3 p-3 transition-all duration-200 hover:scale-[1.02]"
-      onClick={() => startTestMutation.mutate(testId)}
+      onClick={() => onClick()}
     >
       <CardHeader className="flex items-start justify-between p-0">
         <CardTitle className="line-clamp-2 text-sm leading-4 font-medium">
