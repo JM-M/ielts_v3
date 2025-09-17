@@ -18,7 +18,7 @@ export const SingleMCQEditor = ({}: SingleMCQEditorProps) => {
   const correctAnswer = ""; // Will hold the selected option index
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Question Content */}
       <div className="space-y-2">
         <Label htmlFor="question-content" className="text-sm font-medium">
@@ -27,19 +27,19 @@ export const SingleMCQEditor = ({}: SingleMCQEditorProps) => {
         <Textarea
           id="question-content"
           placeholder="Enter the question content here..."
-          value={questionContent}
+          // value={questionContent}
           className="min-h-20"
         />
       </div>
 
       {/* Options */}
       <div className="space-y-2">
-        <RadioGroup value={correctAnswer} className="space-y-3">
+        <RadioGroup value={correctAnswer}>
           {options.map((option, index) => (
             <div key={index} className="relative flex items-center gap-3">
               <Input
                 placeholder={`Option ${String.fromCharCode(65 + index)}`}
-                value={option}
+                // value={option}
                 className="flex-1"
               />
               <div className="flex items-center space-x-2">

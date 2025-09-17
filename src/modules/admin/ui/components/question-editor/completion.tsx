@@ -1,5 +1,6 @@
 "use client";
 
+import { RichTextEditor } from "@/components/shared/rich-text";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -9,7 +10,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { Trash2 } from "lucide-react";
 
 interface CompletionEditorProps {
@@ -41,7 +41,7 @@ export const CompletionEditor = ({}: CompletionEditorProps) => {
   ];
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Completion Settings */}
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
@@ -53,8 +53,8 @@ export const CompletionEditor = ({}: CompletionEditorProps) => {
               <SelectValue placeholder="Select completion type" />
             </SelectTrigger>
             <SelectContent>
-              {completionTypes.map((type) => (
-                <SelectItem key={type.value} value={type.value}>
+              {completionTypes.map((type, i) => (
+                <SelectItem key={i} value={type.value}>
                   {type.label}
                 </SelectItem>
               ))}
@@ -71,8 +71,8 @@ export const CompletionEditor = ({}: CompletionEditorProps) => {
               <SelectValue placeholder="Select value type" />
             </SelectTrigger>
             <SelectContent>
-              {valueTypes.map((type) => (
-                <SelectItem key={type.value} value={type.value}>
+              {valueTypes.map((type, i) => (
+                <SelectItem key={i} value={type.value}>
                   {type.label}
                 </SelectItem>
               ))}
@@ -86,11 +86,17 @@ export const CompletionEditor = ({}: CompletionEditorProps) => {
         <Label htmlFor="question-content" className="text-sm font-medium">
           Question 1
         </Label>
-        <Textarea
-          id="question-content"
-          placeholder="Enter the question content"
-          value={questionContent}
-          className="min-h-20"
+        <RichTextEditor
+          placeholder="Enter the question content..."
+          content={{
+            type: "doc",
+            content: [
+              {
+                type: "paragraph",
+                content: [],
+              },
+            ],
+          }}
         />
       </div>
 

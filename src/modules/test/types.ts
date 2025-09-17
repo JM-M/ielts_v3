@@ -1,4 +1,5 @@
 import {
+  COMPONENT_NAMES,
   IELTS_TYPES,
   LISTENING_PARTS,
   QUESTION_TYPES,
@@ -17,7 +18,7 @@ export type SpeakingPart = (typeof SPEAKING_PARTS)[number];
 
 export type IELTSType = (typeof IELTS_TYPES)[number];
 
-export type ComponentName = "listening" | "reading" | "writing" | "speaking";
+export type ComponentName = (typeof COMPONENT_NAMES)[number];
 
 export type TestType = ComponentName | "full_test";
 

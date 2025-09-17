@@ -3,7 +3,6 @@ export const QUESTION_TYPES = [
   "true_false",
   "single_mcq",
   "multiple_mcq",
-  "completion",
   "matching",
   "completion",
   "flow_chart",
@@ -31,6 +30,13 @@ export const READING_PARTS = ["1", "2", "3"] as const; // TODO: Confirm this
 
 export const TEST_TYPES = [
   "full_test",
+  "listening",
+  "reading",
+  "writing",
+  "speaking",
+] as const;
+
+export const COMPONENT_NAMES = [
   "listening",
   "reading",
   "writing",

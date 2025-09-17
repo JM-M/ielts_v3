@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { cn } from "@/lib/utils";
 import { PauseIcon, PlayIcon, RedoIcon, UndoIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -13,6 +14,9 @@ interface AudioControlsProps {
   onProgressChange: (progress: number) => void;
   currentTime: number;
   duration: number;
+  classNames?: {
+    container?: string;
+  };
 }
 
 export const AudioControls = ({
@@ -25,6 +29,7 @@ export const AudioControls = ({
   onJumpBackward,
   currentTime,
   duration,
+  classNames,
 }: AudioControlsProps) => {
   const [localProgress, setLocalProgress] = useState(progress);
   const [isDragging, setIsDragging] = useState(false);
@@ -42,7 +47,12 @@ export const AudioControls = ({
   };
 
   return (
-    <div className="bg-background w-full max-w-sm space-y-2 rounded-xl border p-2">
+    <div
+      className={cn(
+        "bg-background w-full max-w-sm space-y-2 rounded-xl border p-2",
+        classNames?.container,
+      )}
+    >
       <div className="flex items-center justify-center gap-2">
         <Button
           size="icon"

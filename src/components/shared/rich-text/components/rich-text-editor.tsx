@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import Highlight from "@tiptap/extension-highlight";
 import Underline from "@tiptap/extension-underline";
+import { Placeholder } from "@tiptap/extensions";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect } from "react";
@@ -49,6 +50,9 @@ export const RichTextEditor = ({
         HTMLAttributes: { class: "bg-yellow-200" },
       }),
       Underline,
+      Placeholder.configure({
+        placeholder,
+      }),
       BlankExtension,
       SelectExtension,
     ],
@@ -63,10 +67,9 @@ export const RichTextEditor = ({
       attributes: {
         class: cn(
           "prose prose-sm sm:prose lg:prose-lg xl:prose-2xl mx-auto focus:outline-none",
-          "min-h-[200px] px-4 py-2",
+          "min-h-[200px] px-2",
           className,
         ),
-        "data-placeholder": placeholder,
       },
     },
     immediatelyRender: false,
